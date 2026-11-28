@@ -1,0 +1,103 @@
+Build this multi-screen app with the following navigation flow.
+
+## Prototype Navigation Spec
+
+### Screens
+1. Landing Page - Welcome to Okkhor — Initial Screen
+2. Research Episode Detail
+3. Create Discussion Thread
+4. Sign In - Okkhor Desktop
+5. Appearance Settings
+6. Home - Okkhor
+7. Profile - Okkhor
+8. Master Archive Library - Replicated
+9. Settings - Okkhor Desktop
+10. Create Your Account - Okkhor Learner
+11. Explore - Okkhor
+12. Scholars & Experts Directory
+13. Synced Community Hub
+14. Notification Center
+
+### Navigation Flow
+- Create Your Account - Okkhor Learner:
+  - Element (xpath: `//div[text()='Okkhor']`) → Landing Page - Welcome to Okkhor (push_back transition)
+  - Element (xpath: `//a[text()='Sign In']`) → Sign In - Okkhor Desktop (none transition)
+- Explore - Okkhor:
+  - Element (xpath: `//div[contains(text(), 'Okkhor')]`) → Master Archive Library - Replicated (push_back transition)
+  - Element (xpath: `//h3[contains(text(), 'Foundations of Modern Physics')]/ancestor::div[contains(@class, 'group')]`) → Research Episode Detail (push transition)
+  - Element (xpath: `//span[text()='home']/parent::a`) → Home - Okkhor (none transition)
+  - Element (xpath: `//span[text()='person']/parent::a`) → Profile - Okkhor (none transition)
+  - Element (xpath: `//span[text()='group']/parent::a`) → Synced Community Hub (none transition)
+- Notification Center:
+  - Element (xpath: `//span[contains(text(), 'Okkhor')]`) → Master Archive Library - Replicated (push_back transition)
+  - Element (xpath: `//a[contains(., 'Scholars')]`) → Scholars & Experts Directory (none transition)
+  - Element (xpath: `//a[contains(., 'Community')]`) → Synced Community Hub (none transition)
+  - Element (xpath: `//button[contains(., 'settings')]`) → Appearance Settings (push transition)
+- Master Archive Library - Replicated:
+  - Element (xpath: `//button[text()='Sign In']`) → Sign In - Okkhor Desktop (push transition)
+  - Element (xpath: `//h3[contains(text(), 'CRISPR-Cas9')]/ancestor::article`) → Research Episode Detail (push transition)
+  - Element (xpath: `//button[text()='Start Exploring']`) → Explore - Okkhor (push transition)
+  - Element (xpath: `//button[contains(., 'Submit Paper')]`) → Create Discussion Thread (slide_up transition)
+- Create Discussion Thread:
+  - Element (xpath: `//a[text()='Library']`) → Explore - Okkhor (none transition)
+  - Element (xpath: `//a[text()='Archive']`) → Master Archive Library - Replicated (none transition)
+  - Element (xpath: `//span[text()='account_circle']/parent::button`) → Profile - Okkhor (push transition)
+  - Element (xpath: `//span[text()='settings']/parent::a`) → Appearance Settings (push transition)
+  - Element (xpath: `//button[contains(., 'Enter Study')]`) → Research Episode Detail (push transition)
+  - Element (xpath: `//a[text()='Scholars']`) → Scholars & Experts Directory (none transition)
+- Appearance Settings:
+  - Element (xpath: `//span[text()='Okkhor']`) → Master Archive Library - Replicated (push_back transition)
+  - Element (xpath: `//span[text()='auto_stories']/parent::a`) → Explore - Okkhor (none transition)
+  - Element (xpath: `//span[text()='inventory_2']/parent::a`) → Master Archive Library - Replicated (none transition)
+  - Element (xpath: `//button[contains(., 'New Research')]`) → Create Discussion Thread (slide_up transition)
+- Research Episode Detail:
+  - Element (xpath: `//span[text()='Okkhor']`) → Master Archive Library - Replicated (push_back transition)
+  - Element (xpath: `//a[text()='All Episodes']`) → Master Archive Library - Replicated (push_back transition)
+  - Element (xpath: `//span[@data-icon='settings']/parent::button`) → Appearance Settings (push transition)
+  - Element (xpath: `//a[text()='Scholers']`) → Scholars & Experts Directory (push transition)
+  - Element (xpath: `//button[contains(., 'View Full Profile')]`) → Scholars & Experts Directory (push transition)
+  - Element (xpath: `//span[@data-icon='notifications']/parent::button`) → Notification Center (push transition)
+- Synced Community Hub:
+  - Element (xpath: `//span[contains(text(), 'Okkhor')]`) → Master Archive Library - Replicated (push_back transition)
+  - Element (xpath: `//a[text()='The Archive']`) → Master Archive Library - Replicated (none transition)
+  - Element (xpath: `//a[contains(., 'Scholars')]`) → Scholars & Experts Directory (none transition)
+  - Element (xpath: `//button[contains(., 'settings')]`) → Appearance Settings (push transition)
+  - Element (xpath: `//button[contains(., 'notifications')]`) → Notification Center (push transition)
+  - Element (xpath: `//button[contains(., 'Start Research')]`) → Create Discussion Thread (slide_up transition)
+- Scholars & Experts Directory:
+  - Element (xpath: `//span[text()='Okkhor']`) → Master Archive Library - Replicated (push_back transition)
+  - Element (xpath: `//a[text()='All Episodes']`) → Master Archive Library - Replicated (none transition)
+  - Element (xpath: `//button[contains(., 'View Research')]`) → Research Episode Detail (push transition)
+  - Element (xpath: `//button[contains(., 'Unlock Pro Access')]`) → Settings - Okkhor Desktop (push transition)
+  - Element (xpath: `//span[text()='settings']/parent::button`) → Appearance Settings (push transition)
+  - Element (xpath: `//a[contains(., 'Community')]`) → Synced Community Hub (none transition)
+- Profile - Okkhor:
+  - Element (xpath: `//span[text()='Subscription Plan']/ancestor::button`) → Settings - Okkhor Desktop (push transition)
+  - Element (xpath: `//span[text()='Settings']/ancestor::button`) → Appearance Settings (push transition)
+  - Element (xpath: `//span[text()='My Saved Content']/ancestor::button`) → Explore - Okkhor (push transition)
+- Sign In - Okkhor Desktop:
+  - Element (xpath: `//div[contains(text(), 'Okkhor')]`) → Landing Page - Welcome to Okkhor (push_back transition)
+  - Element (xpath: `//a[text()='Landing Page']`) → Landing Page - Welcome to Okkhor (push_back transition)
+  - Element (xpath: `//a[contains(text(), 'Create an account')]`) → Create Your Account - Okkhor Learner (push transition)
+  - Element (xpath: `//button[@type='submit']`) → Home - Okkhor (push transition)
+- Home - Okkhor:
+  - Element (xpath: `//img[@alt='User Profile']/ancestor::div[contains(@class, 'flex-shrink-0')]`) → Profile - Okkhor (push transition)
+  - Element (xpath: `//h2[text()='Physics of Quantum Mechanics']/ancestor::section`) → Research Episode Detail (push transition)
+  - Element (xpath: `//span[text()='search']/parent::a`) → Explore - Okkhor (none transition)
+  - Element (xpath: `//span[text()='auto_stories']/parent::a`) → Explore - Okkhor (none transition)
+  - Element (xpath: `//span[text()='person']/parent::a`) → Profile - Okkhor (none transition)
+  - Element (xpath: `//span[text()='group']/parent::a`) → Synced Community Hub (none transition)
+  - Element (xpath: `//span[text()='notifications']/parent::button`) → Notification Center (push transition)
+- Settings - Okkhor Desktop:
+  - Element (xpath: `//div[text()='Okkhor Archive']`) → Master Archive Library - Replicated (push_back transition)
+  - Element (xpath: `//a[contains(., 'Appearance')]`) → Appearance Settings (push transition)
+  - Element (xpath: `//a[contains(., 'Notifications')]`) → Notification Center (push transition)
+- Landing Page - Welcome to Okkhor:
+  - Element (xpath: `//button[text()='Sign In']`) → Sign In - Okkhor Desktop (push transition)
+  - Element (xpath: `//button[text()='Get Started']`) → Create Your Account - Okkhor Learner (push transition)
+  - Element (xpath: `//button[text()='Explore Library']`) → Master Archive Library - Replicated (push transition)
+  - Element (xpath: `//h3[text()='The Quantum Revolution']/ancestor::div[@class='group cursor-pointer']`) → Research Episode Detail (push transition)
+  - Element (xpath: `//a[text()='All Episode']`) → Master Archive Library - Replicated (none transition)
+  - Element (xpath: `//a[text()='Scholers']`) → Scholars & Experts Directory (none transition)
+
+Make sure the screen are connected as defined in the navigation flow.

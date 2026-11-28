@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Illuminated Archive | New Thread</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#bdc7d9",
+                        "tertiary-container": "#df7412",
+                        "surface-tint": "#adc6ff",
+                        "surface-container-low": "#181c22",
+                        "inverse-primary": "#005ac2",
+                        "surface-variant": "#31353c",
+                        "surface-container": "#1c2026",
+                        "surface": "#10141a",
+                        "on-error": "#690005",
+                        "secondary-container": "#404a59",
+                        "on-primary-fixed": "#001a42",
+                        "surface-bright": "#353940",
+                        "secondary": "#bdc7d9",
+                        "surface-container-highest": "#31353c",
+                        "secondary-fixed": "#d9e3f6",
+                        "tertiary": "#ffb786",
+                        "surface-dim": "#10141a",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "on-tertiary": "#502400",
+                        "on-surface": "#dfe2eb",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-primary": "#002e6a",
+                        "on-background": "#dfe2eb",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "on-tertiary-fixed": "#311400",
+                        "on-tertiary-container": "#461f00",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#2d3137",
+                        "outline": "#8c909f",
+                        "tertiary-fixed": "#ffdcc6",
+                        "primary": "#adc6ff",
+                        "on-secondary": "#27313f",
+                        "surface-container-lowest": "#0a0e14",
+                        "on-surface-variant": "#c2c6d6",
+                        "background": "#10141a",
+                        "primary-container": "#4d8eff",
+                        "surface-container-high": "#262a31",
+                        "inverse-surface": "#dfe2eb",
+                        "outline-variant": "#424754",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#121c2a",
+                        "on-primary-container": "#00285d",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary-fixed-variant": "#3d4756",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#d8e2ff",
+                        "on-secondary-container": "#afb9cb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(49, 53, 60, 0.4);
+            backdrop-filter: blur(20px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#10141a]/80 backdrop-blur-xl flex justify-between items-center px-8 py-4 w-full max-w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold tracking-tighter text-[#adc6ff] font-headline">The Illuminated Archive</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-[#31353c] hover:text-[#adc6ff] transition-colors font-manrope tracking-tight" href="#">Curricula</a>
+<a class="text-[#31353c] hover:text-[#adc6ff] transition-colors font-manrope tracking-tight" href="#">Library</a>
+<a class="text-[#31353c] hover:text-[#adc6ff] transition-colors font-manrope tracking-tight" href="#">Scholars</a>
+<a class="text-[#31353c] hover:text-[#adc6ff] transition-colors font-manrope tracking-tight" href="#">Archive</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-surface-container-highest/50 p-2 rounded-full hover:bg-[#31353c]/50 transition-all">
+<span class="material-symbols-outlined text-[#adc6ff]">notifications</span>
+</button>
+<button class="bg-surface-container-highest/50 p-2 rounded-full hover:bg-[#31353c]/50 transition-all">
+<span class="material-symbols-outlined text-[#adc6ff]">account_circle</span>
+</button>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary-container px-5 py-2 rounded-xl font-semibold shadow-lg shadow-primary/10 transition-transform active:scale-95">
+                New Thread
+            </button>
+</div>
+</header>
+<div class="flex pt-20 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full py-8 bg-[#181c22] w-64 fixed left-0 top-0 pt-24 shadow-[40px_0_60px_-15px_rgba(59,130,246,0.06)]">
+<div class="px-6 mb-8">
+<h3 class="text-[#adc6ff] font-bold font-headline tracking-tight">The Archive</h3>
+<p class="text-xs text-outline opacity-60 font-light">Academic Portal</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-6 py-3 text-[#adc6ff] bg-[#31353c] rounded-r-full font-semibold hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">language</span>
+<span>Linguistics</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-[#31353c] hover:text-[#adc6ff] hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-[#31353c] hover:text-[#adc6ff] hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span>Archaeology</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-[#31353c] hover:text-[#adc6ff] hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Philosophy</span>
+</a>
+</nav>
+<div class="mt-auto px-4 flex flex-col gap-4">
+<button class="w-full bg-surface-container hover:bg-surface-container-highest transition-colors py-3 rounded-xl text-primary font-medium flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_comment</span>
+                    Start Discussion
+                </button>
+<div class="border-t border-outline-variant/10 pt-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-6 py-2 text-[#31353c] hover:text-[#adc6ff] hover:translate-x-1 transition-transform text-sm" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-[#31353c] hover:text-[#adc6ff] hover:translate-x-1 transition-transform text-sm" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span>Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Dashboard Canvas -->
+<main class="flex-1 ml-0 md:ml-64 p-8 overflow-y-auto no-scrollbar bg-surface">
+<div class="max-w-5xl mx-auto space-y-12">
+<!-- Dashboard Content - Asymmetric Hero Layout -->
+<section class="relative group">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+<div class="md:col-span-7">
+<h1 class="text-6xl font-extrabold font-headline leading-none tracking-tighter mb-6 text-on-surface">
+                                Explore the <span class="text-primary-fixed-dim italic">Infinite</span> Ledger.
+                            </h1>
+<p class="text-lg text-on-surface-variant leading-relaxed max-w-xl">
+                                Welcome, Scholar. The archive is alive with new findings from the Mesopotamian excavations. Join the discourse or delve into the digital manuscripts.
+                            </p>
+</div>
+<div class="md:col-span-5 relative">
+<div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl shadow-primary/10">
+<img class="w-full h-full object-cover" data-alt="dramatic low angle of ancient library with tall shelves and dust motes dancing in shafts of blue moonlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkDlTZZiR3s4cKm82x7VcjKNgbNSMyoIlsGxPIyFo8FYOdzySpJr62VN1ArlC7Nbm8FaoXm7Vd-4mWJeDknX6s5HwQ5063j3aj8wQRLGjK8wCj2B5w5r71jYaO1dhxREIvf5dhoeb-iRqZwzx2xRBHZZzlsKpRqUPia94dOLJyUOQJik3IwdQNggmPpMtUu98cs2fQUjLNwMCLEkHZmc3p4zTGj4po0fsK7fVccYW1psyjmY8D6AP8CX6PLLSOupZlcpA5cMd-gF8"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Trending Discussion Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 bg-surface-container p-8 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-6 opacity-10">
+<span class="material-symbols-outlined text-9xl">auto_stories</span>
+</div>
+<div class="relative z-10">
+<span class="bg-primary/20 text-primary text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Active Debate</span>
+<h2 class="text-3xl font-bold font-headline mt-4 mb-4">Linguistic Drift in Proto-Indo-European Dialects</h2>
+<p class="text-on-surface-variant mb-6">42 active scholars currently analyzing the phonological evolution of northern root verbs.</p>
+<div class="flex items-center gap-4">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-surface-container bg-surface-bright flex items-center justify-center text-xs">MA</div>
+<div class="w-10 h-10 rounded-full border-2 border-surface-container bg-surface-bright flex items-center justify-center text-xs">SK</div>
+<div class="w-10 h-10 rounded-full border-2 border-surface-container bg-surface-bright flex items-center justify-center text-xs">HL</div>
+</div>
+<span class="text-sm text-outline">Join the thread...</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl border border-outline-variant/10 flex flex-col justify-between">
+<div>
+<h3 class="text-xl font-bold font-headline mb-2">Philosophy Hall</h3>
+<p class="text-sm text-on-surface-variant">The Ethics of Archive Preservation in the Digital Age.</p>
+</div>
+<button class="mt-8 text-primary font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                            Enter Study <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Create New Thread Modal Overlay -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-surface-container-lowest/80 backdrop-blur-md">
+<div class="w-full max-w-2xl bg-surface-container border border-outline-variant/20 rounded-xl shadow-[0_40px_100px_-15px_rgba(59,130,246,0.15)] overflow-hidden transition-all scale-100">
+<!-- Modal Header -->
+<div class="px-8 pt-8 pb-4 flex justify-between items-center border-b border-outline-variant/5">
+<div>
+<h2 class="text-3xl font-extrabold font-headline text-on-surface tracking-tight">Start a New Discussion</h2>
+<p class="text-sm text-on-surface-variant mt-1">Contribute your insight to the Illuminated Archive.</p>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Content -->
+<form class="p-8 space-y-8">
+<!-- Thread Title Input -->
+<div class="space-y-3">
+<label class="text-xs font-bold uppercase tracking-widest text-primary/80 px-1">Thread Title</label>
+<input class="w-full bg-surface-container-lowest border-none focus:ring-2 focus:ring-primary/40 text-on-surface px-5 py-4 rounded-xl text-lg placeholder:text-outline/40" placeholder="e.g. Rethinking the Bronze Age Collapse..." type="text"/>
+</div>
+<!-- Category Selector -->
+<div class="space-y-4">
+<label class="text-xs font-bold uppercase tracking-widest text-primary/80 px-1">Academic Category</label>
+<div class="flex flex-wrap gap-3">
+<button class="px-4 py-2 rounded-full border border-outline-variant/30 text-sm font-medium hover:bg-surface-variant transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-sm">language</span> Linguistics
+                        </button>
+<button class="px-4 py-2 rounded-full bg-primary/10 border border-primary/50 text-primary text-sm font-semibold flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-sm">history</span> History
+                        </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant/30 text-sm font-medium hover:bg-surface-variant transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-sm">account_balance</span> Archaeology
+                        </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant/30 text-sm font-medium hover:bg-surface-variant transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-sm">menu_book</span> Philosophy
+                        </button>
+</div>
+</div>
+<!-- Rich Text Body -->
+<div class="space-y-3">
+<label class="text-xs font-bold uppercase tracking-widest text-primary/80 px-1">Body Content</label>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest">
+<!-- Toolbar -->
+<div class="flex items-center gap-4 px-4 py-3 border-b border-outline-variant/10">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">format_bold</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">format_italic</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">link</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">format_list_bulleted</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">image</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">code</span>
+</div>
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-on-surface-variant px-5 py-4 min-h-[180px] leading-relaxed resize-none" placeholder="Expand your thoughts here. Use markdown for complex notation..."></textarea>
+</div>
+</div>
+<!-- Modal Actions -->
+<div class="flex items-center justify-end gap-6 pt-4">
+<button class="text-on-surface-variant hover:text-error font-semibold transition-colors" type="button">
+                        Cancel
+                    </button>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary-container px-10 py-4 rounded-xl font-bold shadow-2xl shadow-primary/20 hover:translate-y-[-2px] transition-all active:scale-95" type="submit">
+                        Post Discussion
+                    </button>
+</div>
+</form>
+</div>
+</div>
+</body></html>

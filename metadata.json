@@ -1,0 +1,6 @@
+{
+  "name": "Okkhor",
+  "description": "The Illuminated Archive — Research episodes, scholarly directory, and Bangla knowledge community.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

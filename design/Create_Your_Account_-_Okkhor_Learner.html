@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Your Account | Okkhor Illuminated Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hind+Siliguri:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#d8e2ff",
+                    "secondary-container": "#404a59",
+                    "surface": "#10141a",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "on-primary": "#002e6a",
+                    "tertiary": "#ffb786",
+                    "on-tertiary": "#502400",
+                    "primary-container": "#4d8eff",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "outline": "#8c909f",
+                    "on-surface-variant": "#c2c6d6",
+                    "inverse-on-surface": "#2d3137",
+                    "error": "#ffb4ab",
+                    "on-secondary": "#27313f",
+                    "tertiary-container": "#df7412",
+                    "surface-dim": "#10141a",
+                    "secondary": "#bdc7d9",
+                    "surface-tint": "#adc6ff",
+                    "on-secondary-fixed-variant": "#3d4756",
+                    "error-container": "#93000a",
+                    "inverse-primary": "#005ac2",
+                    "on-background": "#dfe2eb",
+                    "background": "#10141a",
+                    "tertiary-fixed": "#ffdcc6",
+                    "on-error": "#690005",
+                    "primary": "#adc6ff",
+                    "surface-container-low": "#181c22",
+                    "surface-container-lowest": "#0a0e14",
+                    "surface-container-high": "#262a31",
+                    "surface-container": "#1c2026",
+                    "outline-variant": "#424754",
+                    "on-tertiary-fixed": "#311400",
+                    "on-surface": "#dfe2eb",
+                    "inverse-surface": "#dfe2eb",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-highest": "#31353c",
+                    "on-tertiary-container": "#461f00",
+                    "surface-variant": "#31353c",
+                    "on-primary-container": "#00285d",
+                    "secondary-fixed": "#d9e3f6",
+                    "primary-fixed-dim": "#adc6ff",
+                    "secondary-fixed-dim": "#bdc7d9",
+                    "on-secondary-container": "#afb9cb",
+                    "on-primary-fixed-variant": "#004395",
+                    "on-secondary-fixed": "#121c2a",
+                    "on-primary-fixed": "#001a42",
+                    "surface-bright": "#353940"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"],
+                    "bangla": ["Hind Siliguri"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(49, 53, 60, 0.4);
+            backdrop-filter: blur(20px);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(173, 198, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30 min-h-screen flex flex-col">
+<!-- TopNavBar Suppression Check: Top-level landing/onboarding usually hides full nav. Showing minimal Brand Anchor -->
+<header class="fixed top-0 w-full z-50 bg-[#10141a]/80 backdrop-blur-md">
+<div class="flex justify-between items-center px-6 py-6 max-w-7xl mx-auto w-full">
+<div class="text-2xl font-bold tracking-tighter text-[#adc6ff] font-headline">Okkhor</div>
+<div class="hidden md:flex gap-8 items-center">
+<span class="text-slate-400 font-medium text-sm">Already have an account?</span>
+<a class="text-[#adc6ff] font-bold text-sm hover:underline transition-all" href="#">Sign In</a>
+</div>
+</div>
+</header>
+<main class="flex-grow flex items-center justify-center pt-24 pb-12 px-6">
+<div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Content Section: Value Proposition (Editorial Asymmetry) -->
+<div class="lg:col-span-5 space-y-12 order-2 lg:order-1">
+<div class="space-y-6">
+<h1 class="font-headline font-extrabold text-5xl lg:text-6xl text-primary leading-tight tracking-tighter text-glow">
+                        The Illuminated Archive.
+                    </h1>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-md">
+                        Join a community of scholars and lifelong learners unlocking deep insights through the curated power of Okkhor.
+                    </p>
+</div>
+<div class="space-y-8">
+<!-- Benefit 1 -->
+<div class="flex gap-6 group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary shrink-0 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-xl text-on-surface mb-1">Daily Research Episodes</h3>
+<p class="text-on-surface-variant text-sm font-body">Bite-sized scholarly breakthroughs delivered to your digital sanctuary every morning.</p>
+</div>
+</div>
+<!-- Benefit 2 -->
+<div class="flex gap-6 group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary shrink-0 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">translate</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-xl text-on-surface mb-1">Expert Summaries in Bangla</h3>
+<p class="font-bangla text-[#c2c6d6] leading-[1.6x] text-base">জটিল বিষয়গুলোর সহজ ও সাবলীল বাংলা সারসংক্ষেপ, যা আপনার জ্ঞানচর্চাকে করবে আরও গভীর।</p>
+</div>
+</div>
+<!-- Benefit 3 -->
+<div class="flex gap-6 group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary shrink-0 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-xl text-on-surface mb-1">Premium Scholarly Access</h3>
+<p class="text-on-surface-variant text-sm font-body">Full access to the Archive’s restricted manuscripts and peer-reviewed pathways.</p>
+</div>
+</div>
+</div>
+<!-- Subtle Proof Point -->
+<div class="pt-8 border-t border-outline-variant/15 flex items-center gap-4">
+<div class="flex -space-x-3">
+<img class="w-10 h-10 rounded-full border-2 border-surface" data-alt="portrait of a professional woman with a confident smile, scholarly appearance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWwE6QUYe0EV5KoO6XjoP0lnh8zfdZw5E44uZ5_3OiAC4IuRaCmgtSe8hUaC04UZBuGeFcO25sBrP_j_nbm2Fnb6BpUbNqYPXOQZRna4s7g6jVDeFb4N4JplE104PiO9soqpjbVa_9GPlnKzJAFnhdGVrLx8JToJrneynaL0UYjMwL4wSa3xCONOBGI7l680SKKgb3KszlTVTiVgCigUTeDPdT1m1TGv6Waw8CXfZylIw4ECiuVPaofcAcw_sHD9m4DDnNubMlDqQ"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface" data-alt="middle aged academic man with glasses in a library setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSM_foiyHqNlQWTuV3iWqtLltNnaybcP_NGR8Pm0uth3WzsGoqt8tCdazpVPFz1hd8Ig28FA041G-5BqSg-MGJa7pbXdmOl4-tPsGlNPNMocyUyOIzMluAkwB5qBzHtpbHNNykCfPgXkTJ3pURmRO7WihwNygTDaipxQNih8-A8c6Fq6jjwfXuHVirpsFesX4Q9RBEqmrCaFdglg28uuxb2q288kLxcpKkITeAQhghQqLO4FhwqKBKcf1pu4LzzcWe9cstJ-aC_uA"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface" data-alt="young male student smiling warmly in a modern study environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLrLr6J2h1WjdZbs75Tmepd5Q95zkoNRt77xIe4se-x8ObYHRpngx6AzM5DwkRVj6JqDXpQGpEKF2F6_--50j8_yNkm_CocRSfA2jO-8MU2ii48YkFxnj9pmi4SKLAwHzQsI5ZjffIvbWmEFFQaUQd5G2-oS5BFDR9A3zBIsrsBb1TWK2AVb-NiNfQdaiKOfs-QYe59WwF3Epgz48drL9UpBSxNd7pedVnrZ81v_61mbHiS4gztyFjBgI06Jct2p75jQgz9O3pSHI"/>
+</div>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-widest">Joined by 12k+ Scholars</p>
+</div>
+</div>
+<!-- Registration Form Section (The "Inset" Feel) -->
+<div class="lg:col-span-7 flex justify-center lg:justify-end order-1 lg:order-2">
+<div class="w-full max-w-md bg-surface-container-low rounded-[2rem] p-8 lg:p-12 relative overflow-hidden">
+<!-- Light Leak Decorative Element -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-[80px]"></div>
+<div class="relative z-10">
+<header class="mb-10 text-center lg:text-left">
+<span class="inline-block px-3 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-[0.2em] rounded-full mb-4">Step 01: Identity</span>
+<h2 class="text-3xl font-headline font-bold text-on-surface">Create Account</h2>
+<p class="text-on-surface-variant text-sm mt-2">Begin your journey into the illuminated depths.</p>
+</header>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant ml-1">Full Name</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-4 text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-primary/40 transition-all outline-none" placeholder="e.g. Dr. Arifin Rahman" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant ml-1">Academic Email</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-4 text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-primary/40 transition-all outline-none" placeholder="name@institution.edu" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant ml-1">Secure Password</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-4 text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-primary/40 transition-all outline-none" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+<p class="text-[10px] text-outline ml-1">Must be at least 12 characters with one symbol.</p>
+</div>
+<div class="pt-4">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary font-headline font-bold py-4 rounded-xl shadow-[0_10px_30px_rgba(173,198,255,0.2)] hover:shadow-[0_15px_40px_rgba(173,198,255,0.3)] hover:-translate-y-0.5 active:scale-95 transition-all duration-300" type="submit">
+                                    Initialize Account
+                                </button>
+</div>
+<div class="relative py-4 flex items-center justify-center">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/20"></div>
+</div>
+<span class="relative px-4 bg-surface-container-low text-[10px] uppercase tracking-widest text-outline">or continue with</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 bg-surface-container-highest/50 border border-outline-variant/10 py-3 rounded-xl hover:bg-surface-container-highest transition-all group" type="button">
+<img alt="Google Logo" class="w-5 h-5 group-hover:scale-110 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTv8PnGa9WxFMD8QINhZYX0vb3PBsrqWKzfF6Kdh5UGiMeeHCyjHa7d8q6uZ8hnOoQShJGUyxHkDKql8QwJM4ZQZubWn9jUM2w5gncFp9Fp8IP3MSaKNwpZuvrEJ1aTx4jW1pxDhgBCb43QzNKcJUFauXHNRwh3pGVRIHfMkvbfyRsp1aTrBkz0iQ8xWwAvxowiSoyBYSJAMN1zEvKHt1aWFQg6P8WShzE6QaHbWzZffspJE2M8SZLZgW6jtEo-THRoJgFv5DTO0E"/>
+<span class="text-xs font-bold">Google</span>
+</button>
+<button class="flex items-center justify-center gap-3 bg-surface-container-highest/50 border border-outline-variant/10 py-3 rounded-xl hover:bg-surface-container-highest transition-all group" type="button">
+<img alt="GitHub Logo" class="w-5 h-5 invert group-hover:scale-110 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkrorKbC3z-zvrKqq51HJduuvYgS5TgcBf1h-T7xXMrtFo2KERbTlZM3pkEifM1vFJu__y0FP4HLBPmpqwTHHycwKPn9gnaN00dyx7BqRXj5Fga4JCWVDVl30jLkLTR1cAqxjjnf4vADJh9k53vxwgdjY4ujO1qFHVtN5DMB6L0c8OzSZNrIbjU6MTOHG6z2wp5tOnj6gaEBigwPzV0NgCnPZIzd0ofo3KkfsF8kqrFCBMH_qYhtyLfNOtEbWmIodhJKWfnf08m38"/>
+<span class="text-xs font-bold">GitHub</span>
+</button>
+</div>
+<p class="text-center text-[11px] text-on-surface-variant leading-relaxed px-4">
+                                By creating an account, you agree to Okkhor’s 
+                                <a class="text-primary hover:underline" href="#">Terms of Scholarship</a> and 
+                                <a class="text-primary hover:underline" href="#">Privacy Policy</a>.
+                            </p>
+</form>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="w-full py-12 border-t border-[#31353c]/15 bg-[#10141a]">
+<div class="flex flex-col items-center justify-center space-y-6 w-full px-6">
+<div class="font-manrope font-bold text-[#adc6ff] text-lg">Okkhor Illuminated Archive</div>
+<div class="flex gap-8 flex-wrap justify-center font-hind-siliguri text-sm">
+<a class="text-slate-500 hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="text-slate-500 hover:text-white transition-colors" href="#">Terms of Scholarship</a>
+<a class="text-slate-500 hover:text-white transition-colors" href="#">Institutional Access</a>
+</div>
+<p class="text-slate-500 font-hind-siliguri text-xs text-center">
+                © 2024 Okkhor Illuminated Archive. All Rights Reserved.
+            </p>
+</div>
+</footer>
+</body></html>

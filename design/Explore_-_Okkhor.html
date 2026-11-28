@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Okkhor - Explore</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hind+Siliguri:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "primary-container": "#4d8eff",
+                        "surface-container-highest": "#31353c",
+                        "on-primary-fixed": "#001a42",
+                        "secondary-container": "#404a59",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "surface-container-high": "#262a31",
+                        "on-tertiary-fixed": "#311400",
+                        "secondary": "#bdc7d9",
+                        "tertiary-container": "#df7412",
+                        "on-secondary-container": "#afb9cb",
+                        "surface-container-low": "#181c22",
+                        "on-background": "#dfe2eb",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-error": "#690005",
+                        "surface-bright": "#353940",
+                        "on-primary": "#002e6a",
+                        "on-secondary-fixed-variant": "#3d4756",
+                        "tertiary-fixed": "#ffdcc6",
+                        "inverse-surface": "#dfe2eb",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "outline": "#8c909f",
+                        "surface-container-lowest": "#0a0e14",
+                        "on-secondary-fixed": "#121c2a",
+                        "outline-variant": "#424754",
+                        "inverse-primary": "#005ac2",
+                        "surface": "#10141a",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#d8e2ff",
+                        "on-secondary": "#27313f",
+                        "on-primary-container": "#00285d",
+                        "surface-variant": "#31353c",
+                        "secondary-fixed": "#d9e3f6",
+                        "surface-dim": "#10141a",
+                        "on-tertiary": "#502400",
+                        "on-surface": "#dfe2eb",
+                        "tertiary": "#ffb786",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary-container": "#461f00",
+                        "on-surface-variant": "#c2c6d6",
+                        "primary": "#adc6ff",
+                        "surface-tint": "#adc6ff",
+                        "secondary-fixed-dim": "#bdc7d9",
+                        "background": "#10141a",
+                        "inverse-on-surface": "#2d3137",
+                        "surface-container": "#1c2026"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "bangla": ["Hind Siliguri"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #10141a;
+            color: #dfe2eb;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .custom-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .headline-font {
+            font-family: 'Manrope', sans-serif;
+        }
+        .bangla-font {
+            font-family: 'Hind Siliguri', sans-serif;
+            line-height: 1.6;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 bg-[#10141a]/80 backdrop-blur-xl shadow-[0_40px_60px_-15px_rgba(59,130,246,0.06)]">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="text-2xl font-extrabold bg-gradient-to-r from-[#adc6ff] to-[#4d8eff] bg-clip-text text-transparent headline-font tracking-tight">Okkhor</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-blue-400 active:scale-95 duration-200" data-icon="notifications">notifications</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden ring-1 ring-outline-variant/30">
+<img alt="User" data-alt="Close-up portrait of a professional man with clean lighting and neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV0GpAf_ZMI7lAzZbPtHIwlKTAJMPTP9ibNeswE14_2tVkcjwvAX5NqaNGqKq7Zw3yx8CXiyI9X0MYhHYU-ql4f96VIYd2JcMbU8NGFMw-PDN_AJy6WKMpLvg-CRf5gGFMC7ub0BzqOqmxoXTXKCJehK1CodXfdn3ZdDQ7iEWIrVGzFZMOoE1Ss_MqYA9WAiiWunOBrLuHVWiK2WpzN4qDVZmA7jqhXPUK034GaQ-zjzogwh7uwdahsYLgYc1MmjuqZI9mLUar8eg"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-32">
+<!-- Sticky Search & Category Section -->
+<div class="sticky top-16 z-40 bg-surface/95 backdrop-blur-md pb-4 pt-2">
+<!-- Search Bar -->
+<div class="px-6 mb-4">
+<div class="relative flex items-center h-12 bg-surface-container-lowest rounded-xl group transition-all duration-300 ring-1 ring-outline-variant/10 focus-within:ring-primary/40">
+<span class="material-symbols-outlined absolute left-4 text-slate-500" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 pl-12 text-on-surface placeholder:text-slate-600 text-sm" placeholder="Search courses, paths..." type="text"/>
+<span class="material-symbols-outlined absolute right-4 text-slate-500" data-icon="tune">tune</span>
+</div>
+</div>
+<!-- Category Chips -->
+<div class="flex overflow-x-auto px-6 gap-2 custom-scrollbar items-center h-10">
+<div class="flex-shrink-0 px-4 h-10 flex items-center justify-center bg-primary text-on-primary-container rounded-full text-xs font-bold headline-font tracking-tight whitespace-nowrap shadow-lg shadow-primary/10">Science</div>
+<div class="flex-shrink-0 px-4 h-10 flex items-center justify-center bg-surface-container-high text-slate-400 rounded-full text-xs font-semibold headline-font tracking-tight whitespace-nowrap hover:bg-slate-800/50 transition-colors">Technology</div>
+<div class="flex-shrink-0 px-4 h-10 flex items-center justify-center bg-surface-container-high text-slate-400 rounded-full text-xs font-semibold headline-font tracking-tight whitespace-nowrap hover:bg-slate-800/50 transition-colors">Health</div>
+<div class="flex-shrink-0 px-4 h-10 flex items-center justify-center bg-surface-container-high text-slate-400 rounded-full text-xs font-semibold headline-font tracking-tight whitespace-nowrap hover:bg-slate-800/50 transition-colors">Business</div>
+<div class="flex-shrink-0 px-4 h-10 flex items-center justify-center bg-surface-container-high text-slate-400 rounded-full text-xs font-semibold headline-font tracking-tight whitespace-nowrap bangla-font hover:bg-slate-800/50 transition-colors">Bangla Studies</div>
+</div>
+<!-- Filter Row -->
+<div class="flex gap-4 px-6 mt-6 h-8 items-center overflow-x-auto custom-scrollbar">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container-low rounded-lg text-[11px] font-medium text-slate-400 ring-1 ring-outline-variant/10 whitespace-nowrap">
+<span>Duration</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container-low rounded-lg text-[11px] font-medium text-slate-400 ring-1 ring-outline-variant/10 whitespace-nowrap">
+<span>Difficulty</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container-low rounded-lg text-[11px] font-medium text-slate-400 ring-1 ring-outline-variant/10 whitespace-nowrap">
+<span>Ratings</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Content Grid -->
+<div class="px-6 grid grid-cols-2 gap-4 mt-2">
+<!-- Card 1 -->
+<div class="bg-surface-container rounded-xl overflow-hidden group">
+<div class="h-[100px] relative">
+<img alt="Quantum Physics" class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-500" data-alt="Dramatic laboratory setting with blue laser lights and complex equipment in a dark atmospheric environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHq1MlkxVpUg5pHCv_ZFdkvkUR5jDI3gSyg5B32LKVzsyUhPZytcn8mkIEB42noL2y9Q93Y_6sf_P01FydFFkshJkFix5B8MYAC3m03XMH2uTy3i0q0RIyhvf0rDTc4iJUKRtlrrmBRkSt8LSwBW6FDiIz7nK-vHpQYQoUqTcsD3Z2R6169GwJhVb7yTTrzDKkyfSZ7sSTWs400y2G8af0zDSIpX2BHtwwpi2HMRc1vZwq8gKgYzjuLeZL44tIiu9lT0VcOs9ZQN8"/>
+<div class="absolute top-2 right-2 bg-primary/20 backdrop-blur-md px-2 py-0.5 rounded-full">
+<span class="text-[10px] font-bold text-primary headline-font">PRO</span>
+</div>
+</div>
+<div class="p-3">
+<h3 class="text-xs font-bold leading-tight line-clamp-2 headline-font text-on-surface h-8 mb-3">Quantum Mechanics: Foundations of Modern Physics</h3>
+<div class="flex items-center justify-between text-[10px] text-slate-500 font-medium">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="schedule">schedule</span>
+<span>12h 45m</span>
+</div>
+<span class="text-primary-fixed-dim">Physics</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container rounded-xl overflow-hidden group">
+<div class="h-[100px] relative">
+<img alt="Space Exploration" class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-500" data-alt="High-resolution orbital view of earth at night with glowing city lights and atmospheric curvature" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiLYhwbWCZp6kBBbzUGNMzj8VvspqEoIwHC8R20wJ2AYPORPbTy84DUgEbDOi3wPPFIGE5EF76iwC0vhJc_C3wKbUI4G5abHcdUe0gUgXwHMRkN2qYEDpj9nYJJwmKb0Gl4xFnIQ2uASAtEKFFSXpX2pOrYfiGwUkvCXqdlEwW4VB5QHpzMxgSbvtv2EMAHYbQhjR2A4II9uSjxnSXK9_tjbJKcZdLYrNjgap2lj6F24886T1xG3sLgCVDV4Vj-j0gZ4-QBVKIvEk"/>
+<div class="absolute top-2 right-2 bg-surface-container-highest/60 backdrop-blur-md px-2 py-0.5 rounded-full">
+<span class="text-[10px] font-bold text-white headline-font">FREE</span>
+</div>
+</div>
+<div class="p-3">
+<h3 class="text-xs font-bold leading-tight line-clamp-2 headline-font text-on-surface h-8 mb-3">Astrophysics: Journey to the Deep Cosmos</h3>
+<div class="flex items-center justify-between text-[10px] text-slate-500 font-medium">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="schedule">schedule</span>
+<span>8h 20m</span>
+</div>
+<span class="text-primary-fixed-dim">Space</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container rounded-xl overflow-hidden group">
+<div class="h-[100px] relative">
+<img alt="Biotechnology" class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-500" data-alt="Close up of a DNA helix model with soft focus laboratory background and teal lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc5h_AG8aICDIHgW5-6l-JDYnUtZlw-kg1CbAuXrZgOQtltq5gBESD4AxEPc1zFMo3ao-3C_nv1a96Rbzepjnb5uD1cjPD_TCMxP-xJVqglnP2Ykf99hxAHFc7mkHiBxxb9bw3_0WxRkJ2N-URYhd5xCYWfauptWab9eLuqAcRFgoTWywSdBDD_q-GnVjN7urD99cd2LXoBfNQHMy8VBnidDmbux_9jYVqhVQA41P_DUWPn6d-SfzIuIkG9to4EFaFwMPoR1TFNdE"/>
+</div>
+<div class="p-3">
+<h3 class="text-xs font-bold leading-tight line-clamp-2 headline-font text-on-surface h-8 mb-3">Genetics and Bioengineering Masterclass</h3>
+<div class="flex items-center justify-between text-[10px] text-slate-500 font-medium">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="schedule">schedule</span>
+<span>15h 10m</span>
+</div>
+<span class="text-primary-fixed-dim">Biology</span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container rounded-xl overflow-hidden group">
+<div class="h-[100px] relative">
+<img alt="Robotics" class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-500" data-alt="Mechanical robotic hand reaching out with intricate joint details and cinematic rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClmRyD8GHPVMJdW3lreVemGyPmgq42g6TJLmdzOkpfCjE-lz5SQrVG1l1eQ7OOFtRMgBfbueYhDEGDT2R8xsUG1GB15dcF2N2JzFtdtu_E1KX3NSv8EwEl39p9XXHvkfWN2_FLR_7qHvqbqVSP3iNLYeYDoAIggXN3rClyWxRMnabmaNf-46Q1yo776FI4RRjO8-xwxtX_0beKr9vtxWk9uJbJmrqHOhSL8uT2K9Qtti5vs_FjTxGPboFzNPZu6Dr8YmSv-3nljE8"/>
+</div>
+<div class="p-3">
+<h3 class="text-xs font-bold leading-tight line-clamp-2 headline-font text-on-surface h-8 mb-3">Applied Robotics: From Sensors to Motion</h3>
+<div class="flex items-center justify-between text-[10px] text-slate-500 font-medium">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="schedule">schedule</span>
+<span>20h 30m</span>
+</div>
+<span class="text-primary-fixed-dim">Tech</span>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface-container rounded-xl overflow-hidden group">
+<div class="h-[100px] relative">
+<img alt="Nuclear Energy" class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-500" data-alt="Aesthetic cooling towers of a power plant against a deep blue dusk sky with steam rising" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG5ixtsksV1VgaBujNTMxwngivWKwK7O0P-8E18wgRFoerdIXKW-WWYhidd8WvNiK9NHGZh0qgD5tM-DpYaq5Ud5FGJVgOJyDVT70Jpa1bk1SBiUND_dMu_ZIQOxGmQg8PivVuPXi-RQgODxHg1_6vQq_J-Lw35KffjMlZHzLQHRYmB-9wjcwBVn4APA6jOHdzmhKfVqqNeNxzvc7090ms4_VCubgnDRAJpp0OyPaX5iKmgF1AIgHJHLYsZyIxmkM9bA16nJBg7AU"/>
+</div>
+<div class="p-3">
+<h3 class="text-xs font-bold leading-tight line-clamp-2 headline-font text-on-surface h-8 mb-3">Nuclear Science: Clean Energy for Tomorrow</h3>
+<div class="flex items-center justify-between text-[10px] text-slate-500 font-medium">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="schedule">schedule</span>
+<span>6h 50m</span>
+</div>
+<span class="text-primary-fixed-dim">Energy</span>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-surface-container rounded-xl overflow-hidden group">
+<div class="h-[100px] relative">
+<img alt="Chemistry" class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-500" data-alt="Macrophotography of chemical reaction with vibrant liquid swirls and bubbles in glass container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4KrGWls7cmHsXefIywk8ZwNyXiTS_R-OWdT6qefC0gF2MXfBOFWe8d4DfvBPbL_TZzduFXA0UUpTyfibYk3AlbOwT97UcUcEhKg1ghhpj0O9TTH-bvj_OHjawTb9OZLmHWqqU_JtG29JJsyDcrBhOMbr4yMgIMC40IkKSCKgCIUL2NwchjLuXFfor9a9k99FbpMi5Rm8jp_wMRJX9FxX-Oi1ssMOQE73YUx0dVqmARupiz9g6WYvGNr-MtIigNVLDO_mKJGawAHI"/>
+</div>
+<div class="p-3">
+<h3 class="text-xs font-bold leading-tight line-clamp-2 headline-font text-on-surface h-8 mb-3">Organic Chemistry: Molecular Transformations</h3>
+<div class="flex items-center justify-between text-[10px] text-slate-500 font-medium">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="schedule">schedule</span>
+<span>18h 15m</span>
+</div>
+<span class="text-primary-fixed-dim">Science</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-[#10141a]/90 backdrop-blur-lg border-t border-slate-800/50 flex justify-around items-center px-4 pb-6 pt-2 shadow-2xl">
+<a class="flex flex-col items-center justify-center text-slate-500 p-2 hover:text-blue-300 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-manrope text-[10px] uppercase tracking-widest font-semibold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-500/10 text-blue-400 rounded-2xl p-2 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-manrope text-[10px] uppercase tracking-widest font-semibold">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 p-2 hover:text-blue-300 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="auto_stories">auto_stories</span>
+<span class="font-manrope text-[10px] uppercase tracking-widest font-semibold">Paths</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 p-2 hover:text-blue-300 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="group">group</span>
+<span class="font-manrope text-[10px] uppercase tracking-widest font-semibold">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 p-2 hover:text-blue-300 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-manrope text-[10px] uppercase tracking-widest font-semibold">Profile</span>
+</a>
+</nav>
+</body></html>
