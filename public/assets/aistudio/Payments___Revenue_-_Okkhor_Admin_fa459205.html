@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Okkhor Payments &amp; Revenue</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#181c22",
+                    "surface-container": "#1c2026",
+                    "inverse-surface": "#dfe2eb",
+                    "on-surface": "#dfe2eb",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "on-secondary-fixed": "#121c2a",
+                    "on-primary-fixed-variant": "#004395",
+                    "outline-variant": "#424754",
+                    "surface-container-highest": "#31353c",
+                    "tertiary": "#ffb786",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#311400",
+                    "on-tertiary": "#502400",
+                    "surface-variant": "#31353c",
+                    "primary-fixed-dim": "#adc6ff",
+                    "secondary-fixed-dim": "#bdc7d9",
+                    "on-tertiary-container": "#461f00",
+                    "inverse-on-surface": "#2d3137",
+                    "secondary": "#bdc7d9",
+                    "on-error-container": "#ffdad6",
+                    "error-container": "#93000a",
+                    "tertiary-fixed": "#ffdcc6",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "background": "#10141a",
+                    "inverse-primary": "#005ac2",
+                    "surface-container-lowest": "#0a0e14",
+                    "secondary-fixed": "#d9e3f6",
+                    "primary": "#adc6ff",
+                    "on-primary-fixed": "#001a42",
+                    "tertiary-container": "#df7412",
+                    "on-secondary-container": "#afb9cb",
+                    "secondary-container": "#404a59",
+                    "on-error": "#690005",
+                    "on-primary": "#002e6a",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary-fixed-variant": "#3d4756",
+                    "surface-tint": "#adc6ff",
+                    "on-primary-container": "#00285d",
+                    "surface": "#10141a",
+                    "primary-container": "#4d8eff",
+                    "outline": "#8c909f",
+                    "surface-container-high": "#262a31",
+                    "surface-bright": "#353940",
+                    "on-surface-variant": "#c2c6d6",
+                    "on-secondary": "#27313f",
+                    "on-background": "#dfe2eb",
+                    "surface-dim": "#10141a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "16px",
+                    "xl": "24px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .bg-primary-gradient {
+        background: linear-gradient(135deg, #4d8eff 0%, #adc6ff 100%);
+      }
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: #0a0e14; }
+      ::-webkit-scrollbar-thumb { background: #31353c; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-[#0a0e14] border-r border-[#1c2026]/10 shadow-2xl shadow-black/50 flex flex-col h-full py-4 space-y-1 z-50">
+<div class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-gradient flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-white font-headline leading-none">Okkhor Admin</h1>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold mt-1">Enterprise Management</p>
+</div>
+</div>
+<nav class="mt-8 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-semibold text-sm font-manrope">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-semibold text-sm font-manrope">Content</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span class="font-semibold text-sm font-manrope">Bulk Upload</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">rebase_edit</span>
+<span class="font-semibold text-sm font-manrope">Pipeline</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">movie_filter</span>
+<span class="font-semibold text-sm font-manrope">Video Studio</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-semibold text-sm font-manrope">Scholars</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-semibold text-sm font-manrope">Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-semibold text-sm font-manrope">Curriculum</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-semibold text-sm font-manrope">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-[#1c2026] text-[#3B82F6] rounded-lg mx-2 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-semibold text-sm font-manrope">Payments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-semibold text-sm font-manrope">Settings</span>
+</a>
+</nav>
+<div class="px-4 py-6 border-t border-[#1c2026]/20">
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-semibold text-sm">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-semibold text-sm">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen bg-surface p-8">
+<!-- Top Navigation Area -->
+<header class="flex items-center justify-between mb-10">
+<div>
+<h2 class="text-3xl font-extrabold font-headline tracking-tight text-white">Payments &amp; Revenue</h2>
+<p class="text-on-surface-variant text-sm mt-1">Manage global transactions and scholar settlements</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-all text-on-surface text-sm font-semibold border border-outline-variant/10">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                    Download CSV
+                </button>
+<button class="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary-gradient text-on-primary-container text-sm font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">analytics</span>
+                    Generate Report
+                </button>
+</div>
+</header>
+<!-- Bento Metric Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Total Revenue Card -->
+<div class="bg-surface-container-low p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all duration-700"></div>
+<div class="flex items-start justify-between">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Total Revenue</p>
+<h3 class="text-3xl font-black font-headline text-white">$1,284,592.00</h3>
+<div class="flex items-center gap-2 mt-4">
+<span class="flex items-center text-[10px] font-bold px-2 py-0.5 rounded bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-[12px] mr-1">trending_up</span>
+                                +12.4%
+                            </span>
+<span class="text-[11px] text-on-surface-variant font-medium">vs last month</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+</div>
+</div>
+<!-- Scholar Payouts Card -->
+<div class="bg-surface-container-low p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-tertiary/10 rounded-full blur-2xl group-hover:bg-tertiary/20 transition-all duration-700"></div>
+<div class="flex items-start justify-between">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Scholar Payouts</p>
+<h3 class="text-3xl font-black font-headline text-white">$842,104.50</h3>
+<div class="flex items-center gap-2 mt-4 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                            Next payout in 4 days
+                        </div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+</div>
+</div>
+<!-- Commissions Card -->
+<div class="bg-surface-container-low p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-secondary/10 rounded-full blur-2xl group-hover:bg-secondary/20 transition-all duration-700"></div>
+<div class="flex items-start justify-between">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Okkhor Commissions</p>
+<h3 class="text-3xl font-black font-headline text-white">$442,487.50</h3>
+<div class="flex items-center gap-2 mt-4 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                            35% Platform Margin
+                        </div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Transactions Table Section -->
+<section class="bg-surface-container rounded-xl overflow-hidden shadow-xl border border-outline-variant/5">
+<div class="p-6 border-b border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<h4 class="text-lg font-bold font-headline text-white">Recent Transactions</h4>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Live Feed</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="bg-surface-container-high border-none rounded-lg pl-10 pr-4 py-1.5 text-xs w-64 focus:ring-1 focus:ring-primary text-on-surface placeholder:text-on-surface-variant/50" placeholder="Search by ID or scholar..." type="text"/>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 text-[11px] font-black text-on-surface-variant uppercase tracking-widest">Transaction ID</th>
+<th class="px-6 py-4 text-[11px] font-black text-on-surface-variant uppercase tracking-widest">Recipient / Method</th>
+<th class="px-6 py-4 text-[11px] font-black text-on-surface-variant uppercase tracking-widest">Amount</th>
+<th class="px-6 py-4 text-[11px] font-black text-on-surface-variant uppercase tracking-widest">Security Status</th>
+<th class="px-6 py-4 text-[11px] font-black text-on-surface-variant uppercase tracking-widest">Date</th>
+<th class="px-6 py-4 text-[11px] font-black text-on-surface-variant uppercase tracking-widest text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- Transaction Row 1 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors group">
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-primary font-medium tracking-tight">TXN-9028-4421</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest flex items-center justify-center text-xs font-bold text-white">JD</div>
+<div>
+<p class="text-xs font-bold text-white leading-tight">Dr. Jamal Uddin</p>
+<p class="text-[10px] text-on-surface-variant font-mono">**** **** 4292 (SWIFT)</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-bold text-white">$1,250.00</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="flex items-center gap-1 text-[10px] font-bold text-primary px-2 py-0.5 rounded-full bg-primary/10">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                                        SECURE
+                                    </span>
+<span class="text-[10px] text-on-surface-variant/60 italic">PCI-DSS V4.0</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-[11px] text-on-surface-variant">Oct 24, 2023 • 14:22</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 rounded-lg hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">receipt_long</span>
+</button>
+</td>
+</tr>
+<!-- Transaction Row 2 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors group">
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-primary font-medium tracking-tight">TXN-8812-3901</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="professional portrait of an educator in a modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIRjdGsAY8BYgb5EbCAOfiRukw2ICLu9P_Va8eQZfaYVDkXex4UbipMl0BxFWvF46LBj4R-AqIHvOPf02KpiNIYI1dqognXNANs4npQdKIByz34KuPx5iXTJMX2czPWLJ6BVDYXP6x6maoIzvwQe2Ot6whyWANMGc30r7iUcGmQJFjyrMzzS8LqJftn8FVM9Y18Gmv_2EZsEPivSLkg1GG7UAmXR3Ed4g8UDv9L4_DBdNMU1_OxzLpg-L1rcDT7VgxE7DjXyWE5qE"/>
+<div>
+<p class="text-xs font-bold text-white leading-tight">Sarah Al-Zamil</p>
+<p class="text-[10px] text-on-surface-variant font-mono">**** **** 0019 (PayPal)</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-bold text-white">$890.45</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="flex items-center gap-1 text-[10px] font-bold text-primary px-2 py-0.5 rounded-full bg-primary/10">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                                        ENCRYPTED
+                                    </span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-[11px] text-on-surface-variant">Oct 24, 2023 • 11:05</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 rounded-lg hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">receipt_long</span>
+</button>
+</td>
+</tr>
+<!-- Transaction Row 3 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors group">
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-primary font-medium tracking-tight">TXN-7742-1192</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-tertiary-container flex items-center justify-center text-xs font-bold text-on-tertiary-container">MK</div>
+<div>
+<p class="text-xs font-bold text-white leading-tight">Md. Kamruzzaman</p>
+<p class="text-[10px] text-on-surface-variant font-mono">**** **** 8821 (Wire)</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-bold text-white">$2,100.00</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="flex items-center gap-1 text-[10px] font-bold text-tertiary px-2 py-0.5 rounded-full bg-tertiary/10">
+<span class="material-symbols-outlined text-[12px]">security</span>
+                                        PROCESSING
+                                    </span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-[11px] text-on-surface-variant">Oct 23, 2023 • 23:59</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 rounded-lg hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">receipt_long</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-surface-container-low/30 border-t border-outline-variant/5 flex items-center justify-between">
+<p class="text-[10px] text-on-surface-variant font-medium">Showing 10 of 1,284 transactions</p>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 rounded bg-surface-container-highest text-on-surface hover:bg-primary/20 hover:text-primary transition-all flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<span class="text-[10px] font-bold text-white px-2">Page 1 of 128</span>
+<button class="w-8 h-8 rounded bg-surface-container-highest text-on-surface hover:bg-primary/20 hover:text-primary transition-all flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Fraud Prevention & Masking Warning Footer -->
+<div class="mt-8 flex items-center gap-6 p-4 bg-surface-container-low rounded-xl border-l-4 border-tertiary-container">
+<span class="material-symbols-outlined text-tertiary text-[28px]" style="font-variation-settings: 'FILL' 1;">security</span>
+<div class="flex-1">
+<h5 class="text-xs font-bold text-white uppercase tracking-wider">Dynamic Data Masking Active</h5>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Financial data and banking PII are masked by default. Administrator override required for full account number exposure. All access is logged for compliance.</p>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-black text-white/40 uppercase tracking-tighter">PCI Level</span>
+<span class="text-xs font-bold text-white">Tier 1 Certified</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-black text-white/40 uppercase tracking-tighter">Encryption</span>
+<span class="text-xs font-bold text-white">AES-256 GCM</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB for quick settlement -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary-gradient text-on-primary-container rounded-full shadow-2xl shadow-primary/40 flex items-center justify-center hover:scale-110 active:scale-90 transition-all z-50 group">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">send_money</span>
+<span class="absolute right-full mr-4 bg-surface-container-highest px-3 py-1.5 rounded-lg text-xs font-bold text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">New Payout</span>
+</button>
+</body></html>

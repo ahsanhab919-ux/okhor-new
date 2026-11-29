@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Monetization Command Center | Okkhor Scholar OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #10141a;
+        }
+        .headline-font {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#ffdad6",
+                      "tertiary": "#ffb786",
+                      "error": "#ffb4ab",
+                      "on-tertiary-fixed": "#311400",
+                      "surface": "#10141a",
+                      "surface-container-low": "#181c22",
+                      "on-error": "#690005",
+                      "on-secondary-fixed": "#121c2a",
+                      "surface-container-high": "#262a31",
+                      "on-tertiary": "#502400",
+                      "surface-tint": "#adc6ff",
+                      "primary-container": "#4d8eff",
+                      "inverse-surface": "#dfe2eb",
+                      "on-secondary": "#27313f",
+                      "on-background": "#dfe2eb",
+                      "secondary-fixed-dim": "#bdc7d9",
+                      "surface-dim": "#10141a",
+                      "on-surface": "#dfe2eb",
+                      "on-secondary-fixed-variant": "#3d4756",
+                      "on-secondary-container": "#afb9cb",
+                      "surface-variant": "#31353c",
+                      "surface-container": "#1c2026",
+                      "secondary": "#bdc7d9",
+                      "tertiary-fixed": "#ffdcc6",
+                      "background": "#10141a",
+                      "primary": "#adc6ff",
+                      "on-tertiary-fixed-variant": "#723600",
+                      "on-primary-fixed-variant": "#004395",
+                      "primary-fixed": "#d8e2ff",
+                      "on-surface-variant": "#c2c6d6",
+                      "surface-container-highest": "#31353c",
+                      "on-primary-container": "#00285d",
+                      "secondary-fixed": "#d9e3f6",
+                      "on-tertiary-container": "#461f00",
+                      "tertiary-fixed-dim": "#ffb786",
+                      "tertiary-container": "#df7412",
+                      "surface-bright": "#353940",
+                      "on-primary": "#002e6a",
+                      "secondary-container": "#404a59",
+                      "on-primary-fixed": "#001a42",
+                      "inverse-on-surface": "#2d3137",
+                      "outline": "#8c909f",
+                      "error-container": "#93000a",
+                      "surface-container-lowest": "#0a0e14",
+                      "inverse-primary": "#005ac2",
+                      "outline-variant": "#424754",
+                      "primary-fixed-dim": "#adc6ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "16px",
+                      "xl": "24px",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          }
+        }
+      </script>
+</head>
+<body class="text-on-background bg-surface min-h-screen flex overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden md:flex flex-col h-screen w-64 bg-[#0a0e14] py-6 px-4 gap-4 flex-shrink-0 z-40">
+<div class="flex items-center gap-3 px-2 mb-6">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h2 class="text-lg font-black text-[#adc6ff] font-headline tracking-tighter">Okkhor Scholar</h2>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Enterprise Creator</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026] transition-all group rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-manrope text-sm">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026] transition-all group rounded-lg" href="#">
+<span class="material-symbols-outlined">video_library</span>
+<span class="font-manrope text-sm">Content Studio</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026] transition-all group rounded-lg" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-manrope text-sm">Research Vault</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-[#1c2026] text-[#adc6ff] font-bold rounded-lg active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-manrope text-sm">Revenue</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026] transition-all group rounded-lg" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-manrope text-sm">Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026] transition-all group rounded-lg" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-manrope text-sm">Support</span>
+</a>
+</nav>
+<button class="mt-4 mx-2 py-3 px-4 bg-primary-container text-on-primary-container rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+<span>New Upload</span>
+</button>
+<div class="mt-auto pt-4 border-t border-outline-variant/10">
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026] transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-manrope text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<div class="flex-grow flex flex-col min-h-screen overflow-y-auto bg-surface-container-lowest">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-50 bg-[#10141a] text-[#adc6ff] flex justify-between items-center w-full px-6 py-3">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-bold text-[#adc6ff] tracking-tighter font-headline">Okkhor Scholar OS</h1>
+<div class="hidden lg:flex gap-6 items-center">
+<a class="text-[#c2c6d6] font-manrope font-semibold tracking-tight hover:bg-[#31353c] hover:text-white transition-colors px-2 py-1 rounded" href="#">Dashboard</a>
+<a class="text-[#c2c6d6] font-manrope font-semibold tracking-tight hover:bg-[#31353c] hover:text-white transition-colors px-2 py-1 rounded" href="#">Studio</a>
+<a class="text-[#c2c6d6] font-manrope font-semibold tracking-tight hover:bg-[#31353c] hover:text-white transition-colors px-2 py-1 rounded" href="#">Repository</a>
+<a class="text-[#adc6ff] border-b-2 border-[#adc6ff] pb-1 font-manrope font-semibold tracking-tight" href="#">Monetization</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-[#31353c] transition-colors scale-95 active:scale-90">notifications</button>
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-[#31353c] transition-colors scale-95 active:scale-90">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="Scholar profile avatar" class="w-full h-full object-cover" data-alt="Scholar profile avatar of a professional academic researcher in a clean studio setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBred-w-tjWlz8c0izBOwTusN_uCLRuMTIsD8AwfilJPZem5uCeAuW5dqUWBAccCay6OJgK8UU3Y6sphEZhYhuN0K-c9xK4WqhZSHbm-o1mi-y6fA-szYNVAk-AdSBzL9_6Pt9J4zopezfUlnJY5DZDyq3gJVI8phEcZwZbhiE2CexOp2K6E827nAl7cFoh54FOci1RNUKlRtIE7TQLDhO5fHYXNHn4XUyay0pl-bQGGUNL0dqLdkqm0i3EA493ScZ-RdtkCEOXUlA"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="p-6 md:p-8 flex flex-col gap-8 max-w-7xl mx-auto w-full">
+<!-- Page Header -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+<div>
+<h2 class="text-3xl font-extrabold font-headline tracking-tighter text-on-surface">Monetization Command Center</h2>
+<p class="text-on-surface-variant max-w-lg mt-1">Monitor real-time earnings, asset performance, and academic growth metrics across your research ecosystem.</p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-high p-1.5 rounded-xl border border-outline-variant/10">
+<button class="px-4 py-1.5 rounded-lg bg-surface-container text-on-surface text-sm font-semibold shadow-sm">Real-time</button>
+<button class="px-4 py-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant text-sm font-medium transition-colors">30 Days</button>
+<button class="px-4 py-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant text-sm font-medium transition-colors">Yearly</button>
+</div>
+</section>
+<!-- Bento Grid: Financial Stats & Growth -->
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-12 gap-6">
+<!-- Earnings Card -->
+<div class="col-span-1 md:col-span-2 lg:col-span-4 bg-surface-container rounded-xl p-6 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<div>
+<span class="text-xs font-bold text-primary tracking-widest uppercase mb-1 block">Net Balance</span>
+<h3 class="text-4xl font-extrabold font-headline">$14,284.50</h3>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-tertiary text-xs flex items-center bg-tertiary/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-sm">trending_up</span> 12.5%
+                            </span>
+<span class="text-on-surface-variant text-xs">vs last month</span>
+</div>
+</div>
+<button class="mt-8 w-full py-4 bg-gradient-to-br from-primary-container to-primary text-on-primary-container font-bold rounded-lg shadow-lg shadow-primary-container/20 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-transform">
+<span class="material-symbols-outlined">payments</span>
+                        Withdraw Funds
+                    </button>
+</div>
+<!-- Subscribers Card -->
+<div class="col-span-1 md:col-span-2 lg:col-span-4 bg-surface-container rounded-xl p-6 flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-xs font-bold text-on-surface-variant tracking-widest uppercase mb-1 block">Active Scholars</span>
+<h3 class="text-3xl font-extrabold font-headline">8,422</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">groups</span>
+</div>
+<!-- Mock Chart Visualization -->
+<div class="flex-grow flex items-end gap-1.5 h-24">
+<div class="w-full bg-primary/20 h-[40%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[55%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[45%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[70%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[60%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[85%] rounded-t-sm"></div>
+<div class="w-full bg-primary h-[95%] rounded-t-sm"></div>
+</div>
+<div class="flex justify-between mt-4 border-t border-outline-variant/10 pt-4">
+<div class="text-center">
+<p class="text-xs text-on-surface-variant">Retention</p>
+<p class="text-sm font-bold">94.2%</p>
+</div>
+<div class="text-center">
+<p class="text-xs text-on-surface-variant">Churn</p>
+<p class="text-sm font-bold">1.8%</p>
+</div>
+<div class="text-center">
+<p class="text-xs text-on-surface-variant">Growth</p>
+<p class="text-sm font-bold">+122</p>
+</div>
+</div>
+</div>
+<!-- Secure Bank Account Card -->
+<div class="col-span-1 md:col-span-2 lg:col-span-4 bg-surface-container-high rounded-xl p-6 border border-outline-variant/5">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Payout Method</h4>
+<p class="text-xs text-on-surface-variant">Verified on Jan 12, 2024</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center p-3 bg-surface-container rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">account_balance</span>
+<div>
+<p class="text-xs text-on-surface-variant">Global Savings Bank</p>
+<p class="text-sm font-mono font-medium tracking-tighter">•••• •••• •••• 9102</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg opacity-60">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">credit_card</span>
+<div>
+<p class="text-xs text-on-surface-variant">Visa Corporate</p>
+<p class="text-sm font-mono font-medium tracking-tighter">•••• •••• •••• 4412</p>
+</div>
+</div>
+<button class="text-xs font-bold text-primary">ENABLE</button>
+</div>
+</div>
+<button class="mt-4 text-xs font-bold text-on-surface-variant flex items-center gap-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">settings</span>
+                        MANAGE BANK DETAILS
+                    </button>
+</div>
+</div>
+<!-- Detailed Performance Metrics -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Performance Table -->
+<div class="col-span-1 lg:col-span-8 bg-surface-container rounded-xl overflow-hidden">
+<div class="px-6 py-5 flex justify-between items-center border-b border-outline-variant/10">
+<h3 class="font-bold text-lg font-headline">Published Asset Performance</h3>
+<span class="material-symbols-outlined text-on-surface-variant">filter_list</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-xs font-bold text-on-surface-variant uppercase tracking-widest bg-surface-container-high/50">
+<th class="px-6 py-4">Asset Name</th>
+<th class="px-6 py-4">Category</th>
+<th class="px-6 py-4">Views</th>
+<th class="px-6 py-4">Conversion</th>
+<th class="px-6 py-4">Earnings</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4">
+<p class="font-semibold text-sm">Deep RL for Smart Cities</p>
+<p class="text-[10px] text-on-surface-variant">Whitepaper • ID: SC-882</p>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-secondary-container text-secondary">AI RESEARCH</span>
+</td>
+<td class="px-6 py-4 text-sm">12,402</td>
+<td class="px-6 py-4 text-sm font-bold">4.2%</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">$4,120.00</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4">
+<p class="font-semibold text-sm">Advanced Matrix Calculus</p>
+<p class="text-[10px] text-on-surface-variant">Video Course • ID: MA-102</p>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-secondary-container text-secondary">EDUCATION</span>
+</td>
+<td class="px-6 py-4 text-sm">8,119</td>
+<td class="px-6 py-4 text-sm font-bold">12.1%</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">$7,890.50</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4">
+<p class="font-semibold text-sm">Global Weather Dataset v4</p>
+<p class="text-[10px] text-on-surface-variant">Data Repository • ID: EN-401</p>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-secondary-container text-secondary">ENVIRONMENT</span>
+</td>
+<td class="px-6 py-4 text-sm">2,504</td>
+<td class="px-6 py-4 text-sm font-bold">1.5%</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">$1,250.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Scholar Insights / Recent High-Value -->
+<div class="col-span-1 lg:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container rounded-xl p-6">
+<h3 class="font-bold text-lg font-headline mb-4">Scholar Insights</h3>
+<div class="space-y-4">
+<div class="flex gap-4">
+<div class="w-1.5 h-12 bg-tertiary rounded-full"></div>
+<div>
+<p class="text-sm font-bold">Optimize Pricing</p>
+<p class="text-xs text-on-surface-variant">Your course 'Advanced Matrix Calculus' is trending. Consider a 15% price increase for new students.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-1.5 h-12 bg-primary rounded-full"></div>
+<div>
+<p class="text-sm font-bold">New Niche Alert</p>
+<p class="text-xs text-on-surface-variant">High demand for 'Ethics in AI' datasets. You have relevant repository assets ready for monetization.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-bold text-lg font-headline">Top Contributions</h3>
+<span class="text-xs font-bold text-primary hover:underline cursor-pointer">VIEW ALL</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<img alt="Contributor avatar" class="w-10 h-10 rounded-full border border-outline-variant/20" data-alt="Portrait of a male scientist with glasses in a minimalist dark environment with professional rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWDBnnuWf5GlvOPXKLCtVbe2wpg9C9vXiG7s1c2jTOqHONY6VEhVzuR5Rvy03EnEY7Zd6i_evEDtGGeIqJEJRKayRiVEn3KK_MDUAVO7nrF_FJ7OfSYUbtIGILAo2BRJjeanTQBB3yvMCtIxpRnF45qqxM9WoWC3NJj-HKuP_yWqUFxr5FpjDKmo_3yMs5qfFQAMnbTTEjSLXjMt-WxJZW2illGw5wtVvYSABVYShutWenk3b9xuMVwxjoRFYoSd3P93EujLlmKzM"/>
+<div class="flex-grow">
+<p class="text-sm font-bold">Dr. Aris Thorne</p>
+<p class="text-[10px] text-on-surface-variant">Institutional Grant Purchase</p>
+</div>
+<span class="text-sm font-bold text-tertiary">+$1,200</span>
+</div>
+<div class="flex items-center gap-3">
+<img alt="Contributor avatar" class="w-10 h-10 rounded-full border border-outline-variant/20" data-alt="Modern professional woman smiling in a sleek workspace with neutral tones and soft high-key lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFEfbiSaK3hLlRqqpjVwsdGHTMf_bn60fxwOpS16E-OAt5nmjnMkDDdk-rLN_0cLGXSZ147YlDVEhHP4xt_Vb5Qjz7Bh0Tzswrees_qkbt1yxQ7wf4IRnKwCIA1cOYvLkwfdyz5zOkHwaCelBOwVUxSu0XQ3sV0n9ESBqp2CuigBTPOkjLmlo6baEsjQAygoB1PIE7xf0EKTstxnRYihJUyedIDk4v-KF8Uw9_oIWSaqr4K7AhiHnMgbJDsKWzGl0k3dLKwdFQe7I"/>
+<div class="flex-grow">
+<p class="text-sm font-bold">Prof. Elena Vance</p>
+<p class="text-[10px] text-on-surface-variant">Premium Yearly Subscription</p>
+</div>
+<span class="text-sm font-bold text-tertiary">+$450</span>
+</div>
+<div class="flex items-center gap-3">
+<img alt="Contributor avatar" class="w-10 h-10 rounded-full border border-outline-variant/20" data-alt="Distinguished mature academic man in a library setting with low contrast moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2NqmNcz0YoFRrChLEm_2OCeI6yeruYr7egR7pshqM3jBMscOhHgial9mmVFgN7WYpqcG2U85U2WNNZKJu0JiV-5MMW3IYsnJbZWKqioHne9Pzg55WLHkNw3ar2x2mvwH-lmlz0NEMfbELM5cmrGmjzgUQyfECxoGdq4xndCMvFlufDnca1qx-0bVB2Ep01oOOJMFfC6l8FQa-rhJsAinjfw8BZLCJi8akbLcpxMKwzc9SQPsNf68Vboi1pftGSnGdqZFDQdqAPvs"/>
+<div class="flex-grow">
+<p class="text-sm font-bold">Julian K. Ross</p>
+<p class="text-[10px] text-on-surface-variant">Dataset Licensing Fee</p>
+</div>
+<span class="text-sm font-bold text-tertiary">+$890</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- BottomNavBar (Shared Component - Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-[#0a0e14] py-3 px-6 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">video_library</span>
+<span class="text-[10px]">Studio</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-[10px] font-bold">Revenue</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">database</span>
+<span class="text-[10px]">Vault</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px]">Profile</span>
+</button>
+</nav>
+</body></html>

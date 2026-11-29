@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Okkhor Admin - User Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#181c22",
+                    "surface-container": "#1c2026",
+                    "inverse-surface": "#dfe2eb",
+                    "on-surface": "#dfe2eb",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "on-secondary-fixed": "#121c2a",
+                    "on-primary-fixed-variant": "#004395",
+                    "outline-variant": "#424754",
+                    "surface-container-highest": "#31353c",
+                    "tertiary": "#ffb786",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#311400",
+                    "on-tertiary": "#502400",
+                    "surface-variant": "#31353c",
+                    "primary-fixed-dim": "#adc6ff",
+                    "secondary-fixed-dim": "#bdc7d9",
+                    "on-tertiary-container": "#461f00",
+                    "inverse-on-surface": "#2d3137",
+                    "secondary": "#bdc7d9",
+                    "on-error-container": "#ffdad6",
+                    "error-container": "#93000a",
+                    "tertiary-fixed": "#ffdcc6",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "background": "#10141a",
+                    "inverse-primary": "#005ac2",
+                    "surface-container-lowest": "#0a0e14",
+                    "secondary-fixed": "#d9e3f6",
+                    "primary": "#adc6ff",
+                    "on-primary-fixed": "#001a42",
+                    "tertiary-container": "#df7412",
+                    "on-secondary-container": "#afb9cb",
+                    "secondary-container": "#404a59",
+                    "on-error": "#690005",
+                    "on-primary": "#002e6a",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary-fixed-variant": "#3d4756",
+                    "surface-tint": "#adc6ff",
+                    "on-primary-container": "#00285d",
+                    "surface": "#10141a",
+                    "primary-container": "#4d8eff",
+                    "outline": "#8c909f",
+                    "surface-container-high": "#262a31",
+                    "surface-bright": "#353940",
+                    "on-surface-variant": "#c2c6d6",
+                    "on-secondary": "#27313f",
+                    "on-background": "#dfe2eb",
+                    "surface-dim": "#10141a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "16px",
+                    "xl": "24px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        background-color: #10141a;
+        color: #dfe2eb;
+        font-family: 'Inter', sans-serif;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #31353c;
+        border-radius: 10px;
+      }
+    </style>
+</head>
+<body class="bg-background overflow-hidden h-screen flex">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-[#0a0e14] border-r border-[#1c2026]/10 shadow-2xl shadow-black/50 z-50 flex flex-col py-4 space-y-1">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-white font-headline">Okkhor Admin</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Enterprise Management</p>
+</div>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<!-- Nav Item: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">dashboard</span>
+<span class="font-manrope text-sm font-semibold">Dashboard</span>
+</a>
+<!-- Nav Item: Content -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">description</span>
+<span class="font-manrope text-sm font-semibold">Content</span>
+</a>
+<!-- Nav Item: Bulk Upload -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">upload_file</span>
+<span class="font-manrope text-sm font-semibold">Bulk Upload</span>
+</a>
+<!-- Nav Item: Users (ACTIVE) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-[#1c2026] text-[#3B82F6] rounded-lg mx-2 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">group</span>
+<span class="font-manrope text-sm font-semibold">Users</span>
+</a>
+<!-- Nav Item: Curriculum -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">menu_book</span>
+<span class="font-manrope text-sm font-semibold">Curriculum</span>
+</a>
+<!-- Nav Item: Payments -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">payments</span>
+<span class="font-manrope text-sm font-semibold">Payments</span>
+</a>
+<!-- Nav Item: Settings -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#c2c6d6] hover:bg-[#1c2026]/50 hover:text-white mx-2 rounded-lg transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">settings</span>
+<span class="font-manrope text-sm font-semibold">Settings</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-4">
+<button class="w-full bg-[#1c2026] text-white py-3 px-4 rounded-lg flex items-center justify-between group hover:bg-[#31353c] transition-colors">
+<span class="text-sm font-bold">New Pipeline</span>
+<span class="material-symbols-outlined text-primary">add_circle</span>
+</button>
+<div class="border-t border-outline-variant/10 pt-4">
+<a class="flex items-center gap-3 px-4 py-2 text-[#c2c6d6] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">help</span>
+<span class="text-sm font-medium">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-error/80 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span class="text-sm font-medium">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="ml-64 flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar (Authority: JSON) -->
+<header class="w-full h-16 sticky top-0 z-40 flex items-center justify-between px-6 bg-[#10141a] shadow-none">
+<div class="flex items-center gap-6">
+<div class="relative">
+<input class="bg-[#1c2026] border-none text-white text-sm rounded-full py-2 pl-10 pr-4 w-80 focus:ring-1 focus:ring-primary/50 font-body transition-all" placeholder="Search learners, emails, or courses..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2 text-[#c2c6d6] text-lg">search</span>
+</div>
+<nav class="hidden md:flex items-center gap-8 font-manrope text-sm font-medium tracking-tight">
+<a class="text-[#c2c6d6] hover:text-white transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-[#c2c6d6] hover:text-white transition-colors duration-200" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#c2c6d6] hover:bg-[#31353c] p-2 rounded-full transition-colors duration-200 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">language</span>
+</button>
+<button class="text-[#c2c6d6] hover:bg-[#31353c] p-2 rounded-full transition-colors duration-200 cursor-pointer active:scale-95 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/20 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-white leading-none">Admin Alpha</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Super User</p>
+</div>
+<img alt="User profile" class="w-9 h-9 rounded-full border border-primary/20" data-alt="professional portrait of a man with spectacles in a modern dark studio setting with cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARzde5TuYpjxhb_JB6iTNWdYR-yebNJWlI0aQhhgCa_uidW3DJ7Xvuy72R4YvrOrICkhuoosY71_ZA9DaI2gBgAjo0I6NnEZWf-VyqOi670YrPOlgtitYPCH7meJpMzksZNXo_dffLTEqAAc9Z3JvZbUBS-VxjR_KDdHI2KkGAOrOd4NIGdvuBGCq33C6qxBqlXTMpoat7hoaYk1Ys3wEGJca3k4SeLcb5vJfz5-tiDUx7WhaBKeesQM2irlYaJBCJg6prhf7_V4M"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 flex overflow-hidden">
+<!-- User Table Canvas -->
+<section class="flex-1 p-8 overflow-y-auto custom-scrollbar bg-surface-container-low">
+<div class="max-w-6xl mx-auto space-y-8">
+<!-- Header Actions & Filters -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="text-3xl font-extrabold font-headline text-white tracking-tight">User Management</h2>
+<p class="text-on-surface-variant text-sm mt-1">Manage all learners, track activity, and control access permissions.</p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container rounded-xl p-1 shadow-inner">
+<button class="px-4 py-2 rounded-lg text-sm font-bold bg-primary-container text-on-primary-container">All Users</button>
+<button class="px-4 py-2 rounded-lg text-sm font-semibold text-on-surface-variant hover:text-white transition-colors">Premium</button>
+<button class="px-4 py-2 rounded-lg text-sm font-semibold text-on-surface-variant hover:text-white transition-colors">Free</button>
+</div>
+</div>
+<!-- Statistics Cards -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-surface-container p-6 rounded-lg shadow-sm border-l-4 border-primary">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Total Learners</p>
+<h3 class="text-2xl font-black text-white">12,482</h3>
+<div class="flex items-center gap-1 text-emerald-400 mt-2">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+<span class="text-[10px] font-bold">12% growth</span>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-lg shadow-sm">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Active Now</p>
+<h3 class="text-2xl font-black text-white">1,204</h3>
+<div class="flex items-center gap-1 text-primary mt-2">
+<span class="material-symbols-outlined text-xs">visibility</span>
+<span class="text-[10px] font-bold">Live Traffic</span>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-lg shadow-sm">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Suspended</p>
+<h3 class="text-2xl font-black text-white">42</h3>
+<div class="flex items-center gap-1 text-error/60 mt-2">
+<span class="material-symbols-outlined text-xs">gpp_maybe</span>
+<span class="text-[10px] font-bold">Manual Review</span>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-lg shadow-sm">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Premium Conversion</p>
+<h3 class="text-2xl font-black text-white">18.4%</h3>
+<div class="flex items-center gap-1 text-tertiary mt-2">
+<span class="material-symbols-outlined text-xs">stars</span>
+<span class="text-[10px] font-bold">Target: 20%</span>
+</div>
+</div>
+</div>
+<!-- User Table -->
+<div class="bg-surface-container rounded-lg overflow-hidden shadow-xl">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b border-outline-variant/10">
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Learner</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Plan</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- User Row 1 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-black">JS</div>
+<div>
+<p class="text-sm font-bold text-white leading-none">James Stewart</p>
+<p class="text-xs text-on-surface-variant mt-1 font-mono tracking-tight">jame***@domain.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-xs font-semibold text-emerald-400">Active</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-black uppercase rounded-full">Premium</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 text-xs font-bold bg-secondary-container text-on-surface hover:bg-surface-container-highest rounded-lg transition-colors">Edit Role</button>
+<button class="px-3 py-1.5 text-xs font-bold bg-error-container text-on-error-container hover:bg-red-900 rounded-lg transition-colors">Suspend</button>
+</div>
+</td>
+</tr>
+<!-- User Row 2 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 rounded-full grayscale hover:grayscale-0 transition-all" data-alt="vibrant headshot of a smiling young woman with professional attire in a softly lit office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWgOWIlM9GgpXcoaLdi4p2Tzh_MTdOKiHTb2rfiD6AGj7HVAaZ-Evi74_2rCMYkRAXwH3iOk7vRb0HdHzM9Ah1rpjbAcLSvLXhYziqCfZLQxcFebdClnStaZQyRUPIDF5UcaTYx7UXm9KlG9F45uXglxmA28VqbHUfVyv06QWrTzxtGn7-gKEaa5R8NuJCv5bcjoh3t4T0FMw22rWZb2fV51YQe2YsK5n2c-2TIZR2Urwt12jP7dP6ZVWvx_joMkveNi8QK8_A2Zs"/>
+<div>
+<p class="text-sm font-bold text-white leading-none">Sarah Ahmed</p>
+<p class="text-xs text-on-surface-variant mt-1 font-mono tracking-tight">sara***@edu.org</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="text-xs font-semibold text-on-surface-variant">Idle</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-black uppercase rounded-full">Free</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 text-xs font-bold bg-secondary-container text-on-surface hover:bg-surface-container-highest rounded-lg transition-colors">Edit Role</button>
+<button class="px-3 py-1.5 text-xs font-bold bg-error-container text-on-error-container hover:bg-red-900 rounded-lg transition-colors">Suspend</button>
+</div>
+</td>
+</tr>
+<!-- User Row 3 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center text-tertiary font-black">RM</div>
+<div>
+<p class="text-sm font-bold text-white leading-none">Rahat Mahmud</p>
+<p class="text-xs text-on-surface-variant mt-1 font-mono tracking-tight">raha***@gmail.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="text-xs font-semibold text-error">Suspended</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-black uppercase rounded-full">Premium</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 text-xs font-bold bg-emerald-900 text-emerald-100 hover:bg-emerald-800 rounded-lg transition-colors">Reactivate</button>
+<button class="px-3 py-1.5 text-xs font-bold bg-secondary-container text-on-surface hover:bg-surface-container-highest rounded-lg transition-colors">Edit Role</button>
+</div>
+</td>
+</tr>
+<!-- User Row 4 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-black">LZ</div>
+<div>
+<p class="text-sm font-bold text-white leading-none">Li Zhang</p>
+<p class="text-xs text-on-surface-variant mt-1 font-mono tracking-tight">li.z***@corp.net</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-semibold text-emerald-400">Active</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-black uppercase rounded-full">Free</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 text-xs font-bold bg-secondary-container text-on-surface hover:bg-surface-container-highest rounded-lg transition-colors">Edit Role</button>
+<button class="px-3 py-1.5 text-xs font-bold bg-error-container text-on-error-container hover:bg-red-900 rounded-lg transition-colors">Suspend</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="bg-surface-container-high px-6 py-4 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant font-medium">Showing 1 to 10 of 12,482 learners</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary-container text-on-primary-container font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container hover:bg-surface-container-highest transition-colors font-bold text-xs">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container hover:bg-surface-container-highest transition-colors font-bold text-xs">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Activity Audit Log Side Panel -->
+<aside class="w-80 bg-surface-container border-l border-outline-variant/10 flex flex-col">
+<div class="p-6 border-b border-outline-variant/10">
+<h3 class="text-lg font-bold font-headline text-white">Login Audit Log</h3>
+<p class="text-[10px] text-on-surface-variant font-semibold uppercase tracking-wider mt-1">Real-time security feed</p>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6">
+<!-- Audit Item 1 -->
+<div class="relative pl-6 border-l-2 border-primary/30">
+<div class="absolute -left-[9px] top-0 w-4 h-4 bg-primary rounded-full border-4 border-surface-container"></div>
+<p class="text-[10px] font-bold text-primary uppercase">Just Now</p>
+<p class="text-sm font-semibold text-white mt-1">James Stewart</p>
+<div class="flex items-center gap-2 text-[11px] text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-xs">laptop_mac</span>
+<span>MacOS • IP: 192.168.1.1</span>
+</div>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 text-[9px] font-black uppercase rounded">Success</span>
+</div>
+</div>
+<!-- Audit Item 2 -->
+<div class="relative pl-6 border-l-2 border-outline-variant/30">
+<div class="absolute -left-[9px] top-0 w-4 h-4 bg-outline rounded-full border-4 border-surface-container"></div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase">12 mins ago</p>
+<p class="text-sm font-semibold text-white mt-1">Sarah Ahmed</p>
+<div class="flex items-center gap-2 text-[11px] text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-xs">smartphone</span>
+<span>iOS • IP: 172.16.2.45</span>
+</div>
+</div>
+<!-- Audit Item 3 -->
+<div class="relative pl-6 border-l-2 border-error/30">
+<div class="absolute -left-[9px] top-0 w-4 h-4 bg-error rounded-full border-4 border-surface-container"></div>
+<p class="text-[10px] font-bold text-error uppercase">45 mins ago</p>
+<p class="text-sm font-semibold text-white mt-1">Unknown Attempt</p>
+<div class="flex items-center gap-2 text-[11px] text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-xs">public</span>
+<span>Linux • IP: 45.12.8.99</span>
+</div>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="px-2 py-0.5 bg-error/10 text-error text-[9px] font-black uppercase rounded">Failed (3x)</span>
+<span class="text-[9px] text-error font-medium underline cursor-pointer">Lock IP</span>
+</div>
+</div>
+<!-- Audit Item 4 -->
+<div class="relative pl-6 border-l-2 border-outline-variant/30">
+<div class="absolute -left-[9px] top-0 w-4 h-4 bg-outline rounded-full border-4 border-surface-container"></div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase">1 hour ago</p>
+<p class="text-sm font-semibold text-white mt-1">Li Zhang</p>
+<div class="flex items-center gap-2 text-[11px] text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-xs">laptop_mac</span>
+<span>Windows • IP: 10.0.0.12</span>
+</div>
+</div>
+</div>
+<div class="p-6 bg-surface-container-high/50 border-t border-outline-variant/10">
+<button class="w-full py-2.5 bg-surface-container text-white text-xs font-bold rounded-lg hover:bg-surface-container-highest transition-all border border-outline-variant/20">
+                        View Full History
+                    </button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Contextual FAB (Authority: Shared Comp Logic - Render only on relevant pages) -->
+<!-- Suppressed for Admin Management Screen as it lacks a singular 'Action' that fits FAB pattern better than the top-level CTA -->
+</body></html>

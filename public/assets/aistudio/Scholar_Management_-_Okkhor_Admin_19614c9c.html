@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-tertiary-container": "#461f00",
+          "inverse-surface": "#dfe2eb",
+          "secondary": "#bdc7d9",
+          "surface-container-low": "#181c22",
+          "on-surface": "#dfe2eb",
+          "tertiary-fixed": "#ffdcc6",
+          "surface-variant": "#31353c",
+          "on-background": "#dfe2eb",
+          "tertiary-fixed-dim": "#ffb786",
+          "on-tertiary-fixed": "#311400",
+          "secondary-fixed-dim": "#bdc7d9",
+          "inverse-on-surface": "#2d3137",
+          "primary-fixed-dim": "#adc6ff",
+          "on-secondary-fixed": "#121c2a",
+          "primary": "#adc6ff",
+          "error-container": "#93000a",
+          "secondary-fixed": "#d9e3f6",
+          "inverse-primary": "#005ac2",
+          "surface-dim": "#10141a",
+          "on-primary-container": "#00285d",
+          "on-primary": "#002e6a",
+          "tertiary": "#ffb786",
+          "surface-container-high": "#262a31",
+          "on-primary-fixed": "#001a42",
+          "on-tertiary": "#502400",
+          "outline-variant": "#424754",
+          "on-secondary": "#27313f",
+          "on-secondary-fixed-variant": "#3d4756",
+          "error": "#ffb4ab",
+          "on-primary-fixed-variant": "#004395",
+          "outline": "#8c909f",
+          "surface-tint": "#adc6ff",
+          "tertiary-container": "#df7412",
+          "surface-container": "#1c2026",
+          "surface": "#10141a",
+          "secondary-container": "#404a59",
+          "primary-fixed": "#d8e2ff",
+          "on-error": "#690005",
+          "on-surface-variant": "#c2c6d6",
+          "surface-container-highest": "#31353c",
+          "primary-container": "#4d8eff",
+          "on-error-container": "#ffdad6",
+          "on-secondary-container": "#afb9cb",
+          "background": "#10141a",
+          "on-tertiary-fixed-variant": "#723600",
+          "surface-bright": "#353940",
+          "surface-container-lowest": "#0a0e14"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {},
+        "fontFamily": {
+          "headline": [
+            "Manrope"
+          ],
+          "display": [
+            "Manrope"
+          ],
+          "body": [
+            "Inter"
+          ],
+          "label": [
+            "Inter"
+          ]
+        },
+        "fontSize": {}
+      },
+    },
+  }</script></head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between py-6"><div class="flex flex-col gap-6"><div class="px-8 flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-container to-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-container font-bold text-xl">auto_stories</span></div><div><div class="font-headline font-bold text-lg tracking-tight text-on-surface leading-none">Okkhor</div><div class="text-[11px] font-mono tracking-widest text-primary uppercase mt-1">অক্ষর AI Core</div></div></div><nav class="flex flex-col gap-1 px-4" data-active-classes="bg-surface-container-highest text-primary font-semibold"><a class="flex items-center gap-3.5 px-4 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Dashboard</span></a><a class="flex items-center gap-3.5 px-4 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="content" href="#"><span class="material-symbols-outlined text-[20px]">article</span><span>Content</span></a><a class="flex items-center gap-3.5 px-4 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="bulk-upload" href="#"><span class="material-symbols-outlined text-[20px]">upload_file</span><span>Bulk Upload</span></a><a class="flex items-center gap-3.5 px-4 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="pipeline" href="#"><span class="material-symbols-outlined text-[20px]">schema</span><span>Pipeline</span></a><a class="flex items-center gap-3.5 px-4 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="video-studio" href="#"><span class="material-symbols-outlined text-[20px]">movie</span><span>Video Studio</span></a><a aria-current="page" class="flex items-center gap-3.5 px-4 py-2.5 rounded-lg transition-all bg-surface-container-highest text-primary font-semibold" data-path="scholars" href="#"><span class="material-symbols-outlined text-[20px]">school</span><span>Scholars</span></a><a class="flex items-center gap-3.5 px-4 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="users" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Users</span></a><a class="flex items-center gap-3.5 px-4 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="curriculum" href="#"><span class="material-symbols-outlined text-[20px]">account_tree</span><span>Curriculum</span></a><a class="flex items-center gap-3.5 px-4 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="analytics" href="#"><span class="material-symbols-outlined text-[20px]">analytics</span><span>Analytics</span></a><a class="flex items-center gap-3.5 px-4 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="payments" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span>Payments</span></a><a class="flex items-center gap-3.5 px-4 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></nav></div><div class="px-6"><div class="bg-surface-container-low p-4 rounded-xl flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="text-xs font-mono text-on-surface-variant uppercase">LLM Node v4.2</span></div><span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-container-high text-tertiary">Active</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="h-16 w-full px-8 flex items-center justify-between"><div class="relative w-96"><span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full bg-surface-container-high text-on-surface placeholder:text-outline text-sm rounded-lg pl-10 pr-4 py-2 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search academic corpus, prompts, records..." type="text"/></div><div class="flex items-center gap-5"><div class="flex items-center bg-surface-container p-1 rounded-lg"><button class="px-2.5 py-1 text-xs font-medium rounded text-on-primary bg-primary leading-none transition-colors">BN</button><button class="px-2.5 py-1 text-xs font-medium rounded text-on-surface-variant hover:text-on-surface leading-none transition-colors">EN</button></div><button class="relative p-2 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-tertiary"></span></button><div class="flex items-center gap-3 pl-2"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden xl:block leading-tight"><div class="text-sm font-semibold text-on-surface">Dr. Farhan R.</div><div class="text-xs text-on-surface-variant">Super Admin</div></div></div></div></div></header><main class="relative w-full pt-16 bg-surface px-8"><div class="flex flex-col w-full pb-16">
+<!-- Top Command & Title Header -->
+<section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 pt-4">
+<div class="flex flex-col gap-2 max-w-3xl">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono tracking-wider font-semibold bg-primary/10 text-primary uppercase">
+          Faculty Governance • অনুষদ প্রশাসন
+        </span>
+<span class="inline-flex items-center gap-1.5 text-xs text-on-surface-variant font-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          ORCID Sync Live
+        </span>
+</div>
+<h1 class="font-headline text-2xl sm:text-3xl lg:text-4xl font-extrabold text-on-surface tracking-tight leading-tight">
+        Scholar Management &amp; Faculty Oversight
+        <span class="block text-lg lg:text-xl font-medium text-primary mt-1 font-headline">পণ্ডিত ও গবেষক ব্যবস্থাপনা</span>
+</h1>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+        Verify academic credentials, manage faculty privileges, audit published research, and supervise creator monetization tiers across disciplines.
+      </p>
+</div>
+<!-- Action Toolbelt -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="px-4 py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-semibold tracking-wide transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Verification Policy</span>
+</button>
+<button class="px-4 py-2.5 rounded-xl bg-secondary-container hover:bg-surface-container-highest text-on-surface text-xs font-semibold tracking-wide transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span>Export Roster</span>
+</button>
+<button class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-primary text-on-primary-container font-headline font-bold text-xs tracking-wide shadow-lg shadow-primary/20 hover:opacity-95 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>+ Invite Scholar</span>
+</button>
+</div>
+</section>
+<!-- KPI Metric Overview (4-Tile High-Impact Asymmetric Array) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+<!-- Metric 1: Verified Scholars -->
+<div class="relative overflow-hidden bg-surface-container p-5 rounded-xl flex flex-col justify-between group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider font-mono">Total Verified</span>
+<span class="flex items-center gap-1 text-[11px] font-semibold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+          +14.2%
+        </span>
+</div>
+<div class="my-3">
+<div class="font-headline text-3xl font-extrabold text-on-surface tracking-tight">3,492</div>
+<div class="text-xs text-on-surface-variant font-mono mt-0.5">৮২% সিনিয়র ফেলোশিপ প্রাপ্ত</div>
+</div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 78%"></div>
+</div>
+</div>
+<!-- Metric 2: Pending Verifications -->
+<div class="relative overflow-hidden bg-surface-container p-5 rounded-xl flex flex-col justify-between group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider font-mono">Pending Queue</span>
+<span class="flex items-center gap-1 text-[11px] font-semibold text-tertiary bg-tertiary-container/30 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">pending_actions</span>
+          3 Critical
+        </span>
+</div>
+<div class="my-3">
+<div class="font-headline text-3xl font-extrabold text-on-surface tracking-tight">28</div>
+<div class="text-xs text-tertiary font-mono mt-0.5">Avg turnaround: 18.4 hrs</div>
+</div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 44%"></div>
+</div>
+</div>
+<!-- Metric 3: Active Fellowships -->
+<div class="relative overflow-hidden bg-surface-container p-5 rounded-xl flex flex-col justify-between group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider font-mono">Active Fellowships</span>
+<span class="flex items-center gap-1 text-[11px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full font-mono">
+          Online
+        </span>
+</div>
+<div class="my-3">
+<div class="font-headline text-3xl font-extrabold text-on-surface tracking-tight">842</div>
+<div class="text-xs text-on-surface-variant font-mono mt-0.5">Publishing monographs &amp; datasets</div>
+</div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 62%"></div>
+</div>
+</div>
+<!-- Metric 4: Royalties Disbursed -->
+<div class="relative overflow-hidden bg-surface-container p-5 rounded-xl flex flex-col justify-between group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider font-mono">Disbursed MTD</span>
+<span class="flex items-center gap-1 text-[11px] font-semibold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-full">
+          +18% vs L/M
+        </span>
+</div>
+<div class="my-3">
+<div class="font-headline text-3xl font-extrabold text-on-surface tracking-tight">$842,104</div>
+<div class="text-xs text-on-surface-variant font-mono mt-0.5">৳৯.৮৪ কোটি সমপরিমাণ</div>
+</div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 91%"></div>
+</div>
+</div>
+</section>
+<!-- Main Content Layout (Main Table Column 70% vs Audit Sidebar 30%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- LEFT / PRIMARY ROSTER SECTION (lg:col-span-8 or 9) -->
+<div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4">
+<!-- Interactive Status Navigation Tabs -->
+<div class="bg-surface-container-low p-1.5 rounded-xl flex items-center gap-1 overflow-x-auto">
+<button class="px-4 py-2 rounded-lg text-xs font-semibold bg-surface-container text-primary shadow-sm whitespace-nowrap transition-colors flex items-center gap-2">
+<span>All Scholars</span>
+<span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-primary/10 text-primary">3,492</span>
+</button>
+<button class="px-4 py-2 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors whitespace-nowrap flex items-center gap-2">
+<span>Pending Verification</span>
+<span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-tertiary-container/30 text-tertiary">28</span>
+</button>
+<button class="px-4 py-2 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors whitespace-nowrap flex items-center gap-2">
+<span>Tenured / Fellows</span>
+<span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-surface-container-high text-on-surface-variant">840</span>
+</button>
+<button class="px-4 py-2 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors whitespace-nowrap flex items-center gap-2">
+<span>Pro / Monetized</span>
+<span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-surface-container-high text-on-surface-variant">1,210</span>
+</button>
+<button class="px-4 py-2 rounded-lg text-xs font-medium text-error hover:bg-error-container/20 transition-colors whitespace-nowrap flex items-center gap-2">
+<span>Under Audit</span>
+<span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-error-container/40 text-error">6</span>
+</button>
+</div>
+<!-- Multifaceted Filter & Search Bar -->
+<div class="bg-surface-container p-3 rounded-xl flex flex-col md:flex-row items-center gap-3">
+<div class="relative w-full md:flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full bg-surface-container-low text-on-surface placeholder:text-outline text-xs rounded-lg pl-9 pr-4 py-2.5 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search by scholar name, transliteration, institutional ID, or DOI..." type="text"/>
+</div>
+<div class="flex items-center gap-2 w-full md:w-auto">
+<select class="bg-surface-container-low text-on-surface-variant text-xs rounded-lg px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-primary flex-1 md:flex-none">
+<option>All Disciplines</option>
+<option>Linguistics &amp; Semiotics</option>
+<option>Paleography &amp; Epigraphy</option>
+<option>Computational AI &amp; LLM</option>
+<option>Historical Dialectology</option>
+<option>Quantum Computing</option>
+</select>
+<select class="bg-surface-container-low text-on-surface-variant text-xs rounded-lg px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-primary flex-1 md:flex-none">
+<option>All Statuses</option>
+<option>Verified Faculty</option>
+<option>Under Fast-track</option>
+<option>Flagged Audit</option>
+</select>
+<button class="p-2.5 bg-surface-container-low hover:bg-surface-container-high rounded-lg text-on-surface-variant transition-colors" title="More Filters">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+</div>
+<!-- High Density Academic Scholar Table -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead class="bg-surface-container-low text-on-surface-variant font-mono uppercase tracking-wider text-[11px]">
+<tr>
+<th class="py-3.5 px-4 font-semibold">Scholar &amp; Identity</th>
+<th class="py-3.5 px-4 font-semibold">Institution &amp; Chair</th>
+<th class="py-3.5 px-4 font-semibold">Field / Domain</th>
+<th class="py-3.5 px-4 font-semibold">Status</th>
+<th class="py-3.5 px-4 font-semibold">Corpus Output</th>
+<th class="py-3.5 px-4 font-semibold">Reach</th>
+<th class="py-3.5 px-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1: Dr. Arnab Sen -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Photographic portrait of a senior South Asian academic professor with spectacles and scholarly silver hair in a deep slate academic library background with dim warm atmospheric lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK_dUmhBG5xHXCH7-kuVatQWEMKNmjOxZeDADwydbGiCb-XLn3PgMvfs1M10m2HFUYi6xqZwV7tTxM8qJYA3PW7w3c0RuXYnEndI6-RLq3KMDNi63x74Dq4utDN46AjBBjX3eQl-BDR-8NJad7aFKGLVAQ6IieZ8cbwmLfDE0vL8CsJ4fs6B2L1t4oAFjlkMUp0bnRiSJX9c2TI9z9_RHnRky1WSUCKZGMxIfotw6L"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="font-headline font-bold text-on-surface group-hover:text-primary transition-colors flex items-center gap-1.5">
+<span>Dr. Arnab Sen</span>
+<span class="material-symbols-outlined text-[15px] text-primary" title="Verified Scholar">verified</span>
+</div>
+<div class="text-[11px] text-primary/80 font-medium">ড. অর্ণব সেন</div>
+<span class="text-[10px] text-outline font-mono">ORCID: 0000-0002-8192-3101</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 max-w-[200px]">
+<div class="font-medium text-on-surface truncate">Oxford Digital Humanities</div>
+<div class="text-[11px] text-on-surface-variant truncate">Chair of Indic Epigraphy</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-container-high text-secondary">Paleography</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-container-high text-secondary">Sanskrit &amp; Old Bangla</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-950/80 text-emerald-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Verified Faculty
+                  </span>
+</td>
+<td class="py-4 px-4 font-mono">
+<div class="font-semibold text-on-surface">32 Monographs</div>
+<div class="text-[11px] text-on-surface-variant">4 Active Preprints</div>
+</td>
+<td class="py-4 px-4 font-mono">
+<div class="text-on-surface font-semibold">41.2k Scholars</div>
+<div class="text-[11px] text-emerald-400">99.4% Citation Index</div>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors" title="View Dossier">
+<span class="material-symbols-outlined text-[16px]">folder_shared</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors" title="Audit Monographs">
+<span class="material-symbols-outlined text-[16px]">article</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors" title="Manage Faculty Tier">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Dr. Arshad Khan (Urgent Queue candidate) -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group bg-surface-container-low/30">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Portrait photo of a young professional computational linguistic researcher with glasses in dark studio lighting looking forward with intelligent confident demeanor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD817PZwigVtzbrZdNskHvjBEiejcFQjywERp0Yu_cuuwYEeeP7iWEH8p2qAl6ForNjtUTI8WTAo8Sx0QymsgPyy5dUr8_DCkvxdnhMYsVlnIh0NUMrT-D1BQXXmS_PPpaHqiYS2pq6FdMh7taN5nKEhHSi1PYQ-fMJpmQ5NexGhsEI3jqk4FAVwqAYeuwOgAhSuDUyDkqJ9djplJRtV_9elHpwAPbq-zRbcZxGDR7M"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="font-headline font-bold text-on-surface group-hover:text-primary transition-colors flex items-center gap-1.5">
+<span>Dr. Arshad Khan</span>
+</div>
+<div class="text-[11px] text-primary/80 font-medium">ড. আরশাদ খান</div>
+<span class="text-[10px] text-outline font-mono">ORCID: 0009-0004-1290-771X</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 max-w-[200px]">
+<div class="font-medium text-on-surface truncate">Univ. of Oxford • Lab for NLP</div>
+<div class="text-[11px] text-on-surface-variant truncate">Postdoctoral Fellow</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-container-high text-secondary">Neural Lexicography</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-container-high text-secondary">Bengali LLMs</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-tertiary-container/30 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                    Pending Review
+                  </span>
+</td>
+<td class="py-4 px-4 font-mono">
+<div class="font-semibold text-on-surface">11 Published</div>
+<div class="text-[11px] text-tertiary">3 Under Fast-Audit</div>
+</td>
+<td class="py-4 px-4 font-mono">
+<div class="text-on-surface font-semibold">12.5k Scholars</div>
+<div class="text-[11px] text-on-surface-variant">97.8% Rating</div>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded-lg bg-primary-container text-on-primary-container font-semibold hover:opacity-90 transition-opacity text-[11px]">
+                      Verify Now
+                    </button>
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Dr. Elena Vance -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Portrait of an esteemed female European academic scholar with silver spectacles in front of an archive of ancient historic manuscripts and book bindings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzn0e67bT_Z8TZhymQW2jrioTqR5xvDKY_ezRNE1RdF7xAdXJ7YXkUZWCUuTVXyqmGCoM65CPdQT6o3FLydL5b5sdFvNFqtJMwqgWlKPKub4IQ_5CgD1bMqv96uYWNYydzlQVYBbUQYZe15t1HNMGOcpB6W4gtw3_OXZTtrEKQUWCs3lBb1kB-Iwq0XRCFerl8e-srUmOHu1nBbReH-wQLeh_gestVzqF0rS8FLwUk"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="font-headline font-bold text-on-surface group-hover:text-primary transition-colors flex items-center gap-1.5">
+<span>Dr. Elena Vance</span>
+<span class="material-symbols-outlined text-[15px] text-primary" title="Verified Scholar">verified</span>
+</div>
+<div class="text-[11px] text-primary/80 font-medium">ড. এলেনা ভ্যান্স</div>
+<span class="text-[10px] text-outline font-mono">ORCID: 0000-0001-5509-9022</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 max-w-[200px]">
+<div class="font-medium text-on-surface truncate">Sorbonne University, Paris</div>
+<div class="text-[11px] text-on-surface-variant truncate">Director of Dravidian Morphology</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-container-high text-secondary">Comparative Grammar</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-container-high text-secondary">Dialectology</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-950/80 text-emerald-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Verified Faculty
+                  </span>
+</td>
+<td class="py-4 px-4 font-mono">
+<div class="font-semibold text-on-surface">47 Monographs</div>
+<div class="text-[11px] text-on-surface-variant">Archived in Okkhor V2</div>
+</td>
+<td class="py-4 px-4 font-mono">
+<div class="text-on-surface font-semibold">68.1k Scholars</div>
+<div class="text-[11px] text-emerald-400">99.8% Index</div>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[16px]">folder_shared</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Prof. Julian Vane -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Portrait of a scholarly mature British professor in a dark tweed jacket holding an old folio text with architectural academic background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5L269V8fRomTub9DOTNjadSlbV2-U5a-1YoAHZBtLrOYVxpmmNun2Y7xO3lEo2PRyqp_FffabQ9xg88laah6gHlFS3DmDu0LXLmLISlM9rtSsve0pZA7OCdJRXcdcMg2uGxT8pptmZiQvSjQyi4MG_It7ZIMtC2Tz4DqWfB2YBa4vutwunUORHeLZ638fI4mDsjOFESmk_Q6GroYlPCbDt2xIn241aBOzxlXn_XNS"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="font-headline font-bold text-on-surface group-hover:text-primary transition-colors flex items-center gap-1.5">
+<span>Prof. Julian Vane</span>
+<span class="material-symbols-outlined text-[15px] text-primary" title="Verified Scholar">verified</span>
+</div>
+<div class="text-[11px] text-primary/80 font-medium">অধ্যাপক জুলিয়ান ভেন</div>
+<span class="text-[10px] text-outline font-mono">ORCID: 0000-0003-4412-9901</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 max-w-[200px]">
+<div class="font-medium text-on-surface truncate">Bengal Historical Society</div>
+<div class="text-[11px] text-on-surface-variant truncate">Distinguished Manuscript Fellow</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-container-high text-secondary">Vedic Manuscripts</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-container-high text-secondary">Charyapada</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-primary/20 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Tenured Fellow
+                  </span>
+</td>
+<td class="py-4 px-4 font-mono">
+<div class="font-semibold text-on-surface">54 Treatises</div>
+<div class="text-[11px] text-on-surface-variant">12 Audio Dissertations</div>
+</td>
+<td class="py-4 px-4 font-mono">
+<div class="text-on-surface font-semibold">92.4k Scholars</div>
+<div class="text-[11px] text-emerald-400">99.1% Rating</div>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[16px]">folder_shared</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[16px]">account_balance_wallet</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Dr. Mei Lin (Audit Flagged candidate) -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group bg-error-container/5">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Portrait of an East Asian female artificial intelligence researcher in a dark sleek tech lab with glowing subtle cyan reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzhGJdcODu4BDHEogZ_Z-g5WocT-aaWD6I2zRd29wqPNyd3PdgjVgQ--2v4w-hnu8VdQO7gOZe_UOAKXOF_F5f13l4ySrENtk8BMBxYaADIsF8nFudYAEJnScPHXLAMGfOF6Um-Jm0_o5G3ilXp3o2UgQ6I3bP9HLNMNyuXHJ4E_6YBHygin2Tuz-AJkDWDAyLA5cXE0rXdHUDzgIhdP4kxKSOMyuU36QDmumucvYZ"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="font-headline font-bold text-on-surface group-hover:text-primary transition-colors flex items-center gap-1.5">
+<span>Dr. Mei Lin</span>
+</div>
+<div class="text-[11px] text-primary/80 font-medium">ড. মেই লিন</div>
+<span class="text-[10px] text-outline font-mono">ORCID: 0000-0002-3001-9218</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 max-w-[200px]">
+<div class="font-medium text-on-surface truncate">Tsinghua Institute of NLP</div>
+<div class="text-[11px] text-on-surface-variant truncate">Guest Researcher</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-container-high text-secondary">Cross-lingual Sync</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-container-high text-secondary">Tokenization</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-rose-950/80 text-rose-300">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                    Audit Flagged
+                  </span>
+</td>
+<td class="py-4 px-4 font-mono">
+<div class="font-semibold text-rose-300">Citation Anomaly</div>
+<div class="text-[11px] text-on-surface-variant">2 Preprints under hold</div>
+</td>
+<td class="py-4 px-4 font-mono">
+<div class="text-on-surface font-semibold">18.9k Scholars</div>
+<div class="text-[11px] text-rose-400">Audit in progress</div>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-highest hover:bg-rose-950 text-rose-200 font-semibold transition-colors text-[11px]">
+                      Review Flag
+                    </button>
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination Controls -->
+<div class="px-5 py-4 bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+<div class="text-on-surface-variant font-mono">
+            Showing <span class="text-on-surface font-semibold">1</span> to <span class="text-on-surface font-semibold">5</span> of <span class="text-on-surface font-semibold">3,492</span> Scholars (মোট ৩,৪৯২ জন পণ্ডিত)
+          </div>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant disabled:opacity-40" disabled="">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="w-7 h-7 rounded-lg bg-primary text-on-primary font-bold text-xs">1</button>
+<button class="w-7 h-7 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors">2</button>
+<button class="w-7 h-7 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors">3</button>
+<span class="text-outline px-1">...</span>
+<button class="w-8 h-7 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors">350</button>
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Batch Management Bar -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">policy</span>
+<span class="text-xs text-on-surface font-medium">Automatic Credential Verification Pipeline (Okkhor-Verify v2.4 Active)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[11px] text-on-surface-variant font-mono">Last full audit run: 26 mins ago</span>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary font-mono text-xs transition-colors">
+            Run Batch Integrity
+          </button>
+</div>
+</div>
+</div>
+<!-- RIGHT / AUDIT DRAWER & ANALYTICS COLUMN (lg:col-span-4 or 3) -->
+<div class="lg:col-span-4 xl:col-span-3 flex flex-col gap-6">
+<!-- 1. Priority Verification Queue -->
+<div class="bg-surface-container rounded-xl p-5 flex flex-col gap-4 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]">assignment_late</span>
+<h2 class="font-headline font-bold text-sm text-on-surface">Urgent Verifications</h2>
+</div>
+<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary uppercase">3 Critical</span>
+</div>
+<p class="text-xs text-on-surface-variant -mt-2">Pending institutional credential review from tier-1 faculty applicants.</p>
+<!-- Candidate Card 1 -->
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col gap-3 group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-xs text-primary">
+                AK
+              </div>
+<div>
+<div class="font-headline font-bold text-xs text-on-surface">Dr. Arshad Khan</div>
+<div class="text-[10px] text-on-surface-variant">PhD, Oxford NLP Lab</div>
+</div>
+</div>
+<span class="text-[10px] font-mono text-outline">12m ago</span>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex flex-col gap-1.5 font-mono text-[10px] text-on-surface-variant">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-primary text-[14px]">task</span>
+<span>Degree Verification: Scanned</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-emerald-400 text-[14px]">check</span>
+<span>Oxford Institutional Email Verified</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[14px]">warning</span>
+<span>ResearchGate: 14 Preprints linked</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-1">
+<button class="py-1.5 px-3 rounded-lg bg-primary-container text-on-primary-container font-headline font-bold text-[11px] hover:opacity-90 transition-opacity">
+              Approve Faculty
+            </button>
+<button class="py-1.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] transition-colors">
+              Request Info
+            </button>
+</div>
+</div>
+<!-- Candidate Card 2 -->
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col gap-3 group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-xs text-secondary">
+                SA
+              </div>
+<div>
+<div class="font-headline font-bold text-xs text-on-surface">Dr. Shafi Ahmed</div>
+<div class="text-[10px] text-on-surface-variant">Dhaka Univ • Dept. of History</div>
+</div>
+</div>
+<span class="text-[10px] font-mono text-outline">1h ago</span>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex flex-col gap-1.5 font-mono text-[10px] text-on-surface-variant">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-primary text-[14px]">menu_book</span>
+<span>18 Peer-Reviewed Monographs Attached</span>
+</div>
+<div class="flex items-center gap-1.5 text-emerald-400">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>UGC Bangladesh Identity Validated</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-1">
+<button class="py-1.5 px-3 rounded-lg bg-primary-container text-on-primary-container font-headline font-bold text-[11px] hover:opacity-90 transition-opacity">
+              Approve
+            </button>
+<button class="py-1.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-rose-300 text-[11px] transition-colors">
+              Reject
+            </button>
+</div>
+</div>
+</div>
+<!-- 2. Faculty Distribution Breakdown (Tonal Progress Architecture) -->
+<div class="bg-surface-container rounded-xl p-5 flex flex-col gap-4 shadow-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline font-bold text-sm text-on-surface">Discipline Distribution</h2>
+<span class="text-[11px] font-mono text-on-surface-variant">3,492 Active</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Linguistics -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface font-medium">Linguistics &amp; Semiotics</span>
+<span class="font-mono text-primary font-bold">34% (1,187)</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 34%"></div>
+</div>
+</div>
+<!-- AI & ML -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface font-medium">Computational AI &amp; ML</span>
+<span class="font-mono text-primary-container font-bold">28% (978)</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 28%"></div>
+</div>
+</div>
+<!-- Paleography -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface font-medium">Paleography &amp; Epigraphy</span>
+<span class="font-mono text-tertiary font-bold">22% (768)</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 22%"></div>
+</div>
+</div>
+<!-- Quantum & Natural Sciences -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface font-medium">Quantum &amp; Natural Sciences</span>
+<span class="font-mono text-secondary font-bold">16% (559)</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 16%"></div>
+</div>
+</div>
+</div>
+<div class="pt-2">
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between text-xs">
+<span class="text-on-surface-variant font-mono">Multidisciplinary Fellows</span>
+<span class="text-on-surface font-bold">312 Scholars</span>
+</div>
+</div>
+</div>
+<!-- 3. Scholar Compliance & Academic Integrity Monitor -->
+<div class="bg-surface-container rounded-xl p-5 flex flex-col gap-4 shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-400 text-[20px]">format_image_left</span>
+<h2 class="font-headline font-bold text-sm text-on-surface">Academic Integrity</h2>
+</div>
+<span class="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-full">
+            Healthy
+          </span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center gap-4">
+<div class="relative w-16 h-16 flex-shrink-0 flex items-center justify-center">
+<!-- Inline SVG Gauge Chart for 99.8% Integrity -->
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-emerald-400" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="99.8, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-headline font-extrabold text-[12px] text-on-surface">
+              99.8%
+            </div>
+</div>
+<div class="flex flex-col">
+<div class="font-headline font-bold text-xs text-on-surface">Citation Health Score</div>
+<div class="text-[11px] text-on-surface-variant leading-tight mt-1">Cross-checked across JSTOR, CrossRef, and Google Scholar index.</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 font-mono text-[11px]">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Automated Plagiarism Screening:</span>
+<span class="text-emerald-400 font-semibold">Zero Flagged</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Ghostwriting Detection Model:</span>
+<span class="text-primary font-semibold">Active (99.2% Conf.)</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Monetization Compliance:</span>
+<span class="text-on-surface font-semibold">100% Cleared</span>
+</div>
+</div>
+<button class="w-full py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-semibold tracking-wide transition-colors flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>View Audit Log History</span>
+</button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

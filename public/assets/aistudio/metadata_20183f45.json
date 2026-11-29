@@ -1,0 +1,6 @@
+{
+  "name": "Okkhor Scholar OS",
+  "description": "Scholarly intelligence archive, research asset repository, content creator studio, monetization command center, and access control platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

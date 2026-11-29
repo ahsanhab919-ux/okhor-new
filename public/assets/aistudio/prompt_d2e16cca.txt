@@ -1,0 +1,56 @@
+Build this multi-screen app with the following navigation flow.
+
+## Prototype Navigation Spec
+
+### Screens
+1. Master Archive Library - Replicated — Initial Screen
+2. Research Asset Repository
+3. Content Creator Studio
+4. Scholar Revenue Dashboard
+5. Scholar Analytics Dashboard
+6. Wallet & Payouts - Okkhor Scholar OS
+7. Permissions & Access Control - Scholar OS
+
+### Navigation Flow
+- Research Asset Repository:
+  - Element (xpath: `//a[contains(., 'Studio')]`) → Content Creator Studio (none transition)
+  - Element (xpath: `//a[contains(., 'Content Studio')]`) → Content Creator Studio (none transition)
+  - Element (xpath: `//a[contains(., 'Monetization')]`) → Scholar Revenue Dashboard (none transition)
+  - Element (xpath: `//a[contains(., 'Revenue')]`) → Wallet & Payouts - Okkhor Scholar OS (none transition)
+  - Element (xpath: `//button[contains(., 'New Upload')]`) → Content Creator Studio (slide_up transition)
+  - Element (xpath: `//a[contains(., 'Dashboard')]`) → Scholar Analytics Dashboard (none transition)
+  - Element (xpath: `body/div[1]/aside[1]/nav[1]/a[5]`) → Permissions & Access Control - Scholar OS (none transition)
+- Scholar Revenue Dashboard:
+  - Element (xpath: `//a[contains(., 'Dashboard')]`) → Research Asset Repository (none transition)
+  - Element (xpath: `//a[contains(., 'Studio')]`) → Content Creator Studio (none transition)
+  - Element (xpath: `//a[contains(., 'Repository')]`) → Research Asset Repository (none transition)
+  - Element (xpath: `//button[contains(., 'New Upload')]`) → Content Creator Studio (slide_up transition)
+  - Element (xpath: `//a[contains(., 'Content Studio')]`) → Content Creator Studio (none transition)
+  - Element (xpath: `//a[contains(., 'Research Vault')]`) → Research Asset Repository (none transition)
+  - Element (xpath: `//a[contains(., 'Permissions')]`) → Permissions & Access Control - Scholar OS (none transition)
+- Permissions & Access Control - Scholar OS:
+  - Element (xpath: `//a[contains(., 'Monetization')]`) → Scholar Revenue Dashboard (none transition)
+  - Element (xpath: `//a[contains(., 'Content Studio')]`) → Content Creator Studio (none transition)
+  - Element (xpath: `//a[contains(., 'Repositories')]`) → Research Asset Repository (none transition)
+  - Element (xpath: `//a[contains(., 'Analytics')]`) → Scholar Analytics Dashboard (none transition)
+- Master Archive Library - Replicated:
+  - Element (xpath: `//button[contains(., 'Sign In')]`) → Scholar Analytics Dashboard (push transition)
+  - Element (xpath: `//button[contains(., 'Submit Paper')]`) → Content Creator Studio (push transition)
+  - Element (xpath: `//button[contains(., 'Start Exploring')]`) → Research Asset Repository (push transition)
+- Wallet & Payouts - Okkhor Scholar OS:
+  - Element (xpath: `//a[contains(., 'Dashboard')]`) → Scholar Analytics Dashboard (none transition)
+  - Element (xpath: `//a[contains(., 'Scholarships')]`) → Research Asset Repository (none transition)
+  - Element (xpath: `//a[contains(., 'Logout')]`) → Master Archive Library - Replicated (push_back transition)
+- Scholar Analytics Dashboard:
+  - Element (xpath: `//a[contains(., 'Content Performance')]`) → Content Creator Studio (none transition)
+  - Element (xpath: `//a[contains(., 'Logout')]`) → Master Archive Library - Replicated (push_back transition)
+- Content Creator Studio:
+  - Element (xpath: `//a[contains(., 'Repository')]`) → Research Asset Repository (none transition)
+  - Element (xpath: `//a[contains(., 'Research Vault')]`) → Research Asset Repository (none transition)
+  - Element (xpath: `//a[contains(., 'Monetization')]`) → Scholar Revenue Dashboard (none transition)
+  - Element (xpath: `//a[contains(., 'Revenue')]`) → Scholar Revenue Dashboard (none transition)
+  - Element (xpath: `//button[contains(., 'Discard Draft')]`) → Research Asset Repository (push_back transition)
+  - Element (xpath: `body/div[1]/aside[1]/nav[1]/a[1]`) → Research Asset Repository (none transition)
+  - Element (xpath: `//a[contains(., 'Permissions')]`) → Permissions & Access Control - Scholar OS (none transition)
+
+Make sure the screen are connected as defined in the navigation flow.

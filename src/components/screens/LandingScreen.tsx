@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { IMAGES } from '../../data/mockArchiveData';
 import { SmartImage } from '../SmartImage';
+import { ThumbnailProgressOverlay } from '../ThumbnailProgressOverlay';
 
 export const LandingScreen: React.FC = () => {
-  const { navigate, openPlayer, showToast, unreadCount } = useApp();
+  const { navigate, openPlayer, showToast, unreadCount, episodes, watchProgress } = useApp();
   const [strategistModalOpen, setStrategistModalOpen] = useState(false);
   const [strategistEmail, setStrategistEmail] = useState('');
 
@@ -56,6 +57,14 @@ export const LandingScreen: React.FC = () => {
               >
                 Community
               </a>
+              <button
+                type="button"
+                onClick={() => navigate('analytics', { transition: 'push' })}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-primary/15 text-primary font-bold text-xs hover:bg-primary/25 transition-colors"
+              >
+                <span className="material-symbols-outlined text-sm">terminal</span>
+                Scholar OS
+              </button>
             </nav>
           </div>
           <div className="flex items-center gap-3">
@@ -122,6 +131,14 @@ export const LandingScreen: React.FC = () => {
               >
                 <span className="material-symbols-outlined text-lg text-primary">school</span>
                 Learner Dashboard
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('analytics', { transition: 'push' })}
+                className="px-5 py-3.5 rounded-xl bg-primary/15 border border-primary/30 text-primary font-bold text-sm hover:bg-primary/25 transition-colors flex items-center gap-2"
+              >
+                <span className="material-symbols-outlined text-lg">terminal</span>
+                Scholar OS
               </button>
             </div>
             <div className="pt-4 flex flex-wrap items-center gap-8 border-t border-outline-variant/20">
@@ -214,6 +231,11 @@ export const LandingScreen: React.FC = () => {
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/70 text-[10px] font-bold uppercase tracking-widest text-white">
                   EPISODE 01
                 </span>
+                <ThumbnailProgressOverlay
+                  episode={episodes.find((ep) => ep.id === 'ep-quantum-revolution')}
+                  watchedSeconds={watchProgress['ep-quantum-revolution']}
+                  statusPosition="bottom-left"
+                />
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                 <div>
@@ -250,6 +272,11 @@ export const LandingScreen: React.FC = () => {
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/70 text-[10px] font-bold uppercase tracking-widest text-white">
                   EPISODE 08
                 </span>
+                <ThumbnailProgressOverlay
+                  episode={episodes.find((ep) => ep.id === 'ep-future-of-agi')}
+                  watchedSeconds={watchProgress['ep-future-of-agi']}
+                  statusPosition="bottom-left"
+                />
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                 <div>
@@ -286,6 +313,11 @@ export const LandingScreen: React.FC = () => {
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/70 text-[10px] font-bold uppercase tracking-widest text-white">
                   EPISODE 12
                 </span>
+                <ThumbnailProgressOverlay
+                  episode={episodes.find((ep) => ep.id === 'ep-neuroplasticity-101')}
+                  watchedSeconds={watchProgress['ep-neuroplasticity-101']}
+                  statusPosition="bottom-left"
+                />
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                 <div>
@@ -322,6 +354,11 @@ export const LandingScreen: React.FC = () => {
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/70 text-[10px] font-bold uppercase tracking-widest text-white">
                   EPISODE 04
                 </span>
+                <ThumbnailProgressOverlay
+                  episode={episodes.find((ep) => ep.id === 'ep-synthetic-biology')}
+                  watchedSeconds={watchProgress['ep-synthetic-biology']}
+                  statusPosition="bottom-left"
+                />
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                 <div>

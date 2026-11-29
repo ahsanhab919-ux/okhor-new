@@ -1,0 +1,124 @@
+Build this multi-screen app with the following navigation flow.
+
+## Prototype Navigation Spec
+
+### Screens
+1. Dashboard Overview - Okkhor Admin — Initial Screen
+2. Bulk Upload - Okkhor Admin
+3. AI Content Pipeline - Okkhor Admin
+4. Content Management - Okkhor Admin
+5. Content Creator Studio
+6. Analytics & Insights - Okkhor Admin
+7. Payments & Revenue - Okkhor Admin
+8. Communications - Okkhor Admin
+9. User Management - Okkhor Admin
+10. Scholar Management - Okkhor Admin
+
+### Navigation Flow
+- User Management - Okkhor Admin:
+  - Element (xpath: `//aside//nav//a[contains(., 'Dashboard')]`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Content')]`) → Content Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Bulk Upload')]`) → Bulk Upload - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Payments')]`) → Payments & Revenue - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//button[contains(., 'New Pipeline')]`) → AI Content Pipeline - Okkhor Admin (slide_up transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Dashboard')]`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Analytics')]`) → Analytics & Insights - Okkhor Admin (none transition)
+  - Element (xpath: `//header//button[.//span[contains(text(), 'notifications')]]`) → Communications - Okkhor Admin (push transition)
+- Dashboard Overview - Okkhor Admin:
+  - Element (xpath: `//aside//nav//a[contains(., 'Content')]`) → Content Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Bulk Upload')]`) → Bulk Upload - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Pipeline')]`) → AI Content Pipeline - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Video Studio')]`) → Content Creator Studio (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Scholars')]`) → Scholar Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Users')]`) → User Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Analytics')]`) → Analytics & Insights - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Payments')]`) → Payments & Revenue - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//button[contains(., 'New Pipeline')]`) → AI Content Pipeline - Okkhor Admin (slide_up transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Analytics')] | //header//div[contains(@class, 'flex')]//a[contains(text(), 'Analytics')]`) → Analytics & Insights - Okkhor Admin (none transition)
+  - Element (xpath: `//header//button[.//span[contains(text(), 'notifications')]]`) → Communications - Okkhor Admin (push transition)
+  - Element (xpath: `//button[contains(., 'View All Queue')]`) → Scholar Management - Okkhor Admin (push transition)
+- Analytics & Insights - Okkhor Admin:
+  - Element (xpath: `//aside//nav//a[contains(., 'Dashboard')]`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Content')]`) → Content Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Bulk Upload')]`) → Bulk Upload - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Pipeline')]`) → AI Content Pipeline - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Video Studio')]`) → Content Creator Studio (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Scholars')]`) → Scholar Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Users')]`) → User Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Payments')]`) → Payments & Revenue - Okkhor Admin (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Dashboard')]`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//header//button[.//span[contains(text(), 'notifications')]]`) → Communications - Okkhor Admin (push transition)
+- AI Content Pipeline - Okkhor Admin:
+  - Element (xpath: `//aside//nav//a[contains(., 'Dashboard')]`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Content')]`) → Content Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Video Studio')]`) → Content Creator Studio (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Scholars')]`) → Scholar Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Users')]`) → User Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Analytics')]`) → Analytics & Insights - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Payments')]`) → Payments & Revenue - Okkhor Admin (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Dashboard')]`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Analytics')]`) → Analytics & Insights - Okkhor Admin (none transition)
+  - Element (xpath: `//button[contains(., 'Approve & Next')]`) → Content Creator Studio (push transition)
+- Bulk Upload - Okkhor Admin:
+  - Element (xpath: `//aside//nav//a[contains(., 'Dashboard')]`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Content')]`) → Content Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Pipeline')]`) → AI Content Pipeline - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Video Studio')]`) → Content Creator Studio (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Scholars')]`) → Scholar Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Users')]`) → User Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Analytics')]`) → Analytics & Insights - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Payments')]`) → Payments & Revenue - Okkhor Admin (none transition)
+  - Element (xpath: `//footer//button[contains(., 'Review and Publish')]`) → Content Management - Okkhor Admin (push transition)
+  - Element (xpath: `//header//button[.//span[contains(text(), 'notifications')]]`) → Communications - Okkhor Admin (push transition)
+- Payments & Revenue - Okkhor Admin:
+  - Element (xpath: `//aside//nav//a[contains(., 'Dashboard')]`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Content')]`) → Content Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Bulk Upload')]`) → Bulk Upload - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Pipeline')]`) → AI Content Pipeline - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Video Studio')]`) → Content Creator Studio (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Scholars')]`) → Scholar Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Users')]`) → User Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Analytics')]`) → Analytics & Insights - Okkhor Admin (none transition)
+  - Element (xpath: `//header//button[contains(., 'Generate Report')]`) → Analytics & Insights - Okkhor Admin (push transition)
+- Communications - Okkhor Admin:
+  - Element (xpath: `//aside//nav//a[contains(., 'Dashboard')]`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Content')]`) → Content Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Scholars')]`) → Scholar Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Users')]`) → User Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Analytics')]`) → Analytics & Insights - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//button[contains(., 'New Pipeline')]`) → AI Content Pipeline - Okkhor Admin (slide_up transition)
+  - Element (xpath: `//header//a[contains(text(), 'Analytics')]`) → Analytics & Insights - Okkhor Admin (none transition)
+- Scholar Management - Okkhor Admin:
+  - Element (xpath: `//aside//nav//a[@data-path='dashboard']`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[@data-path='content']`) → Content Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[@data-path='bulk-upload']`) → Bulk Upload - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[@data-path='pipeline']`) → AI Content Pipeline - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[@data-path='video-studio']`) → Content Creator Studio (none transition)
+  - Element (xpath: `//aside//nav//a[@data-path='users']`) → User Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[@data-path='analytics']`) → Analytics & Insights - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[@data-path='payments']`) → Payments & Revenue - Okkhor Admin (none transition)
+  - Element (xpath: `//header//button[.//span[contains(text(), 'notifications')]]`) → Communications - Okkhor Admin (push transition)
+- Content Management - Okkhor Admin:
+  - Element (xpath: `//aside//nav//a[contains(., 'Dashboard')]`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Bulk Upload')]`) → Bulk Upload - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Pipeline')]`) → AI Content Pipeline - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Video Studio')]`) → Content Creator Studio (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Scholars')]`) → Scholar Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Users')]`) → User Management - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Analytics')]`) → Analytics & Insights - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Payments')]`) → Payments & Revenue - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//button[contains(., 'New Pipeline')]`) → AI Content Pipeline - Okkhor Admin (slide_up transition)
+  - Element (xpath: `//button[contains(., 'Create New Content')]`) → Bulk Upload - Okkhor Admin (push transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Dashboard')]`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Analytics')]`) → Analytics & Insights - Okkhor Admin (none transition)
+  - Element (xpath: `//header//button[.//span[contains(text(), 'notifications')]]`) → Communications - Okkhor Admin (push transition)
+- Content Creator Studio:
+  - Element (xpath: `//aside//nav//a[contains(., 'Home')]`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//nav//a[contains(., 'Revenue')]`) → Payments & Revenue - Okkhor Admin (none transition)
+  - Element (xpath: `//aside//button[contains(., 'New Upload')]`) → Bulk Upload - Okkhor Admin (push transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Dashboard')]`) → Dashboard Overview - Okkhor Admin (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Monetization')]`) → Payments & Revenue - Okkhor Admin (none transition)
+  - Element (xpath: `//button[contains(., 'Review & Finalize')]`) → Content Management - Okkhor Admin (push transition)
+  - Element (xpath: `//header//button[.//span[contains(text(), 'notifications')]]`) → Communications - Okkhor Admin (push transition)
+
+Make sure the screen are connected as defined in the navigation flow.

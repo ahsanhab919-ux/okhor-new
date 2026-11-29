@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Okkhor Scholar OS | Content Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-error-container": "#ffdad6",
+                "tertiary": "#ffb786",
+                "error": "#ffb4ab",
+                "on-tertiary-fixed": "#311400",
+                "surface": "#10141a",
+                "surface-container-low": "#181c22",
+                "on-error": "#690005",
+                "on-secondary-fixed": "#121c2a",
+                "surface-container-high": "#262a31",
+                "on-tertiary": "#502400",
+                "surface-tint": "#adc6ff",
+                "primary-container": "#4d8eff",
+                "inverse-surface": "#dfe2eb",
+                "on-secondary": "#27313f",
+                "on-background": "#dfe2eb",
+                "secondary-fixed-dim": "#bdc7d9",
+                "surface-dim": "#10141a",
+                "on-surface": "#dfe2eb",
+                "on-secondary-fixed-variant": "#3d4756",
+                "on-secondary-container": "#afb9cb",
+                "surface-variant": "#31353c",
+                "surface-container": "#1c2026",
+                "secondary": "#bdc7d9",
+                "tertiary-fixed": "#ffdcc6",
+                "background": "#10141a",
+                "primary": "#adc6ff",
+                "on-tertiary-fixed-variant": "#723600",
+                "on-primary-fixed-variant": "#004395",
+                "primary-fixed": "#d8e2ff",
+                "on-surface-variant": "#c2c6d6",
+                "surface-container-highest": "#31353c",
+                "on-primary-container": "#00285d",
+                "secondary-fixed": "#d9e3f6",
+                "on-tertiary-container": "#461f00",
+                "tertiary-fixed-dim": "#ffb786",
+                "tertiary-container": "#df7412",
+                "surface-bright": "#353940",
+                "on-primary": "#002e6a",
+                "secondary-container": "#404a59",
+                "on-primary-fixed": "#001a42",
+                "inverse-on-surface": "#2d3137",
+                "outline": "#8c909f",
+                "error-container": "#93000a",
+                "surface-container-lowest": "#0a0e14",
+                "inverse-primary": "#005ac2",
+                "outline-variant": "#424754",
+                "primary-fixed-dim": "#adc6ff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "16px",
+                "xl": "24px",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary/30">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="bg-[#0a0e14] text-[#adc6ff] font-manrope text-sm docked left-0 h-screen w-64 flex flex-col h-full py-6 px-4 gap-4 fixed z-50">
+<div class="flex items-center gap-3 px-2 mb-6">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div>
+<div class="text-lg font-black text-[#adc6ff] tracking-tighter leading-none">Okkhor Scholar</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant opacity-70">Enterprise Creator</div>
+</div>
+</div>
+<button class="w-full bg-gradient-to-br from-primary-container to-primary text-on-primary-container font-bold py-3 rounded-lg flex items-center justify-center gap-2 mb-4 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add_circle</span>
+                New Upload
+            </button>
+<nav class="flex flex-col gap-1 flex-grow">
+<a class="flex items-center gap-3 px-3 py-2 text-[#c2c6d6] hover:bg-[#1c2026] transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="home">home</span>
+<span>Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-[#1c2026] text-[#adc6ff] font-bold rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="video_library" style="font-variation-settings: 'FILL' 1;">video_library</span>
+<span>Content Studio</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#c2c6d6] hover:bg-[#1c2026] transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="database">database</span>
+<span>Research Vault</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#c2c6d6] hover:bg-[#1c2026] transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="payments">payments</span>
+<span>Revenue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#c2c6d6] hover:bg-[#1c2026] transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span>Permissions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#c2c6d6] hover:bg-[#1c2026] transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</a>
+</nav>
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-3 py-2 text-[#c2c6d6] hover:bg-[#1c2026] transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-grow ml-64 bg-surface-container-lowest min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-[#10141a] text-[#adc6ff] font-manrope font-semibold tracking-tight docked full-width top-0 z-40 flex justify-between items-center w-full px-6 py-3 sticky">
+<div class="flex items-center gap-8">
+<div class="text-xl font-bold text-[#adc6ff] tracking-tighter">Okkhor Scholar OS</div>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-[#c2c6d6] hover:text-white transition-colors" href="#">Dashboard</a>
+<a class="text-[#adc6ff] border-b-2 border-[#adc6ff] pb-1" href="#">Studio</a>
+<a class="text-[#c2c6d6] hover:text-white transition-colors" href="#">Repository</a>
+<a class="text-[#c2c6d6] hover:text-white transition-colors" href="#">Monetization</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-[#31353c] transition-colors active:scale-90">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-[#31353c] transition-colors active:scale-90">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="Scholar profile avatar" class="w-full h-full object-cover" data-alt="professional headshot of a scholar with a neutral expression and clean background for academic profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY6hqgtJF-LdlGpOtXxuq1Jb9Ng9Yz7iyGVO00wFq--YB8JkX3ZgsqRC8uFGlz0zhcTfXkndZel1RMnT8Gv6DSQ8e70LalErmj58z1vE0ineXNHI7AUO8ViOVaQXUfdBMmQKsA2PhVGhk2kKNGZlGB95YmNtRH0DC9_G7Cq2cEOjARRR0v4wwZVocRYjyqoM8PYK3rqtEApsRtjbA6f7b5aKLO3pJRDPntyOVu7PB-kEy2P8LyEsJsYqKH64bC-JgXPUj5yWvEsY0"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-8 max-w-7xl mx-auto">
+<div class="flex justify-between items-end mb-8">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 bg-tertiary/10 text-tertiary text-[10px] font-bold rounded uppercase tracking-wider border border-tertiary/20">Secure Vault</span>
+<span class="text-on-surface-variant text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+                                AES-256 Encryption Active
+                            </span>
+</div>
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface">Publish New Research</h1>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 rounded-lg bg-surface-container-high text-on-surface font-semibold hover:bg-surface-variant transition-colors border border-outline-variant/10">Discard Draft</button>
+<button class="px-5 py-2.5 rounded-lg bg-primary text-on-primary-container font-bold shadow-lg shadow-primary/10 hover:shadow-primary/20 transition-all">Review &amp; Finalize</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Primary Column: Upload & Metadata -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<!-- Hybrid Media Upload -->
+<section class="bg-surface-container rounded-lg p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">movie</span>
+                                    Core Media Asset
+                                </h3>
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-1.5 rounded-md bg-surface-container text-xs font-bold text-primary shadow-sm">Native Upload</button>
+<button class="px-4 py-1.5 rounded-md text-xs font-medium text-on-surface-variant hover:text-on-surface">YouTube Link</button>
+</div>
+</div>
+<div class="border-2 border-dashed border-outline-variant/30 rounded-lg p-12 flex flex-col items-center justify-center bg-surface-container-low group cursor-pointer hover:border-primary/50 transition-colors">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<p class="text-on-surface font-semibold mb-1">Drag and drop research presentation</p>
+<p class="text-on-surface-variant text-sm">MP4, MOV, or WEBM (Max 5GB)</p>
+</div>
+</section>
+<!-- Bilingual Metadata Editor -->
+<section class="bg-surface-container rounded-lg p-6 shadow-sm">
+<h3 class="text-lg font-bold flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">translate</span>
+                                Research Metadata
+                            </h3>
+<div class="space-y-6">
+<div class="grid md:grid-cols-2 gap-6">
+<!-- English Title -->
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Research Title (English)</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-3 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/50" placeholder="Enter formal English title" type="text"/>
+</div>
+<!-- Bangla Title -->
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">গবেষণার শিরোনাম (Bangla)</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-3 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/50 leading-relaxed" placeholder="বাংলায় গবেষণার নাম লিখুন" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Abstract / Description</label>
+<textarea class="w-full bg-surface-container-high border-none rounded-lg p-3 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/50" placeholder="Briefly explain the impact and scope of this research..." rows="4"></textarea>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-secondary-container/50 text-secondary text-xs font-medium flex items-center gap-1">
+                                        Physics <span class="material-symbols-outlined text-sm">close</span>
+</span>
+<span class="px-3 py-1 rounded-full bg-secondary-container/50 text-secondary text-xs font-medium flex items-center gap-1">
+                                        Quantum Computing <span class="material-symbols-outlined text-sm">close</span>
+</span>
+<button class="px-3 py-1 rounded-full border border-outline-variant text-outline text-xs font-medium hover:text-primary hover:border-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">add</span> Add Tag
+                                    </button>
+</div>
+</div>
+</section>
+<!-- Downloadable Assets -->
+<section class="bg-surface-container rounded-lg p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">attachment</span>
+                                    Downloadable Research Assets
+                                </h3>
+<button class="text-primary text-sm font-bold hover:underline">Add New File</button>
+</div>
+<div class="space-y-3">
+<!-- File Item 1 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-red-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-red-400">picture_as_pdf</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Main_Paper_Final.pdf</p>
+<p class="text-xs text-on-surface-variant">14.2 MB • Updated 2 mins ago</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Access</p>
+<p class="text-sm font-bold text-tertiary">Paid ($25.00)</p>
+</div>
+<button class="text-outline hover:text-on-surface">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- File Item 2 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-blue-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-400">dataset</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Simulation_Data_Set.csv</p>
+<p class="text-xs text-on-surface-variant">2.1 GB • Local Copy Only</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Access</p>
+<p class="text-sm font-bold text-primary">Free</p>
+</div>
+<button class="text-outline hover:text-on-surface">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Side Column: Controls & Analytics -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Pricing Controls -->
+<section class="bg-surface-container rounded-lg p-6 shadow-sm overflow-hidden relative">
+<div class="absolute top-0 right-0 p-3">
+<span class="material-symbols-outlined text-tertiary/20 text-6xl">payments</span>
+</div>
+<h3 class="text-lg font-bold mb-6 relative">Pricing &amp; Monetization</h3>
+<div class="space-y-4 relative">
+<div class="flex items-center justify-between p-3 bg-surface-container-high rounded-lg">
+<span class="text-sm font-medium">Allow Paid Downloads</span>
+<div class="w-12 h-6 bg-primary rounded-full flex items-center justify-end px-1">
+<div class="w-4 h-4 bg-on-primary-container rounded-full"></div>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Asset Bundle Price (USD)</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-outline font-bold">$</span>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-3 pl-8 text-on-surface font-bold focus:ring-2 focus:ring-primary/50" type="number" value="49.99"/>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                    Estimated earnings: <span class="text-primary">$42.50 per sale</span> after platform fees and processing.
+                                </p>
+</div>
+</section>
+<!-- Visibility Settings -->
+<section class="bg-surface-container rounded-lg p-6 shadow-sm">
+<h3 class="text-lg font-bold mb-6">Visibility &amp; Access</h3>
+<div class="space-y-4">
+<div class="flex items-start gap-4 p-4 bg-primary-container/10 rounded-lg border border-primary/20">
+<span class="material-symbols-outlined text-primary mt-1">public</span>
+<div>
+<p class="font-bold text-sm text-primary">Public Peer Review</p>
+<p class="text-xs text-on-surface-variant">Visible to all authenticated scholars in the repository.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 hover:bg-surface-container-high rounded-lg transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary mt-1">lock</span>
+<div>
+<p class="font-bold text-sm">Private Archive</p>
+<p class="text-xs text-on-surface-variant">Only accessible via your personal Secure Vault.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 hover:bg-surface-container-high rounded-lg transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary mt-1">group</span>
+<div>
+<p class="font-bold text-sm">Organization Only</p>
+<p class="text-xs text-on-surface-variant">Limit access to members of your verified institution.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Preview Card -->
+<section class="bg-surface-container-high rounded-lg overflow-hidden border border-outline-variant/10">
+<div class="aspect-video w-full bg-surface-container relative">
+<img alt="Preview Placeholder" class="w-full h-full object-cover opacity-60 grayscale hover:grayscale-0 transition-all duration-500" data-alt="high-tech scientific laboratory with glowing blue interfaces and microscopes, cinematic lighting, ultra-modern aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPFLddeeRT1ySdKIBlPDVPzKGOJbFPmxXaNlZ__figBdWipVcCIM2Wem2CEOCHCebuMKvQzs9opnR-nZfOSVZ9YAMP8umeA3WbJ5G00uuWrnb4yXIxBmhLNAoW8yzQ5ow2rNI30mQhMQaWnFF5Eihzeq0c2qWJhvs8fr5bO2pPz2GPF13fcQfZUz_piMHYdi4eAvzkrr_Yg9hYlIs9VzMEY-mmWQ2ndEy5xhoMdVmqdZ_uFepvm9u3b775gHaAhieW9_0R1bM6N04"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-3xl">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 px-2 py-1 bg-black/60 backdrop-blur-sm rounded text-[10px] font-bold text-white uppercase tracking-tighter">Live Preview</div>
+</div>
+<div class="p-4">
+<p class="text-xs font-bold text-primary mb-1 uppercase tracking-widest">Repository Preview</p>
+<p class="text-sm font-semibold text-on-surface mb-3">Quantum State Transitions in Graphene Layers</p>
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<img alt="collaborator 1" class="w-6 h-6 rounded-full border border-surface-container" data-alt="portrait of a male researcher in lab coat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXB1dE8STcQJn8PQiXQi_5ZeaMMh-dUjWmg2Lzqxj0M6c_24qYx3xq4cfTFGHW--sw0kow3cmNTnzumpsV_ZvaPUJZ-Nx89eBR-KIcXY08mI-TgG5Iv6ipYNA7c6EX-o--1c-5_iCuuSZ_axk7Wnzd0I_OkrZD1kHaMG-im5LaNQKbUn5ISK5m_d4KZcEKRjh-2xYWVB8_lAMD9u7vc2a8RcjucY-Sz_Vsn3NsT814SVmHf01NVX4Y6G6iWWuOSMTnGdgyqZQrpNE"/>
+<img alt="collaborator 2" class="w-6 h-6 rounded-full border border-surface-container" data-alt="portrait of a female scientist in professional attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMqs0kgU5zQk7HWphW9hZRk-c413ZZHisCH6EwiHPWHnsdPDW2HW4wUTABWwIowwgJzHG_mls_yWD25XGm9eOWECHSmufjWOOZDRFE71UqLZSf9DjMFuTNYq-Ly4763gXz85YgBUuTMOxfc2rBzMrD8JYbE_qAmRpZWV0vUailp9h8KOmPgRQ38XdC8BEmvBWjpCIavTN7Ni5OEybFDj1ScRj7DTzysvqkxUEM7VQidNz9-6eMWLbG23DcbReEkGSDP9hF2ijMrXo"/>
+</div>
+<p class="text-[10px] text-on-surface-variant">+2 collaborators</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

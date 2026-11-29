@@ -1,9 +1,18 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Episode } from '../../types/okkhor';
+import {
+  downloadEpisodeBibtex,
+  downloadEpisodeMonograph,
+  formatTimestamp,
+} from '../../utils/fileExports';
 import { formatCacheBytes } from '../../utils/offlineArticleDb';
+import { generateWatchPartyCode } from '../../utils/mockWatchPartySocket';
+import { getRelatedEpisodes } from '../../utils/recommendations';
 import { ScholarAvatar } from '../ScholarAvatar';
 import { SmartImage } from '../SmartImage';
+import { ThumbnailProgressOverlay } from '../ThumbnailProgressOverlay';
+import { ThumbnailStatusBadge, getEpisodeStatusBadge } from '../ThumbnailStatusBadge';
 
 type ArticleTextSize = 'small' | 'medium' | 'large';
 
@@ -107,10 +116,14 @@ export const EpisodeDetailScreen: React.FC = () => {
     savedEpisodeIds,
     toggleSaveEpisode,
     cachedArticles,
+    offlineDownloadProgress,
     isOnline,
     isOfflineStorageAvailable,
     cacheEpisodeForOffline,
     removeOfflineEpisode,
+    watchProgress,
+    watchPartyRoomId,
+    setWatchPartyRoomId,
     openPlayer,
     showToast,
     user,
@@ -226,6 +239,23 @@ export const EpisodeDetailScreen: React.FC = () => {
   const isSaved = savedEpisodeIds.includes(selectedEpisode.id);
   const currentCachedRecord = cachedArticles[selectedEpisode.id];
   const isCachedOffline = Boolean(currentCachedRecord);
+  const downloadPercent = offlineDownloadProgress[selectedEpisode.id];
+  const isDownloadingOffline = isUpdatingCache || downloadPercent !== undefined;
+
+  const [cachedPosterUrl, setCachedPosterUrl] = useState<string | null>(null);
+  useEffect(() => {
+    const blob = currentCachedRecord?.posterBlob;
+    if (!blob) {
+      setCachedPosterUrl(null);
+      return;
+    }
+    const objectUrl = URL.createObjectURL(blob);
+    setCachedPosterUrl(objectUrl);
+    return () => {
+      URL.revokeObjectURL(objectUrl);
+    };
+  }, [currentCachedRecord?.posterBlob]);
+
   const cachedList = useMemo(
     () => Object.values(cachedArticles).sort((a, b) => b.cachedAt - a.cachedAt),
     [cachedArticles]
@@ -236,7 +266,7 @@ export const EpisodeDetailScreen: React.FC = () => {
   );
 
   const handleToggleOfflineCache = async () => {
-    if (!isOfflineStorageAvailable || isUpdatingCache) return;
+    if (!isOfflineStorageAvailable || isDownloadingOffline) return;
     setIsUpdatingCache(true);
     try {
       if (isCachedOffline) {
@@ -251,6 +281,12 @@ export const EpisodeDetailScreen: React.FC = () => {
 
   const leadScholar =
     scholars.find((s) => s.id === selectedEpisode.scholarId) ?? scholars[0];
+
+  const watchedSeconds = watchProgress[selectedEpisode.id] ?? 0;
+  const totalMediaSeconds = Math.max(60, selectedEpisode.audioDurationSeconds);
+  const watchProgressPct = Math.min(100, Math.round((watchedSeconds / totalMediaSeconds) * 100));
+  const hasResumePoint = watchedSeconds > 5 && watchProgressPct < 96;
+  const remainingMediaSeconds = Math.max(0, totalMediaSeconds - watchedSeconds);
 
   const readingStats = useMemo(
     () => calculateArticleReadingStats(selectedEpisode),
@@ -328,11 +364,10 @@ export const EpisodeDetailScreen: React.FC = () => {
     return () => window.clearTimeout(timer);
   }, [articleTextSize]);
 
-  const relatedIds = ['ep-neural-linguistics', 'ep-monasteries-mainamati', 'ep-ink-road'];
-  const relatedEpisodes = relatedIds
-    .map((id) => episodes.find((e) => e.id === id))
-    .filter((e): e is NonNullable<typeof e> => Boolean(e))
-    .filter((e) => e.id !== selectedEpisode.id);
+  const relatedSuggestions = useMemo(
+    () => getRelatedEpisodes(selectedEpisode, episodes, 8),
+    [selectedEpisode, episodes]
+  );
 
   const scrollHorizons = (dir: 'left' | 'right') => {
     if (!horizonsRef.current) return;
@@ -532,18 +567,41 @@ export const EpisodeDetailScreen: React.FC = () => {
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
         {/* Hero Media Banner */}
         <section className="rounded-2xl overflow-hidden bg-surface-container border border-outline-variant/30 shadow-2xl">
-          <div className="relative h-64 sm:h-80 lg:h-96">
+          <div
+            onClick={() => openPlayer('video', selectedEpisode.id)}
+            className="group relative h-64 sm:h-80 lg:h-96 cursor-pointer overflow-hidden"
+          >
             <SmartImage
-              src={selectedEpisode.image}
+              src={(!isOnline && cachedPosterUrl) ? cachedPosterUrl : selectedEpisode.image}
               alt={selectedEpisode.title}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#10141a] via-[#10141a]/55 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e14] via-[#10141a]/50 to-black/15" />
+
+            {/* Subtle Center Cinema Play Trigger on Hero */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black/55 backdrop-blur-md border border-white/25 text-white flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:bg-primary group-hover:border-primary transition-all duration-300">
+                <span className="material-symbols-outlined text-4xl sm:text-5xl ml-1">
+                  play_arrow
+                </span>
+              </div>
+            </div>
+
             <div className="absolute bottom-6 left-6 right-6 space-y-3 text-white">
               <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-widest">
                 <span className="px-2.5 py-0.5 rounded bg-primary text-on-primary">
                   {selectedEpisode.episodeCode}
                 </span>
+                {(() => {
+                  const heroBadge = getEpisodeStatusBadge(selectedEpisode);
+                  return heroBadge ? (
+                    <ThumbnailStatusBadge
+                      status={heroBadge.status}
+                      releaseWindow={heroBadge.releaseWindow}
+                      showReleaseWindow
+                    />
+                  ) : null;
+                })()}
                 <span className="px-2.5 py-0.5 rounded bg-white/15 backdrop-blur-sm">
                   {selectedEpisode.discipline}
                 </span>
@@ -552,7 +610,7 @@ export const EpisodeDetailScreen: React.FC = () => {
                   {readingStats.label}
                 </span>
                 <span className="text-slate-300">
-                  {selectedEpisode.duration} audio • {selectedEpisode.date}
+                  {selectedEpisode.duration} lecture • {selectedEpisode.date}
                 </span>
               </div>
               <h1 className="text-2xl sm:text-4xl font-extrabold font-headline tracking-tight leading-tight">
@@ -562,36 +620,86 @@ export const EpisodeDetailScreen: React.FC = () => {
                 <p className="text-sm text-slate-200 max-w-3xl">{selectedEpisode.subtitle}</p>
               )}
             </div>
+
+            {/* Netflix-style Watch Progress Bar along Hero Bottom Edge */}
+            <ThumbnailProgressOverlay
+              episode={selectedEpisode}
+              watchedSeconds={watchProgress[selectedEpisode.id]}
+              showStatusTag={false}
+              barHeightClass="h-1.5"
+            />
           </div>
 
           {/* Action Bar */}
           <div className="p-5 sm:px-6 bg-surface-container-low border-t border-outline-variant/25 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => openPlayer('transcript', selectedEpisode.id)}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary text-sm font-bold shadow-lg shadow-primary/20 flex items-center gap-2 hover:opacity-95"
-              >
-                <span className="material-symbols-outlined text-lg">play_circle</span>
-                Start Episode
-              </button>
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => openPlayer('video', selectedEpisode.id)}
-                title="Watch Lecture Stream"
-                aria-label="Open Video Player"
-                className="p-2.5 rounded-xl bg-surface-container-high border border-outline-variant/35 text-on-surface hover:text-primary transition-colors"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary text-sm font-bold shadow-lg shadow-primary/20 flex items-center gap-2 hover:opacity-95 active:scale-[0.98] transition-all"
               >
-                <span className="material-symbols-outlined text-xl">video_library</span>
+                <span className="material-symbols-outlined material-symbols-filled text-xl">
+                  play_arrow
+                </span>
+                <span>{hasResumePoint ? 'Resume Episode' : 'Start Episode'}</span>
+                {hasResumePoint && (
+                  <span className="ml-1 px-2 py-0.5 rounded-md bg-black/20 text-[11px] font-mono">
+                    {formatTimestamp(remainingMediaSeconds)} left
+                  </span>
+                )}
               </button>
+
+              {hasResumePoint && (
+                <button
+                  type="button"
+                  onClick={() => openPlayer('video', selectedEpisode.id, 0)}
+                  title="Restart episode from 00:00"
+                  aria-label="Restart episode from beginning"
+                  className="px-3 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant/35 text-xs font-bold text-on-surface hover:text-primary transition-colors flex items-center gap-1.5"
+                >
+                  <span className="material-symbols-outlined text-base">replay</span>
+                  <span className="hidden sm:inline">Restart</span>
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={() => openPlayer('audio', selectedEpisode.id)}
                 title="Listen to Lossless Audio"
                 aria-label="Open Audio Player"
-                className="p-2.5 rounded-xl bg-surface-container-high border border-outline-variant/35 text-on-surface hover:text-tertiary transition-colors"
+                className="px-3.5 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant/35 text-xs font-bold text-on-surface hover:text-tertiary transition-colors flex items-center gap-1.5"
               >
-                <span className="material-symbols-outlined text-xl">audio_file</span>
+                <span className="material-symbols-outlined text-lg text-tertiary">headphones</span>
+                <span>Audio</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => openPlayer('transcript', selectedEpisode.id)}
+                title="Open Interactive Transcript Reader"
+                aria-label="Open Transcript Reader"
+                className="px-3.5 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant/35 text-xs font-bold text-on-surface hover:text-primary transition-colors flex items-center gap-1.5"
+              >
+                <span className="material-symbols-outlined text-lg text-primary">article</span>
+                <span>Transcript</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const room = watchPartyRoomId || generateWatchPartyCode();
+                  setWatchPartyRoomId(room);
+                  openPlayer('video', selectedEpisode.id, undefined, undefined, undefined, {
+                    watchPartyRoomId: room,
+                    companionTab: 'party',
+                  });
+                }}
+                title="Start a Shared Viewing Session with Live Chat"
+                aria-label="Start Watch Together session"
+                className="px-3.5 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant/35 text-xs font-bold text-on-surface hover:border-primary/50 hover:text-primary transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-lg text-primary">groups</span>
+                <span>{watchPartyRoomId ? `Join ${watchPartyRoomId}` : 'Watch Together'}</span>
               </button>
             </div>
 
@@ -612,22 +720,64 @@ export const EpisodeDetailScreen: React.FC = () => {
               </button>
               <button
                 type="button"
-                disabled={!isOfflineStorageAvailable || isUpdatingCache}
+                role="switch"
+                aria-checked={isCachedOffline}
+                aria-label="Available Offline"
+                disabled={!isOfflineStorageAvailable || isDownloadingOffline}
                 onClick={handleToggleOfflineCache}
-                className={`px-4 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-50 ${
+                title={
                   isCachedOffline
-                    ? 'bg-tertiary/15 border-tertiary/40 text-tertiary'
-                    : 'bg-surface-container-high border-outline-variant/35 text-on-surface hover:bg-surface-container-highest'
+                    ? 'Remove local video & manuscript cache'
+                    : 'Download video & manuscript locally for offline viewing'
+                }
+                className={`relative overflow-hidden px-3.5 py-2 rounded-xl border text-xs font-bold flex items-center gap-2.5 transition-colors disabled:opacity-70 cursor-pointer whitespace-nowrap ${
+                  isCachedOffline
+                    ? 'bg-tertiary/15 border-tertiary/45 text-tertiary'
+                    : isDownloadingOffline
+                      ? 'bg-primary/10 border-primary/40 text-primary'
+                      : 'bg-surface-container-high border-outline-variant/35 text-on-surface hover:bg-surface-container-highest'
                 }`}
               >
                 <span className="material-symbols-outlined text-base">
-                  {isCachedOffline ? 'offline_pin' : 'cloud_download'}
+                  {isDownloadingOffline
+                    ? 'downloading'
+                    : isCachedOffline
+                      ? 'offline_pin'
+                      : 'download_for_offline'}
                 </span>
-                {isUpdatingCache
-                  ? 'Syncing...'
-                  : isCachedOffline
-                    ? 'Cached Offline'
-                    : 'Cache Offline'}
+                <span>
+                  {isDownloadingOffline
+                    ? `Downloading ${downloadPercent ?? 0}%`
+                    : 'Available Offline'}
+                </span>
+                {isCachedOffline && currentCachedRecord && !isDownloadingOffline && (
+                  <span className="text-[11px] font-mono opacity-80 tabular-nums">
+                    · {formatCacheBytes(currentCachedRecord.sizeBytes)}
+                  </span>
+                )}
+                <span
+                  aria-hidden="true"
+                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
+                    isCachedOffline
+                      ? 'bg-tertiary'
+                      : isDownloadingOffline
+                        ? 'bg-primary/60'
+                        : 'bg-outline-variant/60'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-3 w-3 rounded-full bg-white shadow transition-transform ${
+                      isCachedOffline ? 'translate-x-3.5' : 'translate-x-0.5'
+                    }`}
+                  />
+                </span>
+                {isDownloadingOffline && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 h-0.5 bg-primary transition-[width] duration-150"
+                    style={{ width: `${downloadPercent ?? 10}%` }}
+                  />
+                )}
               </button>
               <button
                 type="button"
@@ -650,13 +800,29 @@ export const EpisodeDetailScreen: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() =>
-                  showToast(`Prepared ${selectedEpisode.episodeCode} study guide PDF.`, 'success')
-                }
+                onClick={() => {
+                  const bib = downloadEpisodeBibtex(selectedEpisode);
+                  navigator.clipboard?.writeText(bib).catch(() => {});
+                  showToast(
+                    `Downloaded ${selectedEpisode.episodeCode} BibTeX (.bib) & copied citation.`,
+                    'success'
+                  );
+                }}
+                className="px-4 py-2 rounded-xl bg-surface-container-high border border-outline-variant/35 text-xs font-bold flex items-center gap-1.5 hover:bg-surface-container-highest"
+              >
+                <span className="material-symbols-outlined text-base">format_quote</span>
+                Cite (.bib)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  downloadEpisodeMonograph(selectedEpisode);
+                  showToast(`Downloaded printable monograph for ${selectedEpisode.episodeCode}.`, 'success');
+                }}
                 className="px-4 py-2 rounded-xl bg-surface-container-high border border-outline-variant/35 text-xs font-bold flex items-center gap-1.5 hover:bg-surface-container-highest"
               >
                 <span className="material-symbols-outlined text-base">download</span>
-                Download PDF
+                Download Monograph
               </button>
             </div>
           </div>
@@ -665,11 +831,46 @@ export const EpisodeDetailScreen: React.FC = () => {
         {/* Two-Column Manuscript & Scholar Dossier */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div ref={articleRef} className="lg:col-span-8 space-y-6">
+            {watchPartyRoomId && (
+              <div className="px-4 py-3 rounded-xl bg-primary/12 border border-primary/35 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-2.5 text-on-surface">
+                  <span className="material-symbols-outlined text-lg text-primary shrink-0">
+                    groups
+                  </span>
+                  <span>
+                    Shared Watch Party <strong className="font-mono">{watchPartyRoomId}</strong> is
+                    ready for synchronized playback &amp; live chat.
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openPlayer('video', selectedEpisode.id, undefined, undefined, undefined, {
+                        watchPartyRoomId,
+                        companionTab: 'party',
+                      })
+                    }
+                    className="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold hover:opacity-95 transition-opacity whitespace-nowrap"
+                  >
+                    Join Session
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setWatchPartyRoomId(null)}
+                    aria-label="Dismiss watch party invite"
+                    className="p-1 rounded-lg text-on-surface-variant hover:text-on-surface"
+                  >
+                    <span className="material-symbols-outlined text-base">close</span>
+                  </button>
+                </div>
+              </div>
+            )}
             {!isOnline && isCachedOffline && (
               <div className="px-4 py-3 rounded-xl bg-tertiary/15 border border-tertiary/35 flex items-center gap-3 text-xs text-tertiary">
                 <span className="material-symbols-outlined text-lg shrink-0">offline_pin</span>
                 <span>
-                  Reading offline copy loaded directly from local IndexedDB storage (
+                  Playing &amp; reading offline video bundle loaded from local IndexedDB storage (
                   {formatCacheBytes(currentCachedRecord.sizeBytes)}).
                 </span>
               </div>
@@ -822,49 +1023,96 @@ export const EpisodeDetailScreen: React.FC = () => {
               </button>
             </div>
 
-            {/* Offline Reading Cache (IndexedDB) */}
+            {/* Offline Video & Manuscript Cache (IndexedDB) */}
             <div className="p-6 rounded-2xl bg-surface-container border border-outline-variant/30 space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-lg text-tertiary">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="material-symbols-outlined text-lg text-tertiary shrink-0">
                     offline_pin
                   </span>
-                  <h3 className="font-headline font-bold text-sm">Offline Reading Cache</h3>
+                  <h3 className="font-headline font-bold text-sm truncate">Available Offline</h3>
                 </div>
-                <span className="text-[11px] font-mono text-on-surface-variant">
-                  {cachedList.length} saved
-                </span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={isCachedOffline}
+                  aria-label="Toggle Available Offline in sidebar"
+                  disabled={!isOfflineStorageAvailable || isDownloadingOffline}
+                  onClick={handleToggleOfflineCache}
+                  className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer disabled:opacity-60 ${
+                    isCachedOffline ? 'bg-tertiary' : 'bg-outline-variant/60'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${
+                      isCachedOffline ? 'translate-x-4.5' : 'translate-x-0.5'
+                    }`}
+                  />
+                </button>
               </div>
 
-              <p className="text-xs text-on-surface-variant leading-relaxed">
-                {isCachedOffline && currentCachedRecord
-                  ? `Stored locally in IndexedDB (${formatCacheBytes(
-                      currentCachedRecord.sizeBytes
-                    )}) on ${new Date(currentCachedRecord.cachedAt).toLocaleDateString()}. Available without a network connection.`
-                  : 'Save a local copy of this manuscript in your browser IndexedDB so you can read it anytime offline.'}
-              </p>
+              {isDownloadingOffline ? (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs text-primary font-semibold tabular-nums">
+                    <span>Caching video stream &amp; captions...</span>
+                    <span>{downloadPercent ?? 0}%</span>
+                  </div>
+                  <div className="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                    <div
+                      className="h-full bg-primary transition-[width] duration-150"
+                      style={{ width: `${downloadPercent ?? 10}%` }}
+                    />
+                  </div>
+                </div>
+              ) : (
+                <p className="text-xs text-on-surface-variant leading-relaxed">
+                  {isCachedOffline && currentCachedRecord
+                    ? `${currentCachedRecord.videoQuality ?? '1080p HD'} video bundle & manuscript stored locally (${formatCacheBytes(
+                        currentCachedRecord.sizeBytes
+                      )}) on ${new Date(currentCachedRecord.cachedAt).toLocaleDateString()}. Ready for offline viewing.`
+                    : 'Toggle Available Offline to download this lecture video stream, captions, and manuscript locally to IndexedDB.'}
+                </p>
+              )}
 
-              <button
-                type="button"
-                disabled={!isOfflineStorageAvailable || isUpdatingCache}
-                onClick={handleToggleOfflineCache}
-                className={`w-full py-2.5 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50 ${
-                  isCachedOffline
-                    ? 'bg-surface-container-high border border-outline-variant/35 text-on-surface hover:bg-surface-container-highest'
-                    : 'bg-tertiary/15 border border-tertiary/35 text-tertiary hover:bg-tertiary/25'
-                }`}
-              >
-                <span className="material-symbols-outlined text-base">
-                  {isCachedOffline ? 'delete_outline' : 'cloud_download'}
-                </span>
-                {isCachedOffline ? 'Remove Offline Copy' : 'Cache Article for Offline Reading'}
-              </button>
+              <div className="flex items-center gap-2">
+                {isCachedOffline && (
+                  <button
+                    type="button"
+                    onClick={() => openPlayer('video', selectedEpisode.id)}
+                    className="flex-1 py-2.5 rounded-xl bg-tertiary/15 border border-tertiary/35 text-tertiary text-xs font-bold hover:bg-tertiary/25 transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <span className="material-symbols-outlined text-base">play_circle</span>
+                    <span>Watch Offline</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={!isOfflineStorageAvailable || isDownloadingOffline}
+                  onClick={handleToggleOfflineCache}
+                  className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50 ${
+                    isCachedOffline
+                      ? 'bg-surface-container-high border border-outline-variant/35 text-on-surface hover:bg-surface-container-highest'
+                      : 'bg-tertiary/15 border border-tertiary/35 text-tertiary hover:bg-tertiary/25'
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-base">
+                    {isCachedOffline ? 'delete_outline' : 'cloud_download'}
+                  </span>
+                  {isDownloadingOffline
+                    ? 'Downloading...'
+                    : isCachedOffline
+                      ? 'Remove Copy'
+                      : 'Download Video'}
+                </button>
+              </div>
 
               {cachedList.length > 0 && (
                 <div className="pt-3 border-t border-outline-variant/20 space-y-2">
                   <div className="flex items-center justify-between text-[11px] text-outline">
-                    <span className="font-semibold uppercase tracking-wider">Cached Articles</span>
-                    <span className="font-mono">{formatCacheBytes(totalCachedBytes)}</span>
+                    <span className="font-semibold uppercase tracking-wider">Offline Downloads</span>
+                    <span className="font-mono tabular-nums">
+                      {cachedList.length} · {formatCacheBytes(totalCachedBytes)}
+                    </span>
                   </div>
                   <ul className="space-y-1.5 max-h-44 overflow-y-auto custom-scrollbar pr-1">
                     {cachedList.map((item) => {
@@ -890,6 +1138,9 @@ export const EpisodeDetailScreen: React.FC = () => {
                           >
                             {item.episode.title}
                           </button>
+                          <span className="text-[10px] font-mono text-on-surface-variant shrink-0 tabular-nums">
+                            {formatCacheBytes(item.sizeBytes)}
+                          </span>
                           <button
                             type="button"
                             onClick={() => removeOfflineEpisode(item.id)}
@@ -908,10 +1159,15 @@ export const EpisodeDetailScreen: React.FC = () => {
           </aside>
         </section>
 
-        {/* Expand Your Horizons */}
+        {/* More Like This */}
         <section className="space-y-4 pb-8">
-          <div className="flex items-center justify-between">
-            <h2 className="font-headline font-extrabold text-xl">Expand Your Horizons</h2>
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h2 className="font-headline font-extrabold text-xl">More Like This</h2>
+              <p className="text-xs text-on-surface-variant">
+                Related monographs in {selectedEpisode.discipline} &amp; {selectedEpisode.category}
+              </p>
+            </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -934,9 +1190,9 @@ export const EpisodeDetailScreen: React.FC = () => {
 
           <div
             ref={horizonsRef}
-            className="flex gap-5 overflow-x-auto no-scrollbar pb-2"
+            className="flex gap-5 overflow-x-auto scroll-smooth no-scrollbar pb-2"
           >
-            {relatedEpisodes.map((ep) => {
+            {relatedSuggestions.map(({ episode: ep, matchReason }) => {
               const epReading = calculateArticleReadingStats(ep);
               return (
                 <div
@@ -944,23 +1200,46 @@ export const EpisodeDetailScreen: React.FC = () => {
                   onClick={() =>
                     navigate('episode-detail', { transition: 'push', episodeId: ep.id })
                   }
-                  className="min-w-[270px] max-w-[320px] flex-1 cursor-pointer rounded-xl bg-surface-container border border-outline-variant/25 overflow-hidden hover:border-primary/50 transition-all group"
+                  className="min-w-[270px] max-w-[320px] flex-1 cursor-pointer rounded-xl bg-surface-container border border-outline-variant/25 overflow-hidden hover:border-primary/50 transition-all group flex flex-col justify-between"
                 >
-                  <div className="aspect-[16/10] overflow-hidden">
-                    <SmartImage
-                      src={ep.image}
-                      alt={ep.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
+                  <div>
+                    <div className="aspect-[16/10] overflow-hidden relative">
+                      <SmartImage
+                        src={ep.image}
+                        alt={ep.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      {(() => {
+                        const relBadge = getEpisodeStatusBadge(ep);
+                        return relBadge ? (
+                          <div className="absolute top-2.5 left-2.5 z-10">
+                            <ThumbnailStatusBadge
+                              status={relBadge.status}
+                              releaseWindow={relBadge.releaseWindow}
+                              compact
+                            />
+                          </div>
+                        ) : null;
+                      })()}
+                      <ThumbnailProgressOverlay
+                        episode={ep}
+                        watchedSeconds={watchProgress[ep.id]}
+                        statusPosition="bottom-left"
+                      />
+                    </div>
+                    <div className="p-4 space-y-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-primary block truncate">
+                        {matchReason}
+                      </span>
+                      <h3 className="font-headline font-bold text-sm text-on-surface group-hover:text-primary transition-colors line-clamp-2">
+                        {ep.title}
+                      </h3>
+                      <p className="text-xs text-on-surface-variant truncate">{ep.authors}</p>
+                    </div>
                   </div>
-                  <div className="p-4 space-y-1.5">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-primary">
-                      {ep.discipline} • {epReading.label}
-                    </span>
-                    <h3 className="font-headline font-bold text-sm text-on-surface group-hover:text-primary transition-colors">
-                      {ep.title}
-                    </h3>
-                    <p className="text-xs text-on-surface-variant">{ep.authors}</p>
+                  <div className="px-4 pb-3 pt-2 border-t border-outline-variant/20 flex items-center justify-between text-[11px] text-on-surface-variant tabular-nums">
+                    <span>{epReading.label} · {ep.difficulty}</span>
+                    <span>{ep.rating.toFixed(1)} ★</span>
                   </div>
                 </div>
               );

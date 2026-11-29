@@ -5,10 +5,12 @@ import {
   HOME_FOR_YOU_CARDS,
   IMAGES,
 } from '../../data/mockArchiveData';
+import { getEpisodeWatchStats } from '../../utils/watchProgress';
 import { SmartImage } from '../SmartImage';
+import { ThumbnailProgressOverlay } from '../ThumbnailProgressOverlay';
 
 export const HomeScreen: React.FC = () => {
-  const { navigate, user, unreadCount } = useApp();
+  const { navigate, user, unreadCount, episodes, watchProgress } = useApp();
   const [searchValue, setSearchValue] = useState('');
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -40,6 +42,22 @@ export const HomeScreen: React.FC = () => {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => navigate('analytics', { transition: 'push' })}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary/15 border border-primary/25 text-xs font-bold text-primary hover:bg-primary/25 transition-colors"
+            >
+              <span className="material-symbols-outlined text-sm">terminal</span>
+              <span>Scholar OS</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('library', { transition: 'push' })}
+              className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-high text-xs font-semibold text-on-surface-variant hover:text-on-surface"
+            >
+              <span className="material-symbols-outlined text-sm text-tertiary">bookmarks</span>
+              Library
+            </button>
             <button
               type="button"
               onClick={() => navigate('archive', { transition: 'none' })}
@@ -108,6 +126,12 @@ export const HomeScreen: React.FC = () => {
                 Superposition, Bell states, and fault-tolerant cryogenic arrays explained concisely.
               </p>
             </div>
+            <ThumbnailProgressOverlay
+              episode={episodes.find((ep) => ep.id === 'ep-quantum-revolution')}
+              watchedSeconds={watchProgress['ep-quantum-revolution']}
+              showStatusTag={false}
+              barHeightClass="h-1.5"
+            />
           </div>
         </section>
 
@@ -126,44 +150,63 @@ export const HomeScreen: React.FC = () => {
             </button>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {HOME_CONTINUE_CARDS.map((card) => (
-              <div
-                key={card.title}
-                onClick={() =>
-                  navigate('episode-detail', { transition: 'push', episodeId: card.id })
-                }
-                className="cursor-pointer p-4 rounded-2xl bg-surface-container border border-outline-variant/25 hover:border-primary/45 transition-all space-y-3"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0">
-                    <SmartImage src={card.image} alt={card.title} className="w-full h-full object-cover" />
+            {HOME_CONTINUE_CARDS.map((card) => {
+              const matchedEp = episodes.find((ep) => ep.id === card.id);
+              const syncedStats = getEpisodeWatchStats(matchedEp, watchProgress[card.id]);
+              const displayProgress = syncedStats.hasProgress ? syncedStats.percent : card.progress;
+              return (
+                <div
+                  key={card.title}
+                  onClick={() =>
+                    navigate('episode-detail', { transition: 'push', episodeId: card.id })
+                  }
+                  className="cursor-pointer p-4 rounded-2xl bg-surface-container border border-outline-variant/25 hover:border-primary/45 transition-all space-y-3"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0 relative">
+                      <SmartImage src={card.image} alt={card.title} className="w-full h-full object-cover" />
+                      <ThumbnailProgressOverlay
+                        episode={matchedEp}
+                        watchedSeconds={watchProgress[card.id]}
+                        showStatusTag={false}
+                        barHeightClass="h-1"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-tertiary font-bangla">
+                        {card.badge}
+                      </span>
+                      <h3 className="font-headline font-bold text-sm text-on-surface truncate font-bangla">
+                        {card.title}
+                      </h3>
+                      <p className="text-[11px] text-on-surface-variant truncate font-bangla">
+                        {card.subtitle}
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-tertiary font-bangla">
-                      {card.badge}
-                    </span>
-                    <h3 className="font-headline font-bold text-sm text-on-surface truncate font-bangla">
-                      {card.title}
-                    </h3>
-                    <p className="text-[11px] text-on-surface-variant truncate font-bangla">
-                      {card.subtitle}
-                    </p>
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-semibold tabular-nums">
+                      <span className="text-on-surface-variant">
+                        {syncedStats.isCompleted ? 'Completed' : 'Progress'}
+                      </span>
+                      <span className={syncedStats.isCompleted ? 'text-emerald-500' : 'text-primary'}>
+                        {displayProgress}%
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                      <div
+                        className={`h-full rounded-full ${
+                          syncedStats.isCompleted
+                            ? 'bg-emerald-500'
+                            : 'bg-gradient-to-r from-primary to-tertiary'
+                        }`}
+                        style={{ width: `${displayProgress}%` }}
+                      />
+                    </div>
                   </div>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px] font-semibold">
-                    <span className="text-on-surface-variant">Progress</span>
-                    <span className="text-primary">{card.progress}%</span>
-                  </div>
-                  <div className="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-primary to-tertiary"
-                      style={{ width: `${card.progress}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 

@@ -111,6 +111,23 @@ export const ProfileScreen: React.FC = () => {
         <section className="rounded-2xl bg-surface-container border border-outline-variant/30 divide-y divide-outline-variant/20 overflow-hidden">
           <button
             type="button"
+            onClick={() => navigate('analytics', { transition: 'push' })}
+            className="w-full px-5 py-4 flex items-center justify-between hover:bg-surface-container-high transition-colors text-left"
+          >
+            <div className="flex items-center gap-3.5">
+              <span className="material-symbols-outlined text-primary">terminal</span>
+              <div>
+                <span className="text-sm font-bold text-on-surface block">Scholar OS Workspace</span>
+                <span className="text-[11px] text-on-surface-variant">
+                  Analytics, Studio, Research Vault, Revenue &amp; Wallet
+                </span>
+              </div>
+            </div>
+            <span className="material-symbols-outlined text-primary">chevron_right</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => navigate('settings', { transition: 'push' })}
             className="w-full px-5 py-4 flex items-center justify-between hover:bg-surface-container-high transition-colors text-left"
           >
@@ -135,12 +152,17 @@ export const ProfileScreen: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => navigate('explore', { transition: 'push' })}
+            onClick={() => navigate('library', { transition: 'push' })}
             className="w-full px-5 py-4 flex items-center justify-between hover:bg-surface-container-high transition-colors text-left"
           >
             <div className="flex items-center gap-3.5">
               <span className="material-symbols-outlined text-tertiary">bookmarks</span>
-              <span className="text-sm font-semibold">My Saved Content</span>
+              <div>
+                <span className="text-sm font-semibold block">My Saved Library &amp; Notes</span>
+                <span className="text-[11px] text-on-surface-variant">
+                  Saved studies, offline cache &amp; timestamped bookmarks
+                </span>
+              </div>
             </div>
             <span className="text-xs font-bold text-primary">{savedEpisodeIds.length}</span>
           </button>

@@ -12,7 +12,14 @@ export type ScreenId =
   | 'explore'
   | 'scholars'
   | 'community'
-  | 'notifications';
+  | 'notifications'
+  | 'repository'
+  | 'creator-studio'
+  | 'revenue'
+  | 'analytics'
+  | 'wallet'
+  | 'permissions'
+  | 'library';
 
 export type TransitionType = 'push' | 'push_back' | 'slide_up' | 'none';
 
@@ -38,6 +45,9 @@ export interface Episode {
   isFeatured?: boolean;
   isFreeSample?: boolean;
   isLatest?: boolean;
+  isExclusive?: boolean;
+  isComingSoon?: boolean;
+  releaseWindow?: string;
   summary: string;
   keyTakeaways: string[];
   sections: {
@@ -136,4 +146,13 @@ export interface ToastMessage {
   id: string;
   message: string;
   tone?: 'info' | 'success' | 'warning';
+}
+
+export interface VideoBookmark {
+  id: string;
+  episodeId: string;
+  timestampSeconds: number;
+  chapterTitle: string;
+  note: string;
+  createdAt: string;
 }
