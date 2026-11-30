@@ -8,7 +8,7 @@ export interface KeyboardShortcutItem {
   description: string;
   screen: ScreenId;
   icon: string;
-  group: 'archive' | 'scholar-os';
+  group: 'archive' | 'scholar-os' | 'admin';
 }
 
 export const KEYBOARD_NAVIGATION_SHORTCUTS: KeyboardShortcutItem[] = [
@@ -133,12 +133,28 @@ export const KEYBOARD_NAVIGATION_SHORTCUTS: KeyboardShortcutItem[] = [
     group: 'scholar-os',
   },
   {
+    key: 'i',
+    label: 'I',
+    description: 'Admin Overview',
+    screen: 'admin-panel',
+    icon: 'dashboard',
+    group: 'admin',
+  },
+  {
+    key: 'o',
+    label: 'O',
+    description: 'Operational Task Delegation',
+    screen: 'tasks',
+    icon: 'assignment_ind',
+    group: 'admin',
+  },
+  {
     key: 'x',
     label: 'X',
-    description: 'Permissions & Access',
+    description: 'RBAC & Access Control',
     screen: 'permissions',
     icon: 'admin_panel_settings',
-    group: 'scholar-os',
+    group: 'admin',
   },
 ];
 
@@ -163,7 +179,14 @@ export interface UseKeyboardNavigationOptions {
 
 export function useKeyboardNavigation(options: UseKeyboardNavigationOptions = {}): void {
   const { enabled = true, isHelpOpen = false, onToggleHelp, onCloseHelp } = options;
-  const { currentScreen, navigate, playerState, closePlayer } = useApp();
+  const {
+    currentScreen,
+    navigate,
+    playerState,
+    closePlayer,
+    globalSearchOpen,
+    closeGlobalSearch,
+  } = useApp();
 
   useEffect(() => {
     if (!enabled) return;
@@ -173,6 +196,11 @@ export function useKeyboardNavigation(options: UseKeyboardNavigationOptions = {}
 
       // Handle Escape regardless of editable focus to close overlays cleanly
       if (event.key === 'Escape') {
+        if (globalSearchOpen) {
+          event.preventDefault();
+          closeGlobalSearch();
+          return;
+        }
         if (isHelpOpen && onCloseHelp) {
           event.preventDefault();
           onCloseHelp();
@@ -184,6 +212,9 @@ export function useKeyboardNavigation(options: UseKeyboardNavigationOptions = {}
         }
         return;
       }
+
+      // Never trigger navigation while Global Search Overlay is open
+      if (globalSearchOpen) return;
 
       // Never hijack browser/OS modifier shortcuts (Ctrl/Cmd/Alt)
       if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -201,8 +232,10 @@ export function useKeyboardNavigation(options: UseKeyboardNavigationOptions = {}
       // Ignore Shift+letter combos other than '?'
       if (event.shiftKey) return;
 
-      // Never let global screen shortcuts hijack keys while the video player is active
-      if (playerState.open && playerState.mode === 'video') return;
+      // Never let global screen shortcuts hijack keys while the media player (video/audio) is active
+      if (playerState.open && (playerState.mode === 'video' || playerState.mode === 'audio')) {
+        return;
+      }
 
       const normalizedKey = event.key.toLowerCase();
       const targetScreen = SHORTCUT_SCREEN_MAP[normalizedKey];
@@ -236,5 +269,7 @@ export function useKeyboardNavigation(options: UseKeyboardNavigationOptions = {}
     playerState.open,
     playerState.mode,
     closePlayer,
+    globalSearchOpen,
+    closeGlobalSearch,
   ]);
 }

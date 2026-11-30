@@ -104,6 +104,10 @@ export const EpisodePlayerModal: React.FC = () => {
     activeQueue.length > 1 && queueIndex >= 0
       ? activeQueue[(queueIndex + 1) % activeQueue.length]
       : episodes[(episodeIndex + 1) % episodes.length];
+  const prevEpisode =
+    activeQueue.length > 1 && queueIndex >= 0
+      ? activeQueue[(queueIndex - 1 + activeQueue.length) % activeQueue.length]
+      : episodes[(episodeIndex - 1 + episodes.length) % episodes.length];
 
   const [isPlaying, setIsPlaying] = useState(true);
   const [elapsed, setElapsed] = useState(0);
@@ -851,16 +855,66 @@ export const EpisodePlayerModal: React.FC = () => {
     closePlayer,
   ]);
 
-  // Netflix-grade keyboard controls when Watch Theater is open
+  const seekToAbsolute = useCallback(
+    (targetSeconds: number, pulseIcon: string, pulseLabel: string) => {
+      const clamped = Math.max(0, Math.min(duration, Math.round(targetSeconds)));
+      setElapsed(clamped);
+      updateWatchProgress(episode.id, clamped);
+      emitPlaybackSync(
+        isPlaying,
+        clamped,
+        playbackSpeed,
+        `jumped to ${formatTimestamp(clamped)}`
+      );
+      triggerPulse(pulseIcon, pulseLabel);
+      resetHudIdleTimer();
+    },
+    [
+      duration,
+      episode.id,
+      updateWatchProgress,
+      emitPlaybackSync,
+      isPlaying,
+      playbackSpeed,
+      triggerPulse,
+      resetHudIdleTimer,
+    ]
+  );
+
+  const stepPlaybackSpeed = useCallback(
+    (direction: -1 | 1) => {
+      const currentIdx = SPEED_OPTIONS.indexOf(playbackSpeed);
+      const safeIdx = currentIdx === -1 ? 1 : currentIdx;
+      const nextIdx = Math.max(0, Math.min(SPEED_OPTIONS.length - 1, safeIdx + direction));
+      const nextSpeed = SPEED_OPTIONS[nextIdx];
+      setPlaybackSpeed(nextSpeed);
+      emitPlaybackSync(
+        isPlaying,
+        latestElapsedRef.current,
+        nextSpeed,
+        `set playback speed to ${nextSpeed}x`
+      );
+      triggerPulse('speed', `${nextSpeed}x`);
+      resetHudIdleTimer();
+    },
+    [playbackSpeed, isPlaying, emitPlaybackSync, triggerPulse, resetHudIdleTimer]
+  );
+
+  // Professional streaming-grade global keyboard controls (Video & Audio modes)
   useEffect(() => {
-    if (!playerState.open || playerState.mode !== 'video') return;
+    if (!playerState.open || (playerState.mode !== 'video' && playerState.mode !== 'audio')) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
-      ) {
+      const isEditable =
+        Boolean(target) &&
+        (target!.tagName === 'INPUT' ||
+          target!.tagName === 'TEXTAREA' ||
+          target!.tagName === 'SELECT' ||
+          target!.isContentEditable ||
+          Boolean(target!.closest('[contenteditable="true"], [role="textbox"]')));
+
+      if (isEditable) {
         if (event.key === 'Escape' && activePopover) {
           event.preventDefault();
           event.stopPropagation();
@@ -871,7 +925,14 @@ export const EpisodePlayerModal: React.FC = () => {
 
       if (event.ctrlKey || event.metaKey || event.altKey) return;
 
+      // Let '?' propagate to KeyboardShortcutsOverlay so help can open over the player
+      if (event.key === '?') return;
+
       if (event.key === 'Escape') {
+        // If KeyboardShortcutsOverlay is open above the player, let it handle Escape first
+        if (document.querySelector('[data-shortcuts-modal="true"]')) {
+          return;
+        }
         if (activePopover) {
           event.preventDefault();
           event.stopPropagation();
@@ -899,6 +960,81 @@ export const EpisodePlayerModal: React.FC = () => {
 
       const lower = event.key.toLowerCase();
 
+      // Playback speed stepping: '<' (Shift+,) and '>' (Shift+.)
+      if (event.key === '<' || (event.shiftKey && event.code === 'Comma')) {
+        event.preventDefault();
+        event.stopPropagation();
+        stepPlaybackSpeed(-1);
+        return;
+      }
+      if (event.key === '>' || (event.shiftKey && event.code === 'Period')) {
+        event.preventDefault();
+        event.stopPropagation();
+        stepPlaybackSpeed(1);
+        return;
+      }
+
+      // Episode navigation: Shift+N (next) / Shift+P (previous)
+      if (event.shiftKey && lower === 'n') {
+        event.preventDefault();
+        event.stopPropagation();
+        if (nextEpisode && nextEpisode.id !== episode.id) {
+          updateWatchProgress(episode.id, latestElapsedRef.current);
+          openPlayer(
+            playerState.mode,
+            nextEpisode.id,
+            watchProgress[nextEpisode.id],
+            playerState.playlistIds,
+            playerState.playlistLabel
+          );
+          showToast(`Up Next: ${nextEpisode.title}`, 'info');
+        }
+        return;
+      }
+      if (event.shiftKey && lower === 'p') {
+        event.preventDefault();
+        event.stopPropagation();
+        if (prevEpisode && prevEpisode.id !== episode.id) {
+          updateWatchProgress(episode.id, latestElapsedRef.current);
+          openPlayer(
+            playerState.mode,
+            prevEpisode.id,
+            watchProgress[prevEpisode.id],
+            playerState.playlistIds,
+            playerState.playlistLabel
+          );
+          showToast(`Previous: ${prevEpisode.title}`, 'info');
+        }
+        return;
+      }
+
+      // Ignore other Shift combos
+      if (event.shiftKey) return;
+
+      // Number keys 0-9 jump to 0%-90% of episode duration
+      if (/^[0-9]$/.test(event.key)) {
+        event.preventDefault();
+        event.stopPropagation();
+        const pct = Number(event.key) * 10;
+        const targetSec = Math.round((duration * pct) / 100);
+        seekToAbsolute(targetSec, 'fast_forward', `${pct}% • ${formatTimestamp(targetSec)}`);
+        return;
+      }
+
+      if (event.key === 'Home') {
+        event.preventDefault();
+        event.stopPropagation();
+        seekToAbsolute(0, 'skip_previous', '0:00');
+        return;
+      }
+      if (event.key === 'End') {
+        event.preventDefault();
+        event.stopPropagation();
+        const endSec = Math.max(0, duration - 1);
+        seekToAbsolute(endSec, 'skip_next', formatTimestamp(endSec));
+        return;
+      }
+
       if (event.code === 'Space' || lower === 'k') {
         event.preventDefault();
         event.stopPropagation();
@@ -906,20 +1042,39 @@ export const EpisodePlayerModal: React.FC = () => {
       } else if (lower === 'f') {
         event.preventDefault();
         event.stopPropagation();
-        toggleNativeFullscreen();
-      } else if (lower === 'b') {
+        if (playerState.mode === 'audio') {
+          updateWatchProgress(episode.id, latestElapsedRef.current);
+          openPlayer(
+            'video',
+            episode.id,
+            latestElapsedRef.current,
+            playerState.playlistIds,
+            playerState.playlistLabel
+          );
+        } else {
+          toggleNativeFullscreen();
+        }
+      } else if (lower === 'b' && playerState.mode === 'video') {
         event.preventDefault();
         event.stopPropagation();
         openBookmarkComposer();
-      } else if (lower === 't') {
+      } else if (lower === 't' && playerState.mode === 'video') {
         event.preventDefault();
         event.stopPropagation();
         setCompanionOpen((prev) => !prev);
-      } else if (event.key === 'ArrowLeft' || lower === 'j') {
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        event.stopPropagation();
+        seekBy(-5);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        event.stopPropagation();
+        seekBy(5);
+      } else if (lower === 'j') {
         event.preventDefault();
         event.stopPropagation();
         seekBy(-10);
-      } else if (event.key === 'ArrowRight' || lower === 'l') {
+      } else if (lower === 'l') {
         event.preventDefault();
         event.stopPropagation();
         seekBy(10);
@@ -947,7 +1102,7 @@ export const EpisodePlayerModal: React.FC = () => {
         event.preventDefault();
         event.stopPropagation();
         toggleMute();
-      } else if (lower === 'c') {
+      } else if (lower === 'c' && playerState.mode === 'video') {
         event.preventDefault();
         event.stopPropagation();
         cycleSubtitles();
@@ -961,6 +1116,13 @@ export const EpisodePlayerModal: React.FC = () => {
   }, [
     playerState.open,
     playerState.mode,
+    playerState.playlistIds,
+    playerState.playlistLabel,
+    episode.id,
+    duration,
+    nextEpisode,
+    prevEpisode,
+    watchProgress,
     isNativeFullscreen,
     companionOpen,
     activePopover,
@@ -970,10 +1132,15 @@ export const EpisodePlayerModal: React.FC = () => {
     toggleNativeFullscreen,
     openBookmarkComposer,
     seekBy,
+    seekToAbsolute,
+    stepPlaybackSpeed,
     toggleMute,
     cycleSubtitles,
     triggerPulse,
     resetHudIdleTimer,
+    updateWatchProgress,
+    openPlayer,
+    showToast,
   ]);
 
   const computeTimeFromClientX = useCallback(
@@ -1224,6 +1391,16 @@ export const EpisodePlayerModal: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('okkhor:toggle-shortcuts'))}
+                title="Keyboard Shortcuts (?)"
+                aria-label="Show video keyboard shortcuts"
+                className="p-2 rounded-xl bg-black/55 hover:bg-black/80 text-white border border-white/15 flex items-center justify-center transition-colors"
+              >
+                <span className="material-symbols-outlined text-base">keyboard</span>
+              </button>
+
               <button
                 type="button"
                 onClick={openBookmarkComposer}

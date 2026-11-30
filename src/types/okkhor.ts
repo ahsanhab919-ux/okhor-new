@@ -19,6 +19,16 @@ export type ScreenId =
   | 'analytics'
   | 'wallet'
   | 'permissions'
+  | 'tasks'
+  | 'admin-panel'
+  | 'admin-users'
+  | 'admin-scholars'
+  | 'admin-content'
+  | 'admin-bulk-upload'
+  | 'admin-payments'
+  | 'admin-analytics'
+  | 'admin-communications'
+  | 'admin-settings'
   | 'library';
 
 export type TransitionType = 'push' | 'push_back' | 'slide_up' | 'none';

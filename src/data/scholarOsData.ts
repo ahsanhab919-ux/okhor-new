@@ -13,14 +13,30 @@ export interface VaultAsset {
   lastModified: string;
 }
 
+export type AuditLogCategory =
+  | 'Access & RBAC'
+  | 'Governance'
+  | 'Finance & PII'
+  | 'Content'
+  | 'Security';
+
+export type AuditLogSeverity = 'Critical' | 'Elevated' | 'Standard';
+
+export type AuditActionType = 'Create' | 'Update' | 'Delete' | 'Approve' | 'Security';
+
 export interface AuditLogEntry {
   id: string;
   title: string;
   actor: string;
+  actorRole?: string;
   description: string;
   highlight?: string;
   timestamp: string;
+  createdAt?: string;
   tone: 'primary' | 'tertiary' | 'error' | 'neutral';
+  category?: AuditLogCategory;
+  severity?: AuditLogSeverity;
+  actionType?: AuditActionType;
 }
 
 export interface Collaborator {

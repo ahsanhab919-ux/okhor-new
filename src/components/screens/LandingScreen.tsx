@@ -57,13 +57,23 @@ export const LandingScreen: React.FC = () => {
               >
                 Community
               </a>
+              <a
+                href="#scholar-os"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('analytics', { transition: 'push' });
+                }}
+                className="hover:text-on-surface transition-colors whitespace-nowrap shrink-0"
+              >
+                Scholar OS
+              </a>
               <button
                 type="button"
-                onClick={() => navigate('analytics', { transition: 'push' })}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-primary/15 text-primary font-bold text-xs hover:bg-primary/25 transition-colors"
+                onClick={() => navigate('admin-panel', { transition: 'push' })}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-primary/15 text-primary font-bold text-xs hover:bg-primary/25 transition-colors whitespace-nowrap shrink-0"
               >
-                <span className="material-symbols-outlined text-sm">terminal</span>
-                Scholar OS
+                <span className="material-symbols-outlined text-sm">admin_panel_settings</span>
+                Admin Panel
               </button>
             </nav>
           </div>

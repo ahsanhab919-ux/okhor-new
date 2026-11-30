@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { IMAGES } from '../data/mockArchiveData';
 import { ScreenId } from '../types/okkhor';
 import { ScholarAvatar } from './ScholarAvatar';
 
+export type ScholarOsScreen =
+  | 'analytics'
+  | 'creator-studio'
+  | 'repository'
+  | 'revenue'
+  | 'wallet';
+
 interface ScholarOsShellProps {
-  activeScreen:
-    | 'analytics'
-    | 'creator-studio'
-    | 'repository'
-    | 'revenue'
-    | 'wallet'
-    | 'permissions';
+  activeScreen: ScholarOsScreen;
   sidebarTitle?: string;
   sidebarSubtitle?: string;
   sidebarIcon?: string;
@@ -22,7 +22,7 @@ interface ScholarOsShellProps {
 }
 
 const SIDEBAR_ITEMS: {
-  screen: ScholarOsShellProps['activeScreen'];
+  screen: ScholarOsScreen;
   label: string;
   shortLabel: string;
   icon: string;
@@ -32,29 +32,27 @@ const SIDEBAR_ITEMS: {
   { screen: 'repository', label: 'Research Vault', shortLabel: 'Vault', icon: 'database' },
   { screen: 'revenue', label: 'Revenue', shortLabel: 'Revenue', icon: 'payments' },
   { screen: 'wallet', label: 'Wallet & Payouts', shortLabel: 'Wallet', icon: 'account_balance_wallet' },
-  { screen: 'permissions', label: 'Permissions', shortLabel: 'Access', icon: 'admin_panel_settings' },
 ];
 
-const TOP_TABS: { screen: ScholarOsShellProps['activeScreen']; label: string }[] = [
+const TOP_TABS: { screen: ScholarOsScreen; label: string }[] = [
   { screen: 'analytics', label: 'Dashboard' },
   { screen: 'creator-studio', label: 'Studio' },
   { screen: 'repository', label: 'Repository' },
   { screen: 'revenue', label: 'Monetization' },
   { screen: 'wallet', label: 'Wallet' },
-  { screen: 'permissions', label: 'Permissions' },
 ];
 
 export const ScholarOsShell: React.FC<ScholarOsShellProps> = ({
   activeScreen,
-  sidebarTitle = 'Okkhor Scholar',
-  sidebarSubtitle = 'Enterprise Creator',
-  sidebarIcon = 'terminal',
+  sidebarTitle = 'Scholar OS',
+  sidebarSubtitle = 'Creator Workspace',
+  sidebarIcon = 'school',
   topSearchPlaceholder,
   topSearchValue,
   onTopSearchChange,
   children,
 }) => {
-  const { navigate, user, unreadCount, settings, setTheme, showToast } = useApp();
+  const { navigate, user, unreadCount, settings, setTheme } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const goTo = (screen: ScreenId, transition: 'none' | 'push' | 'push_back' | 'slide_up' = 'none') => {
@@ -74,7 +72,7 @@ export const ScholarOsShell: React.FC<ScholarOsShellProps> = ({
         <button
           type="button"
           onClick={() => goTo('archive', 'push_back')}
-          className="flex items-center gap-3 px-2 mb-2 text-left group"
+          className="flex items-center gap-3 px-2 mb-1 text-left group"
           title="Back to Okkhor Master Archive"
         >
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-container to-primary flex items-center justify-center shadow-md shadow-primary/15 shrink-0">
@@ -91,6 +89,21 @@ export const ScholarOsShell: React.FC<ScholarOsShellProps> = ({
             </div>
           </div>
         </button>
+
+        {/* Creator Access Summary */}
+        <div className="px-3 py-2.5 rounded-xl bg-surface-container border border-outline-variant/20 flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <div className="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">
+              Creator Access
+            </div>
+            <div className="text-xs font-extrabold text-on-surface truncate">
+              {user.tier} Scholar Studio
+            </div>
+          </div>
+          <span className="material-symbols-outlined text-tertiary text-lg material-symbols-filled shrink-0">
+            workspace_premium
+          </span>
+        </div>
 
         <button
           type="button"
@@ -116,13 +129,13 @@ export const ScholarOsShell: React.FC<ScholarOsShellProps> = ({
                 }`}
               >
                 <span
-                  className={`material-symbols-outlined text-xl ${
+                  className={`material-symbols-outlined text-xl shrink-0 ${
                     active ? 'material-symbols-filled text-primary' : ''
                   }`}
                 >
                   {item.icon}
                 </span>
-                <span>{item.label}</span>
+                <span className="truncate">{item.label}</span>
               </button>
             );
           })}
@@ -140,25 +153,22 @@ export const ScholarOsShell: React.FC<ScholarOsShellProps> = ({
 
           <button
             type="button"
-            onClick={() => showToast('Scholar OS documentation & enterprise support desk ready.', 'info')}
+            onClick={() => goTo('profile', 'push')}
             className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-headline text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all text-left"
           >
-            <span className="material-symbols-outlined text-xl">help_outline</span>
-            <span>Support</span>
+            <span className="material-symbols-outlined text-xl">person</span>
+            <span>Scholar Profile</span>
           </button>
         </nav>
 
-        <div className="pt-3 border-t border-outline-variant/15">
+        <div className="pt-3 border-t border-outline-variant/15 space-y-1">
           <button
             type="button"
-            onClick={() => {
-              showToast('Returned to Okkhor Master Archive Library.', 'info');
-              goTo('archive', 'push_back');
-            }}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-headline text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all"
+            onClick={() => goTo('settings', 'push')}
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-headline text-sm font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all"
           >
-            <span className="material-symbols-outlined text-xl">logout</span>
-            <span>Exit Scholar OS</span>
+            <span className="material-symbols-outlined text-xl">settings</span>
+            <span>Workspace Settings</span>
           </button>
         </div>
       </aside>
@@ -185,14 +195,10 @@ export const ScholarOsShell: React.FC<ScholarOsShellProps> = ({
                 <span className="material-symbols-outlined">close</span>
               </button>
             </div>
-            <button
-              type="button"
-              onClick={() => goTo('creator-studio', 'slide_up')}
-              className="w-full bg-gradient-to-br from-primary-container to-primary text-on-primary-container font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 text-sm"
-            >
-              <span className="material-symbols-outlined text-lg">add_circle</span>
-              New Upload
-            </button>
+            <div className="px-3 py-2 rounded-xl bg-surface-container border border-outline-variant/20">
+              <div className="text-xs font-bold text-on-surface truncate">{user.name}</div>
+              <div className="text-[11px] font-bold text-tertiary">{user.tier} Creator</div>
+            </div>
             <nav className="flex flex-col gap-1 flex-1">
               {SIDEBAR_ITEMS.map((item) => {
                 const active = item.screen === activeScreen;
@@ -233,7 +239,7 @@ export const ScholarOsShell: React.FC<ScholarOsShellProps> = ({
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open Scholar OS menu"
+              aria-label="Open Okkhor Scholar OS menu"
               className="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high"
             >
               <span className="material-symbols-outlined">menu</span>
@@ -242,7 +248,7 @@ export const ScholarOsShell: React.FC<ScholarOsShellProps> = ({
             <button
               type="button"
               onClick={() => goTo('analytics', 'none')}
-              className="font-headline font-extrabold text-lg text-primary tracking-tight shrink-0"
+              className="font-headline font-extrabold text-lg text-primary tracking-tight shrink-0 whitespace-nowrap"
             >
               Okkhor Scholar OS
             </button>
@@ -255,7 +261,7 @@ export const ScholarOsShell: React.FC<ScholarOsShellProps> = ({
                     key={tab.screen}
                     type="button"
                     onClick={() => goTo(tab.screen, 'none')}
-                    className={`px-3 py-1.5 rounded-lg font-headline text-xs font-semibold transition-colors ${
+                    className={`px-3 py-1.5 rounded-lg font-headline text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                       active
                         ? 'bg-primary/15 text-primary'
                         : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
@@ -308,40 +314,28 @@ export const ScholarOsShell: React.FC<ScholarOsShellProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => goTo('settings', 'push')}
-              aria-label="Settings"
-              className="p-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"
-            >
-              <span className="material-symbols-outlined text-xl">settings</span>
-            </button>
-            <button
-              type="button"
               onClick={() => goTo('profile', 'push')}
-              className="flex items-center gap-2.5 pl-2 border-l border-outline-variant/25 text-left"
-              title="Open Scholar Profile"
+              className="flex items-center gap-2.5 pl-2 border-l border-outline-variant/25 text-left hover:opacity-90 transition-opacity"
             >
               <div className="hidden sm:block text-right">
                 <p className="text-xs font-bold text-on-surface leading-none">{user.name}</p>
-                <p className="text-[10px] text-primary font-bold mt-0.5 uppercase tracking-wider">
-                  {user.tier} SCHOLAR
+                <p className="text-[10px] text-tertiary font-bold mt-0.5 uppercase tracking-wider">
+                  {user.tier} Creator
                 </p>
               </div>
-              <ScholarAvatar
-                name={user.name}
-                initials={user.avatarInitials}
-                image={IMAGES.scholarPortrait}
-                size="sm"
-              />
+              <ScholarAvatar name={user.name} initials={user.avatarInitials} size="sm" />
             </button>
           </div>
         </header>
 
-        {/* Page Content */}
-        <main className="flex-1 p-5 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto">{children}</main>
+        {/* Creator Workspace Page Content */}
+        <main className="flex-1 p-5 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto">
+          {children}
+        </main>
       </div>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-surface-container-lowest/95 backdrop-blur-md border-t border-outline-variant/20 flex items-center justify-around px-2">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-surface-container-lowest/95 backdrop-blur-md border-t border-outline-variant/20 flex items-center justify-around gap-1 px-2">
         {SIDEBAR_ITEMS.map((item) => {
           const active = item.screen === activeScreen;
           return (
@@ -349,7 +343,7 @@ export const ScholarOsShell: React.FC<ScholarOsShellProps> = ({
               key={item.screen}
               type="button"
               onClick={() => goTo(item.screen, 'none')}
-              className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg ${
+              className={`flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg shrink-0 whitespace-nowrap ${
                 active ? 'text-primary' : 'text-on-surface-variant'
               }`}
             >

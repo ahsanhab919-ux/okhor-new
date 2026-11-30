@@ -2,7 +2,10 @@ import { AuditLogEntry, WalletTransaction } from '../data/scholarOsData';
 import { Episode, UserProfile, VideoBookmark } from '../types/okkhor';
 
 function escapeCsvCell(value: string | number | null | undefined): string {
-  const str = String(value ?? '');
+  let str = String(value ?? '');
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = `'${str}`;
+  }
   if (/[",\r\n]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`;
   }
@@ -16,7 +19,11 @@ export function buildCsv(headers: string[], rows: (string | number | null | unde
 }
 
 export function downloadFile(filename: string, content: string, mimeType: string): void {
-  const blob = new Blob([content], { type: mimeType });
+  const payload =
+    mimeType.toLowerCase().includes('text/csv') && !content.startsWith('\uFEFF')
+      ? `\uFEFF${content}`
+      : content;
+  const blob = new Blob([payload], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

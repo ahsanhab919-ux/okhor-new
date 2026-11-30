@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { ScholarAvatar } from '../ScholarAvatar';
 
@@ -22,6 +22,8 @@ export const CommunityHubScreen: React.FC = () => {
     incrementShareThread,
     user,
     unreadCount,
+    selectedThreadId,
+    setSelectedThreadId,
   } = useApp();
 
   const [tab, setTab] = useState<'Recent' | 'Trending' | 'Following'>('Recent');
@@ -29,6 +31,33 @@ export const CommunityHubScreen: React.FC = () => {
   const [selectedDomain, setSelectedDomain] = useState('All');
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const [expandedReplyBox, setExpandedReplyBox] = useState<Record<string, boolean>>({});
+  const [highlightedThreadId, setHighlightedThreadId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!selectedThreadId) return;
+    setTab('Recent');
+    setSelectedDomain('All');
+    setSearchQuery('');
+    setExpandedReplyBox((prev) => ({ ...prev, [selectedThreadId]: true }));
+    setHighlightedThreadId(selectedThreadId);
+
+    const scrollTimer = window.setTimeout(() => {
+      const targetEl = document.getElementById(`thread-${selectedThreadId}`);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 60);
+
+    const clearTimer = window.setTimeout(() => {
+      setHighlightedThreadId((curr) => (curr === selectedThreadId ? null : curr));
+      setSelectedThreadId(null);
+    }, 4500);
+
+    return () => {
+      window.clearTimeout(scrollTimer);
+      window.clearTimeout(clearTimer);
+    };
+  }, [selectedThreadId, setSelectedThreadId]);
 
   const filteredThreads = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -209,10 +238,16 @@ export const CommunityHubScreen: React.FC = () => {
             {filteredThreads.map((thread) => {
               const isLiked = likedThreadIds.includes(thread.id);
               const showReplyBox = expandedReplyBox[thread.id];
+              const isHighlighted = highlightedThreadId === thread.id;
               return (
                 <article
                   key={thread.id}
-                  className="p-5 sm:p-6 rounded-2xl bg-surface-container border border-outline-variant/25 space-y-4"
+                  id={`thread-${thread.id}`}
+                  className={`p-5 sm:p-6 rounded-2xl bg-surface-container border space-y-4 transition-colors ${
+                    isHighlighted
+                      ? 'border-primary ring-2 ring-primary/30'
+                      : 'border-outline-variant/25'
+                  }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">

@@ -1162,9 +1162,17 @@ export const MasterArchiveScreen: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('analytics', { transition: 'push' })}
-            className="hover:text-on-surface transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1 text-primary font-semibold"
+            className="hover:text-on-surface transition-colors whitespace-nowrap shrink-0"
           >
             Scholar OS
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('admin-panel', { transition: 'push' })}
+            className="hover:text-on-surface transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1 text-primary font-semibold"
+          >
+            <span className="material-symbols-outlined text-sm">admin_panel_settings</span>
+            Admin Panel
           </button>
         </nav>
 

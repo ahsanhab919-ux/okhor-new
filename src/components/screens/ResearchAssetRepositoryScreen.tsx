@@ -480,11 +480,15 @@ export const ResearchAssetRepositoryScreen: React.FC = () => {
             </span>
             <button
               type="button"
-              onClick={() => navigate('permissions', { transition: 'push' })}
+              onClick={() => {
+                document
+                  .getElementById('vault-permission-guard')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }}
               className="text-primary font-semibold hover:underline flex items-center gap-1"
             >
-              <span>Manage Access Rules</span>
-              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+              <span>Vault Access Controls</span>
+              <span className="material-symbols-outlined text-sm">arrow_downward</span>
             </button>
           </div>
         </section>
@@ -566,7 +570,10 @@ export const ResearchAssetRepositoryScreen: React.FC = () => {
       {/* Bottom 2-Column Row: Permission Guard & API Access Point */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
         {/* Permission Guard */}
-        <section className="p-5 sm:p-6 rounded-2xl bg-surface-container border border-outline-variant/20">
+        <section
+          id="vault-permission-guard"
+          className="p-5 sm:p-6 rounded-2xl bg-surface-container border border-outline-variant/20"
+        >
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-primary/15 text-primary flex items-center justify-center">
@@ -574,20 +581,16 @@ export const ResearchAssetRepositoryScreen: React.FC = () => {
               </div>
               <div>
                 <h2 className="font-headline font-bold text-base text-on-surface">
-                  Permission Guard
+                  Creator Vault Guard
                 </h2>
                 <p className="text-xs text-on-surface-variant">
-                  Enforce institutional policies across all datasets
+                  Control dataset visibility and subscriber export rules for your vault
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => navigate('permissions', { transition: 'push' })}
-              className="text-xs font-bold text-primary hover:underline"
-            >
-              Configure Matrix
-            </button>
+            <span className="text-xs font-semibold text-primary whitespace-nowrap">
+              Creator Policies
+            </span>
           </div>
 
           <div className="space-y-3">

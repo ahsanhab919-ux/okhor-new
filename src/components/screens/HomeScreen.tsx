@@ -10,7 +10,7 @@ import { SmartImage } from '../SmartImage';
 import { ThumbnailProgressOverlay } from '../ThumbnailProgressOverlay';
 
 export const HomeScreen: React.FC = () => {
-  const { navigate, user, unreadCount, episodes, watchProgress } = useApp();
+  const { navigate, user, unreadCount, episodes, watchProgress, openGlobalSearch } = useApp();
   const [searchValue, setSearchValue] = useState('');
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -88,9 +88,18 @@ export const HomeScreen: React.FC = () => {
             type="text"
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
-            placeholder="Search topics, papers..."
-            className="w-full pl-12 pr-4 py-3 rounded-2xl bg-surface-container border border-outline-variant/30 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary shadow-sm"
+            placeholder="Search episodes, scholars, threads..."
+            className="w-full pl-12 pr-28 py-3 rounded-2xl bg-surface-container border border-outline-variant/30 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary shadow-sm"
           />
+          <button
+            type="button"
+            onClick={() => openGlobalSearch(searchValue)}
+            title="Open Global Search Overlay (⌘K)"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-surface-container-high border border-outline-variant/30 text-[11px] font-semibold text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>All</span>
+            <kbd className="font-mono text-[10px]">⌘K</kbd>
+          </button>
         </form>
 
         {/* Featured Daily Episode Section */}

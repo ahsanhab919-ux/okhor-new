@@ -76,6 +76,16 @@ const VALID_SCREENS = new Set<ScreenId>([
   'analytics',
   'wallet',
   'permissions',
+  'tasks',
+  'admin-panel',
+  'admin-users',
+  'admin-scholars',
+  'admin-content',
+  'admin-bulk-upload',
+  'admin-payments',
+  'admin-analytics',
+  'admin-communications',
+  'admin-settings',
   'library',
 ]);
 
@@ -83,6 +93,7 @@ interface NavigationOptions {
   transition?: TransitionType;
   episodeId?: string;
   scholarId?: string;
+  threadId?: string;
   filterQuery?: string;
 }
 
@@ -124,6 +135,15 @@ interface AppContextValue {
 
   selectedScholarId: string;
   setSelectedScholarId: (id: string) => void;
+
+  selectedThreadId: string | null;
+  setSelectedThreadId: (id: string | null) => void;
+
+  globalSearchOpen: boolean;
+  globalSearchInitialQuery: string;
+  openGlobalSearch: (initialQuery?: string) => void;
+  closeGlobalSearch: () => void;
+  toggleGlobalSearch: () => void;
 
   exploreInitialQuery: string;
   setExploreInitialQuery: (q: string) => void;
@@ -451,6 +471,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [selectedScholarId, setSelectedScholarId] = useState<string>(
     initialRoute.scholarId ?? 'scholar-elena-rostova'
   );
+  const [selectedThreadId, setSelectedThreadId] = useState<string | null>(null);
+  const [globalSearchOpen, setGlobalSearchOpen] = useState<boolean>(false);
+  const [globalSearchInitialQuery, setGlobalSearchInitialQuery] = useState<string>('');
   const [exploreInitialQuery, setExploreInitialQuery] = useState<string>('');
   const [watchPartyRoomId, setWatchPartyRoomId] = useState<string | null>(
     () => initialRoute.partyRoomId ?? null
@@ -716,6 +739,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (options?.scholarId) {
       setSelectedScholarId(options.scholarId);
     }
+    if (options?.threadId !== undefined) {
+      setSelectedThreadId(options.threadId);
+    }
     if (options?.filterQuery !== undefined) {
       setExploreInitialQuery(options.filterQuery);
       const trimmedQuery = options.filterQuery.trim();
@@ -914,6 +940,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setRecentSearches([]);
     showToast('Cleared recent search history.', 'info');
   }, [showToast]);
+
+  const openGlobalSearch = useCallback((initialQuery?: string) => {
+    if (typeof initialQuery === 'string') {
+      setGlobalSearchInitialQuery(initialQuery);
+    } else {
+      setGlobalSearchInitialQuery('');
+    }
+    setGlobalSearchOpen(true);
+  }, []);
+
+  const closeGlobalSearch = useCallback(() => {
+    setGlobalSearchOpen(false);
+  }, []);
+
+  const toggleGlobalSearch = useCallback(() => {
+    setGlobalSearchOpen((prev) => {
+      if (!prev) {
+        setGlobalSearchInitialQuery('');
+      }
+      return !prev;
+    });
+  }, []);
 
   const updateWatchProgress = useCallback((episodeId: string, seconds: number) => {
     setWatchProgress((prev) => {
@@ -1543,6 +1591,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setSelectedEpisodeId,
     selectedScholarId,
     setSelectedScholarId,
+    selectedThreadId,
+    setSelectedThreadId,
+    globalSearchOpen,
+    globalSearchInitialQuery,
+    openGlobalSearch,
+    closeGlobalSearch,
+    toggleGlobalSearch,
     exploreInitialQuery,
     setExploreInitialQuery,
     recentSearches,

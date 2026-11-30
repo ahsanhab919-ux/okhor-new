@@ -1,0 +1,433 @@
+import crypto from 'node:crypto';
+import type {
+  BatchIngestionFile,
+  BroadcastItem,
+  GovernanceContentItem,
+  GovernanceScholar,
+  GovernanceSnapshot,
+  LoginAuditRecord,
+  PendingApprovalItem,
+  PlatformLearner,
+  PlatformSystemConfig,
+  PlatformTransaction,
+} from '../types/adminRbac';
+
+function generateMaskedGatewayRef(): string {
+  const suffix = crypto.randomBytes(2).toString('hex');
+  return `okk_gw_••••••••••••${suffix}`;
+}
+
+export class GovernanceStore {
+  public approvals: PendingApprovalItem[] = [
+    {
+      id: 'apr-1',
+      title: 'Scholar Credential Verification: Dr. Farhana Zaman',
+      requester: 'Linguistics & Manuscript Dept.',
+      category: 'Scholar',
+      priority: 'critical',
+      status: 'pending',
+      submittedAt: '18 mins ago',
+    },
+    {
+      id: 'apr-2',
+      title: 'Monograph Publication: Quantum State Transitions v2',
+      requester: 'Editorial Queue · Science',
+      category: 'Curriculum',
+      priority: 'normal',
+      status: 'pending',
+      submittedAt: '45 mins ago',
+    },
+    {
+      id: 'apr-3',
+      title: 'Institutional Royalty Disbursement Batch #421 ($18,450)',
+      requester: 'Finance Operations',
+      category: 'Payout',
+      priority: 'critical',
+      status: 'pending',
+      submittedAt: '1 hour ago',
+    },
+    {
+      id: 'apr-4',
+      title: 'Campus CIDR Whitelist Expansion (BUET Research Node)',
+      requester: 'Security Operations',
+      category: 'Policy',
+      priority: 'low',
+      status: 'pending',
+      submittedAt: '3 hours ago',
+    },
+  ];
+
+  public learners: PlatformLearner[] = [
+    {
+      id: 'lrn-1',
+      name: 'Nusrat Jahan',
+      email: 'nusrat.jahan@du.ac.bd',
+      initials: 'NJ',
+      status: 'Active',
+      plan: 'Premium',
+      role: 'Researcher',
+      lastActive: '2 mins ago',
+    },
+    {
+      id: 'lrn-2',
+      name: 'Rafiqul Islam',
+      email: 'rafiq.islam@buet.ac.bd',
+      initials: 'RI',
+      status: 'Active',
+      plan: 'Premium',
+      role: 'Moderator',
+      lastActive: '11 mins ago',
+    },
+    {
+      id: 'lrn-3',
+      name: 'Tanvir Ahmed',
+      email: 'tanvir.ahmed@nsu.edu',
+      initials: 'TA',
+      status: 'Active',
+      plan: 'Free',
+      role: 'Learner',
+      lastActive: '34 mins ago',
+    },
+    {
+      id: 'lrn-4',
+      name: 'Rashedul Mahmud',
+      email: 'rashedul.m@bracu.ac.bd',
+      initials: 'RM',
+      status: 'Suspended',
+      plan: 'Free',
+      role: 'Learner',
+      lastActive: '2 days ago',
+    },
+    {
+      id: 'lrn-5',
+      name: 'Maliha Chowdhury',
+      email: 'maliha.c@okkhor.org',
+      initials: 'MC',
+      status: 'Active',
+      plan: 'Premium',
+      role: 'Researcher',
+      lastActive: '5 mins ago',
+    },
+    {
+      id: 'lrn-6',
+      name: 'Imran Hossain',
+      email: 'imran.h@sust.edu',
+      initials: 'IH',
+      status: 'Pending',
+      plan: 'Free',
+      role: 'Learner',
+      lastActive: '1 hour ago',
+    },
+  ];
+
+  public loginAudits: LoginAuditRecord[] = [
+    {
+      id: 'la-1',
+      name: 'Nusrat Jahan',
+      timeAgo: '3 mins ago',
+      device: 'macOS',
+      ip: '103.112.44.19',
+      outcome: 'Success',
+    },
+    {
+      id: 'la-2',
+      name: 'Unknown Automated Client',
+      timeAgo: '14 mins ago',
+      device: 'Linux',
+      ip: '185.220.101.42',
+      outcome: 'Failed',
+      failCount: 5,
+      ipLocked: false,
+    },
+    {
+      id: 'la-3',
+      name: 'Rafiqul Islam',
+      timeAgo: '28 mins ago',
+      device: 'iOS',
+      ip: '103.92.18.74',
+      outcome: 'Success',
+    },
+    {
+      id: 'la-4',
+      name: 'Rashedul Mahmud',
+      timeAgo: '2 hours ago',
+      device: 'Windows',
+      ip: '45.142.195.12',
+      outcome: 'Failed',
+      failCount: 3,
+      ipLocked: true,
+    },
+  ];
+
+  public scholars: GovernanceScholar[] = [
+    {
+      id: 'gs-1',
+      name: 'Dr. Elena Rostova',
+      initials: 'ER',
+      institution: 'Oxford Palaeography Lab',
+      discipline: 'Epigraphy & Manuscripts',
+      status: 'Verified',
+      contribution: 2840,
+      contributionDelta: '+14%',
+      publications: 19,
+      documents: 'Faculty_Fellowship_2025.pdf · ORCID Verified',
+      recentChanges: [
+        { title: 'Published Monograph', detail: 'Decoding Vellum Palimpsests · 2 hours ago' },
+        { title: 'Institutional Badge Renewed', detail: 'Verified by Super Admin · 4 days ago' },
+      ],
+    },
+    {
+      id: 'gs-2',
+      name: 'Dr. Farhana Zaman',
+      initials: 'FZ',
+      institution: 'University of Dhaka',
+      discipline: 'Computational Linguistics',
+      status: 'Pending',
+      contribution: 940,
+      contributionDelta: 'New',
+      publications: 7,
+      documents: 'PhD_Credential_Scan.pdf · Institutional Letter',
+      recentChanges: [
+        { title: 'Submitted Verification Dossier', detail: 'Uploaded faculty credentials · 18 mins ago' },
+        { title: 'Drafted Bilingual Corpus', detail: 'Eastern Nagari Lexicon v1 · Yesterday' },
+      ],
+    },
+    {
+      id: 'gs-3',
+      name: 'Prof. Rahman Khalil',
+      initials: 'RK',
+      institution: 'BUET Quantum Systems',
+      discipline: 'Quantum Physics',
+      status: 'Verified',
+      contribution: 3420,
+      contributionDelta: '+21%',
+      publications: 24,
+      documents: 'Tenure_Verification_2024.pdf · IEEE Senior',
+      recentChanges: [
+        { title: 'Uploaded Dataset', detail: 'Graphene Flux Telemetry CSV · 5 hours ago' },
+        { title: 'Peer Review Completed', detail: 'Surface-Code Error Correction · 2 days ago' },
+      ],
+    },
+    {
+      id: 'gs-4',
+      name: 'Zayed Abdullah',
+      initials: 'ZA',
+      institution: 'ETH Zurich Visiting Fellow',
+      discipline: 'Neural Architectures',
+      status: 'Pending',
+      contribution: 1180,
+      contributionDelta: '+9%',
+      publications: 9,
+      documents: 'Visiting_Fellow_Appointment.pdf',
+      recentChanges: [
+        { title: 'Requested Scholar Elevation', detail: 'Pending credential verification · 1 hour ago' },
+        { title: 'Added Video Lecture', detail: 'Sparse Attention Mechanics · 3 days ago' },
+      ],
+    },
+  ];
+
+  public contentItems: GovernanceContentItem[] = [
+    {
+      id: 'gc-1',
+      title: 'Quantum State Transitions in Graphene Layers',
+      banglaTitle: 'গ্রাফিন স্তরে কোয়ান্টাম অবস্থার রূপান্তর',
+      formatMeta: 'MP4 Video · 1.4 GB · 38:20',
+      category: 'Science',
+      difficulty: 'Advanced',
+      status: 'Published',
+      author: 'Prof. Rahman Khalil',
+      authorInitials: 'RK',
+      modifiedDate: '2 hours ago',
+      iconType: 'movie',
+    },
+    {
+      id: 'gc-2',
+      title: 'Multispectral Recovery of Medieval Bengal Vellum',
+      banglaTitle: 'মধ্যযুগীয় বাংলার পাণ্ডুলিপি পুনরুদ্ধার',
+      formatMeta: 'PDF Monograph · 14.2 MB · 64 pages',
+      category: 'Humanities',
+      difficulty: 'Intermediate',
+      status: 'Pending Review',
+      author: 'Dr. Elena Rostova',
+      authorInitials: 'ER',
+      modifiedDate: '45 mins ago',
+      iconType: 'description',
+    },
+    {
+      id: 'gc-3',
+      title: 'Distributed Consensus in Edge Neural Clusters',
+      formatMeta: 'MP4 Lecture · 920 MB · 44:10',
+      category: 'Tech',
+      difficulty: 'Advanced',
+      status: 'Published',
+      author: 'Zayed Abdullah',
+      authorInitials: 'ZA',
+      modifiedDate: 'Yesterday',
+      iconType: 'movie',
+    },
+    {
+      id: 'gc-4',
+      title: 'South Asian Micro-Economy Historical Ledgers',
+      formatMeta: 'CSV Dataset + Guide · 410 MB',
+      category: 'Business',
+      difficulty: 'Beginner',
+      status: 'Draft',
+      author: 'Dr. Farhana Zaman',
+      authorInitials: 'FZ',
+      modifiedDate: '2 days ago',
+      iconType: 'dataset',
+    },
+    {
+      id: 'gc-5',
+      title: 'Foundations of Classical Bangla Prosody',
+      formatMeta: 'Audio Seminar · 310 MB · 52:00',
+      category: 'Humanities',
+      difficulty: 'General',
+      status: 'Pending Review',
+      author: 'Dr. Farhana Zaman',
+      authorInitials: 'FZ',
+      modifiedDate: '3 hours ago',
+      iconType: 'graphic_eq',
+    },
+  ];
+
+  public batchFiles: BatchIngestionFile[] = [
+    {
+      id: 'bf-1',
+      fileName: 'ep042_quantum_cryogenics_master.mp4',
+      type: 'Video',
+      targetField: 'lecture_url',
+      aiTags: ['#Quantum', '#Lecture', '#HD'],
+      status: 'Ready',
+    },
+    {
+      id: 'bf-2',
+      fileName: 'eastern_nagari_corpus_2026.pdf',
+      type: 'Document',
+      targetField: 'syllabus_doc',
+      aiTags: ['#Linguistics', '#Manuscript'],
+      status: 'Ready',
+    },
+    {
+      id: 'bf-3',
+      fileName: 'spectral_scan_plate_09.png',
+      type: 'Image',
+      targetField: 'cover_image',
+      aiTags: ['#Archive', '#Cover'],
+      status: 'Processing',
+    },
+  ];
+
+  public transactions: PlatformTransaction[] = [
+    {
+      id: 'TXN-2026-8841',
+      recipient: 'Prof. Rahman Khalil',
+      initials: 'RK',
+      maskedAccount: 'ACCT **** **** 4821',
+      amount: 4250.0,
+      securityStatus: 'SECURE',
+      complianceNote: 'KYC Verified',
+      dateLabel: 'Today, 11:20 UTC',
+    },
+    {
+      id: 'TXN-2026-8840',
+      recipient: 'Dr. Elena Rostova',
+      initials: 'ER',
+      maskedAccount: 'IBAN **** **** 9104',
+      amount: 3180.5,
+      securityStatus: 'ENCRYPTED',
+      complianceNote: 'Tax W-8BEN On File',
+      dateLabel: 'Today, 09:45 UTC',
+    },
+    {
+      id: 'TXN-2026-8839',
+      recipient: 'Mahmudul Karim',
+      initials: 'MK',
+      maskedAccount: 'ACCT **** **** 3319',
+      amount: 1640.0,
+      securityStatus: 'PROCESSING',
+      complianceNote: 'Settlement Batch #421',
+      dateLabel: 'Yesterday, 17:10 UTC',
+    },
+    {
+      id: 'TXN-2026-8838',
+      recipient: 'University of Dhaka Grant',
+      initials: 'UD',
+      maskedAccount: 'WIRE **** **** 7702',
+      amount: 9400.0,
+      securityStatus: 'SECURE',
+      complianceNote: 'Institutional',
+      dateLabel: 'Yesterday, 14:05 UTC',
+    },
+  ];
+
+  public broadcasts: BroadcastItem[] = [
+    {
+      id: 'bc-1',
+      title: '2026 Spring Research Fellowship Applications Open',
+      subtitle: 'Verified scholars can now submit bilingual monograph proposals for priority funding.',
+      date: 'Yesterday',
+      time: '14:00 UTC',
+      audience: 'Scholars',
+      channel: 'email',
+      openRate: 84,
+      deliveredText: '1,840',
+      icon: 'school',
+    },
+    {
+      id: 'bc-2',
+      title: 'Offline Video & Manuscript Sync Now Available',
+      subtitle: 'Download full lectures and bilingual citations locally for zero-connectivity study.',
+      date: '3 days ago',
+      time: '09:30 UTC',
+      audience: 'Global',
+      channel: 'in-app',
+      openRate: 71,
+      deliveredText: '12,482',
+      icon: 'campaign',
+    },
+    {
+      id: 'bc-3',
+      title: 'Quarterly Royalty Settlement Schedule Updated',
+      subtitle: 'Express bank transfers requested before 14:00 UTC now clear same-day.',
+      date: '1 week ago',
+      time: '16:15 UTC',
+      audience: 'Subscribers',
+      channel: 'email',
+      openRate: 63,
+      deliveredText: '6,210',
+      icon: 'payments',
+    },
+  ];
+
+  public systemConfig: PlatformSystemConfig = {
+    language: 'en',
+    mfaEnabled: true,
+    sessionTimeout: '30 Minutes',
+    rateLimit: '5k req/min',
+    autoBackups: true,
+    biometricsEnabled: false,
+    gatewayKeyMasked: generateMaskedGatewayRef(),
+    gatewayKeyRotatedAt: 'Server Boot',
+  };
+
+  public rotateGatewayKey(timestamp: string): string {
+    this.systemConfig.gatewayKeyMasked = generateMaskedGatewayRef();
+    this.systemConfig.gatewayKeyRotatedAt = timestamp;
+    return this.systemConfig.gatewayKeyMasked;
+  }
+
+  public snapshot(): GovernanceSnapshot {
+    return {
+      approvals: [...this.approvals],
+      learners: [...this.learners],
+      loginAudits: [...this.loginAudits],
+      scholars: [...this.scholars],
+      contentItems: [...this.contentItems],
+      batchFiles: [...this.batchFiles],
+      transactions: [...this.transactions],
+      broadcasts: [...this.broadcasts],
+      systemConfig: { ...this.systemConfig },
+    };
+  }
+}

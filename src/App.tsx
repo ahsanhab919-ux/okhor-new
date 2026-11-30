@@ -4,10 +4,21 @@
  */
 
 import React from 'react';
+import { AdminAuthProvider } from './context/AdminAuthContext';
 import { AppProvider, useApp } from './context/AppContext';
 import { EpisodePlayerModal } from './components/EpisodePlayerModal';
+import { GlobalSearchOverlay } from './components/GlobalSearchOverlay';
 import { KeyboardShortcutsOverlay } from './components/KeyboardShortcutsOverlay';
 import { ToastContainer } from './components/ToastContainer';
+import { AdminAnalyticsScreen } from './components/screens/AdminAnalyticsScreen';
+import { AdminBulkUploadScreen } from './components/screens/AdminBulkUploadScreen';
+import { AdminCommunicationsScreen } from './components/screens/AdminCommunicationsScreen';
+import { AdminContentManagementScreen } from './components/screens/AdminContentManagementScreen';
+import { AdminOverviewScreen } from './components/screens/AdminOverviewScreen';
+import { AdminPaymentsScreen } from './components/screens/AdminPaymentsScreen';
+import { AdminScholarManagementScreen } from './components/screens/AdminScholarManagementScreen';
+import { AdminSystemSettingsScreen } from './components/screens/AdminSystemSettingsScreen';
+import { AdminUserManagementScreen } from './components/screens/AdminUserManagementScreen';
 import { AppearanceSettingsScreen } from './components/screens/AppearanceSettingsScreen';
 import { CommunityHubScreen } from './components/screens/CommunityHubScreen';
 import { ContentCreatorStudioScreen } from './components/screens/ContentCreatorStudioScreen';
@@ -28,6 +39,7 @@ import { ScholarRevenueDashboardScreen } from './components/screens/ScholarReven
 import { ScholarsDirectoryScreen } from './components/screens/ScholarsDirectoryScreen';
 import { SettingsScreen } from './components/screens/SettingsScreen';
 import { SignInScreen } from './components/screens/SignInScreen';
+import { TaskDelegationScreen } from './components/screens/TaskDelegationScreen';
 import { WalletPayoutsScreen } from './components/screens/WalletPayoutsScreen';
 
 const ScreenRouter: React.FC = () => {
@@ -82,6 +94,26 @@ const ScreenRouter: React.FC = () => {
         return <WalletPayoutsScreen />;
       case 'permissions':
         return <PermissionsAccessControlScreen />;
+      case 'tasks':
+        return <TaskDelegationScreen />;
+      case 'admin-panel':
+        return <AdminOverviewScreen />;
+      case 'admin-users':
+        return <AdminUserManagementScreen />;
+      case 'admin-scholars':
+        return <AdminScholarManagementScreen />;
+      case 'admin-content':
+        return <AdminContentManagementScreen />;
+      case 'admin-bulk-upload':
+        return <AdminBulkUploadScreen />;
+      case 'admin-payments':
+        return <AdminPaymentsScreen />;
+      case 'admin-analytics':
+        return <AdminAnalyticsScreen />;
+      case 'admin-communications':
+        return <AdminCommunicationsScreen />;
+      case 'admin-settings':
+        return <AdminSystemSettingsScreen />;
       case 'library':
         return <SavedLibraryScreen />;
       default:
@@ -99,10 +131,13 @@ const ScreenRouter: React.FC = () => {
 export default function App() {
   return (
     <AppProvider>
-      <ScreenRouter />
-      <EpisodePlayerModal />
-      <KeyboardShortcutsOverlay />
-      <ToastContainer />
+      <AdminAuthProvider>
+        <ScreenRouter />
+        <GlobalSearchOverlay />
+        <EpisodePlayerModal />
+        <KeyboardShortcutsOverlay />
+        <ToastContainer />
+      </AdminAuthProvider>
     </AppProvider>
   );
 }
